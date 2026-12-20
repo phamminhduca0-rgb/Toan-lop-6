@@ -1062,6 +1062,125 @@ quiz:[
 {lv:4,q:"Trong 9 số tự nhiên bất kỳ, nguyên lý Dirichlet bảo đảm có hai số có hiệu chia hết cho:",o:["8","9","10","12"],a:0,e:"Số dư khi chia cho 8 có 8 khả năng, có 9 số nên có hai số cùng số dư, hiệu chia hết cho 8."}
 ]});
 </script>
+<script>/* Bổ sung quick test: mỗi chuyên đề đủ 20 câu */
+EXT("t1",{quiz:[
+{lv:1,q:"Giá trị của 2^{3} · 3^{2} : 6 là:",o:["12","24","36","4"],a:0,e:"2^{3} · 3^{2} = 8 · 9 = 72, rồi 72 : 6 = 12."},
+{lv:2,q:"Số phần tử của tập hợp B = {10; 11; 12; …; 99} là:",o:["89","90","91","100"],a:1,e:"(99 − 10) + 1 = 90 phần tử."},
+{lv:2,q:"Tổng 1 + 2 + 3 + … + 100 bằng:",o:["5000","5050","5100","5150"],a:1,e:"100 · 101 : 2 = 5050."},
+{lv:3,q:"Chữ số tận cùng của 7^{2026} là:",o:["7","9","3","1"],a:1,e:"Chữ số tận cùng của 7^{n} lặp theo chu kỳ 4: 7, 9, 3, 1. Vì 2026 chia 4 dư 2 nên tận cùng là 9."},
+{lv:3,q:"Chữ số tận cùng của tổng 1! + 2! + 3! + … + 10! là:",o:["3","1","7","9"],a:0,e:"Từ 5! trở đi mỗi giai thừa tận cùng bằng 0. Còn 1 + 2 + 6 + 24 = 33, tận cùng là 3."},
+{lv:3,q:"So sánh 3^{40} và 4^{30}:",o:["3^{40} &gt; 4^{30}","3^{40} &lt; 4^{30}","3^{40} = 4^{30}","Không so sánh được"],a:0,e:"3^{40} = (3^{4})^{10} = 81^{10} và 4^{30} = (4^{3})^{10} = 64^{10}. Vì 81 &gt; 64 nên 3^{40} &gt; 4^{30}."},
+{lv:3,q:"Tổng 2 + 4 + 6 + … + 200 bằng:",o:["10000","10200","10100","20200"],a:2,e:"2(1 + 2 + … + 100) = 2 · 5050 = 10100."},
+{lv:4,q:"Tổng 1 + 2 + 2^{2} + … + 2^{9} bằng:",o:["511","1024","2047","1023"],a:3,e:"Gọi S là tổng thì 2S − S = 2^{10} − 1 = 1023."},
+{lv:4,q:"Số tự nhiên n nhỏ nhất để n! chia hết cho 1000 là:",o:["10","12","15","25"],a:2,e:"1000 = 2³ · 5³. Cần ba thừa số 5: 5, 10, 15 nên n = 15 (14! chỉ có hai thừa số 5)."},
+{lv:4,q:"Chữ số tận cùng của tổng 2 + 2^{2} + 2^{3} + … + 2^{20} là:",o:["6","4","0","2"],a:2,e:"Tổng bằng 2^{21} − 2. Vì 21 chia 4 dư 1 nên 2^{21} tận cùng 2, trừ 2 được tận cùng 0."}
+]});
+EXT("t2",{quiz:[
+{lv:1,q:"Số nào sau đây chia hết cho 9?",o:["125","346","234","1005"],a:2,e:"2 + 3 + 4 = 9 chia hết cho 9. Các số còn lại có tổng chữ số 8, 13, 6."},
+{lv:2,q:"Số nguyên tố nhỏ nhất lớn hơn 50 là:",o:["51","53","57","59"],a:1,e:"51 = 3 · 17 không là số nguyên tố; 53 không chia hết cho 2, 3, 5, 7 nên là số nguyên tố."},
+{lv:2,q:"Phân tích 180 ra thừa số nguyên tố được:",o:["2^{3} · 3 · 5","2 · 3^{2} · 5^{2}","2^{2} · 3^{2} · 5","2^{2} · 3 · 5^{2}"],a:2,e:"180 = 4 · 45 = 2^{2} · 3^{2} · 5."},
+{lv:3,q:"Số 180 có bao nhiêu ước tự nhiên?",o:["18","12","16","20"],a:0,e:"180 = 2^{2} · 3^{2} · 5 nên số ước là (2 + 1)(2 + 1)(1 + 1) = 18."},
+{lv:3,q:"Có bao nhiêu số tự nhiên có ba chữ số chia hết cho 5?",o:["179","180","181","200"],a:1,e:"Từ 100 đến 995: (995 − 100) : 5 + 1 = 180."},
+{lv:3,q:"Có bao nhiêu số nguyên tố p để p + 10 và p + 14 cùng là số nguyên tố?",o:["0","1","2","3"],a:1,e:"Xét số dư khi chia p cho 3: nếu p chia 3 dư 1 thì p + 14 chia hết cho 3, nếu dư 2 thì p + 10 chia hết cho 3 (đều lớn hơn 3). Vậy p = 3, khi đó 13 và 17 đều là số nguyên tố. Chỉ có 1 giá trị."},
+{lv:3,q:"Số 30! tận cùng bằng bao nhiêu chữ số 0?",o:["6","7","8","9"],a:1,e:"Số thừa số 5 là 30 : 5 + 30 : 25 = 6 + 1 = 7 nên có 7 chữ số 0."},
+{lv:4,q:"Với mọi số tự nhiên n, tích n(n + 1)(2n + 1) luôn chia hết cho số lớn nhất là:",o:["12","8","6","4"],a:2,e:"Tích luôn chia hết cho 2 và cho 3 nên chia hết cho 6. Với n = 1 tích bằng 6 nên không có số lớn hơn."},
+{lv:4,q:"Có bao nhiêu cặp số nguyên tố có tổng bằng 2025?",o:["1","2","0","Nhiều hơn 2"],a:2,e:"Tổng lẻ nên có một số bằng 2, số kia là 2023 = 7 · 17^{2} không là số nguyên tố. Vậy không có cặp nào."},
+{lv:4,q:"Có bao nhiêu số có hai chữ số chia hết cho 6 nhưng không chia hết cho 5?",o:["15","13","18","12"],a:3,e:"Có 15 số có hai chữ số chia hết cho 6 (12; 18; …; 96). Trong đó 30, 60, 90 chia hết cho 5. Còn 15 − 3 = 12 số."}
+]});
+EXT("t3",{quiz:[
+{lv:1,q:"ƯCLN(24; 36) bằng:",o:["6","12","18","72"],a:1,e:"24 = 2^{3} · 3 và 36 = 2^{2} · 3^{2} nên ƯCLN = 2^{2} · 3 = 12."},
+{lv:2,q:"BCNN(6; 15) bằng:",o:["30","60","90","15"],a:0,e:"6 = 2 · 3 và 15 = 3 · 5 nên BCNN = 2 · 3 · 5 = 30."},
+{lv:3,q:"Phân số tối giản bằng {{48|72}} là:",o:["{{1|2}}","{{3|4}}","{{2|3}}","{{4|6}}"],a:2,e:"ƯCLN(48; 72) = 24 nên {{48|72}} = {{2|3}}."},
+{lv:3,q:"An trực nhật 4 ngày một lần, Bình 6 ngày một lần. Hôm nay hai bạn cùng trực, sau ít nhất bao nhiêu ngày lại cùng trực?",o:["2","10","12","24"],a:2,e:"Số ngày là BCNN(4; 6) = 12."},
+{lv:3,q:"ƯCLN(84; 126; 210) bằng:",o:["14","21","84","42"],a:3,e:"84 = 2^{2}·3·7; 126 = 2·3^{2}·7; 210 = 2·3·5·7. Thừa số chung: 2 · 3 · 7 = 42."},
+{lv:3,q:"BCNN(12; 18; 30) bằng:",o:["90","180","360","60"],a:1,e:"12 = 2^{2}·3; 18 = 2·3^{2}; 30 = 2·3·5. BCNN = 2^{2} · 3^{2} · 5 = 180."},
+{lv:3,q:"Số tự nhiên nhỏ nhất chia 8 dư 6, chia 10 dư 8, chia 12 dư 10 là:",o:["120","238","118","122"],a:2,e:"Thêm 2 vào số đó thì chia hết cho 8, 10, 12 nên n + 2 = BCNN(8; 10; 12) = 120. Vậy n = 118."},
+{lv:4,q:"Hai số tự nhiên a &lt; b có tổng 90 và ƯCLN bằng 15. Có bao nhiêu cặp (a; b) như vậy?",o:["3","2","1","4"],a:2,e:"Đặt a = 15m, b = 15n với m &lt; n nguyên tố cùng nhau, m + n = 6. Chỉ có (1; 5), vì (2; 4) có ƯCLN 2 và (3; 3) không thỏa m &lt; n."},
+{lv:4,q:"ƯCLN(3n + 2; 5n + 3) với mọi số tự nhiên n bằng:",o:["3","1","2","5"],a:1,e:"Ước chung d chia hết 5(3n + 2) − 3(5n + 3) = 1 nên d = 1."},
+{lv:4,q:"Hai số tự nhiên có BCNN bằng 180 và ƯCLN bằng 6. Biết một số là 36, số kia là:",o:["15","30","60","45"],a:1,e:"Tích hai số = ƯCLN · BCNN = 6 · 180 = 1080 nên số kia là 1080 : 36 = 30."}
+]});
+EXT("t4",{quiz:[
+{lv:1,q:"Kết quả của (−12) + 7 là:",o:["−19","−5","5","19"],a:1,e:"Hai số khác dấu: lấy 12 − 7 = 5 và mang dấu của số có giá trị tuyệt đối lớn hơn, được −5."},
+{lv:1,q:"Kết quả của 6 − (−4) là:",o:["10","2","−2","−10"],a:0,e:"6 − (−4) = 6 + 4 = 10."},
+{lv:2,q:"Giá trị của (−2)^{3} · (−3)^{2} là:",o:["72","−72","54","−54"],a:1,e:"(−2)^{3} = −8 và (−3)^{2} = 9 nên tích bằng −72."},
+{lv:3,q:"Có bao nhiêu số nguyên x thỏa −7 &lt; x ≤ 3?",o:["9","10","11","12"],a:1,e:"x chạy từ −6 đến 3 nên có 3 − (−6) + 1 = 10 số."},
+{lv:3,q:"Tổng tất cả các số nguyên x thỏa |x| &lt; 5 là:",o:["5","0","10","−5"],a:1,e:"x ∈ {−4; −3; …; 4}, các cặp số đối triệt tiêu nên tổng bằng 0."},
+{lv:3,q:"Giá trị của A = 1 − 2 + 3 − 4 + … + 99 − 100 là:",o:["50","−100","−50","0"],a:2,e:"Nhóm thành 50 cặp (1 − 2), (3 − 4), …, mỗi cặp bằng −1 nên A = −50."},
+{lv:3,q:"Biết |2x − 5| = 9. Tổng các giá trị của x là:",o:["−5","9","5","7"],a:2,e:"2x − 5 = 9 cho x = 7 và 2x − 5 = −9 cho x = −2. Tổng 7 + (−2) = 5."},
+{lv:4,q:"Có bao nhiêu cặp số nguyên (x; y) thỏa x · y = 6?",o:["4","6","8","12"],a:2,e:"x là một trong 8 ước nguyên của 6: ±1, ±2, ±3, ±6, mỗi x cho đúng một y."},
+{lv:4,q:"Giá trị nhỏ nhất của |x − 1| + |x − 3| + |x − 5| là:",o:["6","2","4","8"],a:2,e:"Biểu thức nhỏ nhất khi x là số ở giữa, x = 3: 2 + 0 + 2 = 4."},
+{lv:4,q:"Giá trị lớn nhất của 10 − |x − 2| − |y + 3| là:",o:["12","10","15","7"],a:1,e:"|x − 2| ≥ 0 và |y + 3| ≥ 0 nên biểu thức ≤ 10, đạt khi x = 2, y = −3."}
+]});
+EXT("t5",{quiz:[
+{lv:1,q:"Kết quả của {{3|4}} + {{1|6}} là:",o:["{{4|10}}","{{11|12}}","{{5|6}}","{{3|5}}"],a:1,e:"{{3|4}} + {{1|6}} = {{9|12}} + {{2|12}} = {{11|12}}."},
+{lv:2,q:"Phân số tối giản bằng {{36|84}} là:",o:["{{6|14}}","{{3|7}}","{{9|21}}","{{4|9}}"],a:1,e:"ƯCLN(36; 84) = 12 nên {{36|84}} = {{3|7}}."},
+{lv:3,q:"Giá trị của {{1|2·4}} + {{1|4·6}} + {{1|6·8}} là:",o:["{{1|8}}","{{3|8}}","{{3|16}}","{{5|16}}"],a:2,e:"{{1|2·4}} = {{1|2}}({{1|2}} − {{1|4}}) và tương tự, tổng bằng {{1|2}}({{1|2}} − {{1|8}}) = {{3|16}}."},
+{lv:3,q:"Tìm x &gt; 0 biết {{x|3}} = {{12|x}}.",o:["6","4","9","12"],a:0,e:"x · x = 3 · 12 = 36 nên x = 6."},
+{lv:3,q:"Phân số nào lớn nhất trong các phân số {{5|6}}, {{7|8}}, {{9|10}}, {{4|5}}?",o:["{{5|6}}","{{7|8}}","{{9|10}}","{{4|5}}"],a:2,e:"Phần bù đến 1 lần lượt là {{1|6}}, {{1|8}}, {{1|10}}, {{1|5}}. Phần bù nhỏ nhất là {{1|10}} nên {{9|10}} lớn nhất."},
+{lv:3,q:"Ngày đầu An đọc {{1|3}} số trang, ngày hai đọc {{1|2}} số trang còn lại thì còn 60 trang. Quyển sách có bao nhiêu trang?",o:["120","150","180","240"],a:2,e:"Sau ngày 1 còn {{2|3}} quyển. Ngày 2 đọc {{1|2}} của {{2|3}} là {{1|3}} quyển, còn lại {{1|3}} quyển = 60 trang. Cả quyển 180 trang."},
+{lv:3,q:"Biết {{2|3}} của x bằng {{3|4}} của 24. Giá trị của x là:",o:["27","24","32","36"],a:0,e:"{{3|4}} của 24 là 18. {{2|3}} · x = 18 nên x = 27."},
+{lv:4,q:"Giá trị của 1 − {{1|2}} − {{1|4}} − {{1|8}} − {{1|16}} là:",o:["{{15|16}}","{{1|8}}","{{1|16}}","0"],a:2,e:"{{1|2}} + {{1|4}} + {{1|8}} + {{1|16}} = {{15|16}} nên hiệu là 1 − {{15|16}} = {{1|16}}."},
+{lv:4,q:"Có bao nhiêu phân số có tử số bằng 12, lớn hơn {{1|5}} và nhỏ hơn {{1|4}}?",o:["11","10","12","13"],a:0,e:"{{1|5}} &lt; {{12|m}} &lt; {{1|4}} nghĩa là 48 &lt; m &lt; 60, nên m = 49, 50, …, 59, có 11 số."},
+{lv:4,q:"Có bao nhiêu số tự nhiên n để {{n + 3|n + 1}} là số tự nhiên?",o:["3","1","2","4"],a:2,e:"{{n + 3|n + 1}} = 1 + {{2|n + 1}}. n + 1 là ước của 2 nên n + 1 = 1 hoặc 2, tức n = 0 hoặc n = 1."}
+]});
+EXT("t6",{quiz:[
+{lv:1,q:"Viết 0,25 dưới dạng phần trăm:",o:["2,5%","25%","250%","0,25%"],a:1,e:"0,25 = {{25|100}} = 25%."},
+{lv:1,q:"15% của 240 là:",o:["24","16","36","48"],a:2,e:"240 · 15 : 100 = 36."},
+{lv:2,q:"Kết quả của 12,5 × 0,8 là:",o:["1","100","10","9,6"],a:2,e:"12,5 × 0,8 = 10."},
+{lv:3,q:"Lớp có 40 học sinh, trong đó 35% là nam. Số học sinh nữ là:",o:["14","26","28","24"],a:1,e:"Nữ chiếm 100% − 35% = 65%, 40 · 65 : 100 = 26."},
+{lv:3,q:"Hai số có tổng 12,5, số lớn hơn số bé 2,5. Số lớn là:",o:["7,5","5","10","8"],a:0,e:"Số lớn = (12,5 + 2,5) : 2 = 7,5."},
+{lv:3,q:"Tìm x biết x + 20% · x = 36.",o:["28","32","30","25"],a:2,e:"x + 0,2x = 1,2x = 36 nên x = 30."},
+{lv:3,q:"Sau khi giảm 20%, một món hàng giá 240 000 đồng. Giá ban đầu là:",o:["288 000 đồng","300 000 đồng","260 000 đồng","320 000 đồng"],a:1,e:"240 000 là 80% giá ban đầu nên giá ban đầu là 240 000 : 0,8 = 300 000 đồng."},
+{lv:4,q:"Gửi 100 triệu đồng với lãi suất 8% một năm, lãi nhập vốn. Sau 2 năm có:",o:["116 triệu","116,4 triệu","116,64 triệu","108 triệu"],a:2,e:"Sau năm 1: 108 triệu. Sau năm 2: 108 · 1,08 = 116,64 triệu."},
+{lv:4,q:"Có 200 g dung dịch muối 20%. Cần cho bay hơi bao nhiêu gam nước để được dung dịch 25%?",o:["50","20","40","60"],a:2,e:"Lượng muối 40 g không đổi. Dung dịch 25% nặng 40 : 0,25 = 160 g nên phải bay hơi 200 − 160 = 40 g."},
+{lv:4,q:"Kho có gạo tẻ chiếm 60%, còn lại là gạo nếp. Bán 100 kg gạo tẻ thì gạo tẻ chiếm 50% tổng số gạo còn lại. Ban đầu kho có:",o:["400 kg","600 kg","500 kg","250 kg"],a:2,e:"Gạo nếp = 0,4T không đổi. Sau khi bán, gạo tẻ cũng bằng gạo nếp: 0,6T − 100 = 0,4T nên T = 500 kg."}
+]});
+EXT("t7",{quiz:[
+{lv:2,q:"Tổng hai số là 90, số lớn gấp 4 lần số bé. Số lớn là:",o:["18","72","60","45"],a:1,e:"Tổng có 1 + 4 = 5 phần. Số bé = 90 : 5 = 18, số lớn = 72."},
+{lv:3,q:"Có 36 con gà và chó, tổng cộng 100 chân. Số chó là:",o:["14","12","16","22"],a:0,e:"Giả sử toàn gà: 36 · 2 = 72 chân, thiếu 28 chân. Mỗi con chó thay gà thêm 2 chân nên có 28 : 2 = 14 chó."},
+{lv:3,q:"Một người đi từ A đến B với vận tốc 40 km/h, quay về với vận tốc 60 km/h. Vận tốc trung bình cả đi lẫn về là:",o:["50 km/h","45 km/h","48 km/h","52 km/h"],a:2,e:"Giả sử quãng đường 120 km: đi mất 3 giờ, về mất 2 giờ. Vận tốc trung bình = 240 : 5 = 48 km/h."},
+{lv:3,q:"An làm xong một việc trong 6 ngày, Bình làm xong trong 12 ngày. Làm chung thì xong sau:",o:["3 ngày","6 ngày","4 ngày","9 ngày"],a:2,e:"Mỗi ngày làm chung được {{1|6}} + {{1|12}} = {{1|4}} công việc nên xong sau 4 ngày."},
+{lv:4,q:"Tuổi cha gấp 4 lần tuổi con. Sau 8 năm nữa tuổi cha gấp 2,5 lần tuổi con. Tuổi con hiện nay là:",o:["6","10","8","12"],a:2,e:"Gọi tuổi con là x: 4x + 8 = 2,5(x + 8) nên 1,5x = 12, x = 8."},
+{lv:4,q:"Trồng cây quanh hồ có chu vi 240 m, hai cây liên tiếp cách nhau 8 m. Số cây cần trồng là:",o:["30","29","31","32"],a:0,e:"Đường kín nên số cây = 240 : 8 = 30."},
+{lv:4,q:"Vòi 1 chảy một mình đầy bể sau 6 giờ, vòi 2 một mình sau 9 giờ. Mở cả hai vòi 2 giờ rồi khóa vòi 1, vòi 2 chảy tiếp. Tổng thời gian để bể đầy là:",o:["7 giờ","5 giờ","8 giờ","6 giờ"],a:3,e:"Hai vòi mỗi giờ được {{1|6}} + {{1|9}} = {{5|18}} bể, 2 giờ được {{5|9}} bể. Còn {{4|9}} bể, vòi 2 mỗi giờ {{1|9}} bể nên cần thêm 4 giờ. Tổng 6 giờ."}
+]});
+EXT("t8",{quiz:[
+{lv:1,q:"Đoạn thẳng AB = 8 cm, I là trung điểm của AB. Độ dài AI là:",o:["2 cm","4 cm","8 cm","16 cm"],a:1,e:"AI = AB : 2 = 4 cm."},
+{lv:1,q:"Hai góc phụ nhau, một góc bằng 35°. Góc còn lại bằng:",o:["145°","55°","65°","35°"],a:1,e:"Hai góc phụ nhau có tổng 90° nên góc kia là 90° − 35° = 55°."},
+{lv:2,q:"Hai góc kề bù, một góc 110°. Góc còn lại bằng:",o:["90°","80°","250°","70°"],a:3,e:"Hai góc kề bù có tổng 180° nên góc kia là 180° − 110° = 70°."},
+{lv:3,q:"Trên một đường thẳng có 8 điểm phân biệt. Số đoạn thẳng tạo thành là:",o:["16","24","28","56"],a:2,e:"8 · 7 : 2 = 28 đoạn thẳng."},
+{lv:3,q:"Cho 8 điểm, không có ba điểm nào thẳng hàng. Số tam giác có đỉnh là ba trong các điểm đó là:",o:["336","112","56","28"],a:2,e:"Số cách chọn 3 điểm là 8 · 7 · 6 : 6 = 56, mỗi cách cho một tam giác vì không có ba điểm thẳng hàng."},
+{lv:3,q:"Trên một đường thẳng lấy 5 điểm phân biệt. Số tia có gốc là một trong 5 điểm đó là:",o:["5","15","10","20"],a:2,e:"Mỗi điểm là gốc của đúng 2 tia đối nhau nên có 5 · 2 = 10 tia."},
+{lv:3,q:"Cho xÔy = 120°, tia Oz nằm trong góc đó sao cho xÔz = 2 · zÔy. Số đo xÔz là:",o:["60°","80°","40°","90°"],a:1,e:"xÔz + zÔy = 120° và xÔz = 2 · zÔy nên 3 · zÔy = 120°, zÔy = 40°, xÔz = 80°."},
+{lv:4,q:"Cho 12 điểm, trong đó có đúng 5 điểm thẳng hàng, ngoài ra không có ba điểm nào thẳng hàng. Số đường thẳng đi qua ít nhất hai điểm là:",o:["66","56","57","61"],a:2,e:"12 điểm không thẳng hàng cho 66 đường thẳng. 5 điểm thẳng hàng chỉ tạo 1 đường thay vì 10. Vậy 66 − 10 + 1 = 57."},
+{lv:4,q:"Số giao điểm tối đa của 9 đường thẳng phân biệt là:",o:["36","18","72","81"],a:0,e:"Hai đường thẳng cắt nhau cho một giao điểm, nhiều nhất là 9 · 8 : 2 = 36 giao điểm."},
+{lv:3,q:"AB = 18 cm, M là trung điểm của AB, N là trung điểm của MB. Độ dài AN là:",o:["12 cm","14 cm","13,5 cm","9 cm"],a:2,e:"MB = 9 cm, MN = 4,5 cm. M nằm giữa A và N nên AN = AM + MN = 9 + 4,5 = 13,5 cm."}
+]});
+EXT("t9",{quiz:[
+{lv:1,q:"Chu vi hình chữ nhật có chiều dài 9 cm, chiều rộng 4 cm là:",o:["13 cm","26 cm","36 cm","18 cm"],a:1,e:"(9 + 4) · 2 = 26 cm."},
+{lv:1,q:"Diện tích hình vuông cạnh 7 cm là:",o:["49 cm²","28 cm²","14 cm²","42 cm²"],a:0,e:"7 · 7 = 49 cm²."},
+{lv:2,q:"Diện tích tam giác có đáy 12 cm, chiều cao 7 cm là:",o:["84 cm²","19 cm²","42 cm²","21 cm²"],a:2,e:"12 · 7 : 2 = 42 cm²."},
+{lv:3,q:"Hình thang có hai đáy 8 cm và 12 cm, chiều cao 5 cm. Diện tích là:",o:["60 cm²","100 cm²","50 cm²","40 cm²"],a:2,e:"(8 + 12) · 5 : 2 = 50 cm²."},
+{lv:3,q:"Hình chữ nhật có chiều dài tăng 20%, chiều rộng giảm 20%. Diện tích thay đổi thế nào?",o:["Tăng 4%","Giảm 4%","Không đổi","Giảm 2%"],a:1,e:"Diện tích mới = 1,2 · 0,8 = 0,96 diện tích cũ, tức giảm 4%."},
+{lv:3,q:"Hình thoi có chu vi 40 cm, một đường chéo dài 12 cm. Đường chéo còn lại dài:",o:["8 cm","14 cm","16 cm","18 cm"],a:2,e:"Cạnh dài 10 cm. Nửa đường chéo đã biết là 6 cm nên nửa đường chéo kia là 8 cm (tam giác vuông 6-8-10), đường chéo kia dài 16 cm."},
+{lv:3,q:"Hình vuông cạnh 10 cm bị cắt bỏ bốn góc, mỗi góc là một tam giác vuông cân có cạnh góc vuông 3 cm. Diện tích phần còn lại là:",o:["64 cm²","88 cm²","82 cm²","91 cm²"],a:2,e:"Mỗi tam giác có diện tích 3 · 3 : 2 = 4,5 cm². Phần còn lại: 100 − 4 · 4,5 = 82 cm²."},
+{lv:4,q:"Tam giác ABC có M thuộc BC sao cho BM = 2 · MC, diện tích tam giác ABC là 60 cm². Diện tích tam giác ABM là:",o:["20 cm²","30 cm²","40 cm²","45 cm²"],a:2,e:"Hai tam giác chung đường cao hạ từ A, BM = {{2|3}} BC nên S(ABM) = {{2|3}} · 60 = 40 cm²."},
+{lv:4,q:"Hình thang có đáy lớn gấp 3 lần đáy nhỏ, chiều cao 8 cm, diện tích 96 cm². Đáy lớn dài:",o:["18 cm","12 cm","24 cm","16 cm"],a:0,e:"Gọi đáy nhỏ là a thì (a + 3a) · 8 : 2 = 16a = 96 nên a = 6 cm, đáy lớn là 18 cm."},
+{lv:4,q:"Hình vuông ABCD cạnh 12 cm, E là trung điểm BC, F là trung điểm CD. Diện tích tam giác AEF là:",o:["72 cm²","48 cm²","54 cm²","60 cm²"],a:2,e:"Lấy 144 trừ ba tam giác: ABE = 36, ADF = 36, CEF = 6 · 6 : 2 = 18. Còn 144 − 90 = 54 cm²."}
+]});
+EXT("t10",{quiz:[
+{lv:1,q:"Điểm của 5 bài kiểm tra là 7; 8; 9; 6; 10. Điểm trung bình là:",o:["7","8","9","40"],a:1,e:"(7 + 8 + 9 + 6 + 10) : 5 = 40 : 5 = 8."},
+{lv:1,q:"Gieo một đồng xu 50 lần, mặt sấp xuất hiện 22 lần. Xác suất thực nghiệm mặt sấp là:",o:["0,22","0,44","0,5","0,56"],a:1,e:"{{22|50}} = 0,44."},
+{lv:2,q:"Lớp có 20 bạn: 3 bạn được 5 điểm, 9 bạn được 7 điểm, 8 bạn được 9 điểm. Điểm trung bình là:",o:["7","7,5","8","7,8"],a:1,e:"(3 · 5 + 9 · 7 + 8 · 9) : 20 = (15 + 63 + 72) : 20 = 7,5."},
+{lv:3,q:"Trung bình cộng của ba số là 24. Số thứ nhất gấp đôi số thứ hai, số thứ ba bằng 30. Số thứ nhất là:",o:["14","24","28","30"],a:2,e:"Tổng ba số là 72, hai số đầu có tổng 42. Số thứ hai là 42 : 3 = 14, số thứ nhất là 28."},
+{lv:3,q:"Một xạ thủ bắn 80 phát, trúng 68 phát. Xác suất thực nghiệm bắn trúng là:",o:["0,8","0,68","0,85","0,9"],a:2,e:"{{68|80}} = 0,85."},
+{lv:3,q:"Kiểm tra 200 bóng đèn thấy 6 bóng hỏng. Dự đoán trong lô 5000 bóng có khoảng bao nhiêu bóng hỏng?",o:["150","200","100","120"],a:0,e:"Tỉ lệ hỏng là {{6|200}} = 0,03. 5000 · 0,03 = 150 bóng."},
+{lv:3,q:"Điểm trung bình của 4 bạn là 8. Thêm bạn thứ năm được 10 điểm. Điểm trung bình của 5 bạn là:",o:["8,4","9","8,2","8,5"],a:0,e:"(4 · 8 + 10) : 5 = 42 : 5 = 8,4."},
+{lv:4,q:"Trung bình cộng của 7 số là 15. Nếu thay số 9 bằng số 30 thì trung bình cộng mới là:",o:["16","17","18","19"],a:2,e:"Tổng cũ 105, tổng mới 105 − 9 + 30 = 126, trung bình mới 126 : 7 = 18."},
+{lv:4,q:"Lấy ngẫu nhiên có hoàn lại 120 lần từ hộp có 36 bi (đỏ, xanh, vàng): 30 lần đỏ, 50 lần xanh, còn lại vàng. Ước lượng số bi vàng trong hộp:",o:["12","9","10","15"],a:0,e:"Vàng 120 − 30 − 50 = 40 lần, chiếm {{1|3}}. Số bi vàng khoảng 36 : 3 = 12."},
+{lv:4,q:"Trung bình cộng của các số tự nhiên từ 1 đến n bằng 8,5. Giá trị của n là:",o:["17","15","16","18"],a:2,e:"Trung bình của 1, 2, …, n là (n + 1) : 2 = 8,5 nên n = 16."}
+]});
+</script>
 <script>/* Hình minh họa SVG cho công thức hình học — khóa theo tên công thức */
 (function(){
 var G=window.GEO={};
