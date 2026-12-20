@@ -8,21 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
-<style>
-:root{
+<style>:root{
   /* Bố cục: thanh trái "Đội hình" + khu học chính; đỏ Pháo thủ làm điểm nhấn duy nhất */
   --red:#EF0107; --red-d:#b80005; --navy:#063672; --gold:#9C824A;
   --bg:#eef1f6; --card:#ffffff; --ink:#0d1b2e; --mute:#5b6b82; --line:#d6dde8;
   --ok:#14804a; --okbg:#e3f5ea; --bad:#c4121a; --badbg:#fde8e9; --hl:#fff6dc;
   --fd:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
-  --fb:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
+  --gs:#063672; --fb:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#07182f; --card:#0d2547; --ink:#eef3fb; --mute:#9fb2cc; --line:#1d3a64;
-  --ok:#59d08c; --okbg:#0f3a2a; --bad:#ff7a80; --badbg:#47121a; --hl:#2a2a14; --gold:#d4b878; color-scheme:dark;}}
+  --ok:#59d08c; --okbg:#0f3a2a; --bad:#ff7a80; --badbg:#47121a; --hl:#2a2a14; --gold:#d4b878; --gs:#8db3ec; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#07182f; --card:#0d2547; --ink:#eef3fb; --mute:#9fb2cc; --line:#1d3a64;
-  --ok:#59d08c; --okbg:#0f3a2a; --bad:#ff7a80; --badbg:#47121a; --hl:#2a2a14; --gold:#d4b878; color-scheme:dark;}
+  --ok:#59d08c; --okbg:#0f3a2a; --bad:#ff7a80; --badbg:#47121a; --hl:#2a2a14; --gold:#d4b878; --gs:#8db3ec; color-scheme:dark;}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -108,6 +107,10 @@ a{color:var(--red)}
 sup,sub{line-height:0}
 
 /* Ví dụ */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:2px solid var(--navy);background:transparent;border-radius:20px;padding:4px 14px;font:700 15px var(--fd);text-transform:uppercase;letter-spacing:.05em}
+.chip:hover{background:var(--bg)}
+.chip.on{background:var(--navy);color:#fff}
 .ex{border:1px solid var(--line);border-radius:6px;margin:0 0 16px;overflow:hidden}
 .ex-h{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--bg);flex-wrap:wrap}
 .lv{font:700 14px var(--fd);text-transform:uppercase;letter-spacing:.07em;padding:3px 10px;border-radius:3px;color:#fff}
@@ -164,6 +167,64 @@ sup,sub{line-height:0}
 }
 @media (max-width:480px){.hero{padding:22px 16px}.panel{padding:14px}.score .big{font-size:64px}}
 
+/* Hình minh họa công thức hình học */
+.gfig{display:block;width:100%;max-width:300px;height:auto;margin:10px auto 2px;background:var(--card);border:1px dashed var(--line);border-radius:6px}
+.gfig .gl{stroke:var(--gs);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gfig .gl.thin{stroke-width:1.2}.gfig .gl.thick{stroke-width:3.2}
+.gfig .gl.red{stroke:var(--red)}.gfig .gl.dash{stroke-dasharray:5 4;stroke-width:1.6}
+.gfig .gl.dim{stroke:var(--mute);stroke-width:1.2}
+.gfig .gp{fill:var(--gs);fill-opacity:.1;stroke:var(--gs);stroke-width:2;stroke-linejoin:round}
+.gfig .gp.nofill{fill:none}.gfig .gp.hl{fill:var(--red);fill-opacity:.22}.gfig .gp.hl2{fill:var(--gs);fill-opacity:.22}
+.gfig .ga{fill:none;stroke:var(--gs);stroke-width:2}.gfig .ga.r{stroke:var(--red)}.gfig .ga.n{stroke:var(--gs)}.gfig .ga.g{stroke:var(--gold);stroke-dasharray:4 3}
+.gfig .gd{fill:var(--gs)}
+.gfig .gt{font:500 12.5px var(--fb);fill:var(--ink)}
+.gfig .gt.b{font-weight:700}.gfig .gt.r{fill:var(--red)}.gfig .gt.n{fill:var(--gs)}.gfig .gt.g{fill:var(--gold)}
+:root[data-theme="dark"] .gfig .gt.r,:root:not([data-theme="light"]) .gfig .gt.r{}
+
+/* Video minh họa lời giải */
+.btn.v{background:var(--red);color:#fff;border-color:var(--red)}
+.vpbox:empty{display:none}
+.vp{margin:12px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);max-width:560px}
+.vp-h{background:var(--navy);color:#fff;font:700 14px var(--fd);text-transform:uppercase;letter-spacing:.05em;padding:7px 12px;border-bottom:3px solid var(--red)}
+.vp-svg{display:block;width:100%;height:auto;background:var(--bg)}
+.vp-svg g.vs{opacity:0;transition:opacity .5s}
+.vp-svg g.vs.on{opacity:1}
+.vp-svg .dl{stroke-dasharray:1;stroke-dashoffset:1}
+.vp-svg g.vs.on .dl{stroke-dashoffset:0;transition:stroke-dashoffset 1s .1s}
+.vp-svg .vt{font:500 13px var(--fb);fill:var(--ink)}
+.vp-svg .vt.b{font-weight:700}.vp-svg .vt.sm{font-size:11px}
+.vp-svg .vt.r{fill:var(--red)}.vp-svg .vt.n{fill:var(--gs)}.vp-svg .vt.g{fill:var(--gold)}
+.vp-svg .vl{stroke:var(--gs);stroke-width:2;fill:none;stroke-linecap:round}
+.vp-svg .vl.thin{stroke-width:1.2}.vp-svg .vl.thick{stroke-width:4}.vp-svg .vl.r{stroke:var(--red)}.vp-svg .vl.n{stroke:var(--gs)}.vp-svg .vl.g{stroke:var(--gold)}
+.vp-svg .vl.dim{stroke:var(--mute);stroke-width:1.2}.vp-svg .vl.dash{stroke-dasharray:5 4}
+.vp-svg line.vl.dash.dl{stroke-dasharray:5 4;stroke-dashoffset:0}
+.vp-svg .vr{fill:none;stroke:var(--gs);stroke-width:1.6}
+.vp-svg .vr.b{fill:var(--gs);fill-opacity:.15}.vp-svg .vr.r{fill:var(--red);fill-opacity:.55;stroke:var(--red)}
+.vp-svg .vr.g{fill:var(--gold);fill-opacity:.55;stroke:var(--gold)}.vp-svg .vr.hl{fill:var(--hl);stroke:var(--gold);stroke-dasharray:4 3}
+.vp-svg .vr.bf{fill:var(--gs);fill-opacity:.2}.vp-svg .vr.rf{fill:var(--red);fill-opacity:.25;stroke:var(--red)}
+.vp-svg .vr.gf{fill:var(--gold);fill-opacity:.35;stroke:var(--gold)}.vp-svg .vr.o{stroke:var(--red);stroke-width:3}
+.vp-svg .vr.ghost{stroke:var(--mute);stroke-dasharray:4 3;fill:none}
+.vp-cap{padding:10px 14px;font-size:15.5px;line-height:1.55;min-height:5.2em;border-top:1px solid var(--line)}
+.vp-ctl{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.vpb{border:1px solid var(--line);background:var(--bg);border-radius:6px;min-width:40px;min-height:40px;font-size:16px;line-height:1}
+.vpb.pl{background:var(--red);color:#fff;border-color:var(--red)}
+.vp-dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.vp-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--gs);background:transparent;padding:0}
+.vp-dot.on{background:var(--gs)}.vp-dot.cur{background:var(--red);border-color:var(--red)}
+.vp-n{font:700 13px var(--fd);color:var(--mute);min-width:34px;text-align:right}
+
+.gfig .gt.sm{font-size:11px;font-weight:500}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0 4px}
+.figrow .gfig{margin:0 auto}
+.vm{display:inline-block;font:700 12px var(--fb);color:var(--red);white-space:nowrap}
+.tile p.vm{margin:4px 0 0}
+.vbadge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;font:700 12px var(--fb);padding:2px 10px;margin-left:8px}
+
+.gfig .gt.sm.b{font-weight:700}
+
+.nav.on .vm,.tab.on .vm{color:#fff}
+
+.gfig .gp.g{fill:var(--gold);fill-opacity:.65;stroke:var(--gold)}
 </style>
 </head>
 <body>
@@ -186,15 +247,14 @@ sup,sub{line-height:0}
   <main class="main" id="app"></main>
 </div>
 <p class="foot">Bài tập tự soạn theo chương trình Toán 6 và mở rộng cho lớp chuyên. Tiến độ lưu trên trình duyệt này.</p>
-<script>
-window.TOPICS=window.TOPICS||[];
+<script>window.TOPICS=window.TOPICS||[];
 TOPICS.push({
 id:"t1",n:1,name:"Số tự nhiên, lũy thừa, tính nhanh",
 blurb:"Thứ tự phép tính, lũy thừa, tổng dãy cách đều, chữ số tận cùng, so sánh lũy thừa.",
 theory:[
 {h:"Tập hợp số tự nhiên",html:"<p>ℕ = {0; 1; 2; 3; …}, ℕ* = {1; 2; 3; …}. Tập hợp viết bằng cách liệt kê các phần tử hoặc nêu tính chất đặc trưng, ví dụ A = {x ∈ ℕ | x là số chẵn, x &lt; 10}.</p><p>Hai số tự nhiên liên tiếp hơn kém nhau 1 đơn vị. Hai số chẵn (hoặc lẻ) liên tiếp hơn kém nhau 2 đơn vị.</p>"},
 {h:"Thứ tự thực hiện phép tính",html:"<ul><li>Biểu thức không có ngoặc: lũy thừa, rồi nhân và chia (từ trái sang phải), rồi cộng và trừ.</li><li>Biểu thức có ngoặc: ( ) trước, rồi [ ], rồi { }.</li></ul>"},
-{h:"Lũy thừa",html:"<p>a^{n} = a·a·…·a (n thừa số a). Quy ước a^{1} = a, a^{0} = 1 (a ≠ 0).</p><p>Hai lũy thừa cùng cơ số: nhân thì cộng số mũ, chia thì trừ số mũ. Lũy thừa của lũy thừa: nhân số mũ.</p><div class='note'><b>Lưu ý:</b> (a^{m})^{n} khác a^{(m^{n})}. Ví dụ (2^{3})^{2} = 2^{6} = 64 còn 2^{(3²)} = 2^{9} = 512.</div>"},
+{h:"Lũy thừa",html:"<p>a^{n} = a·a·…·a (n thừa số a). Quy ước a^{1} = a, a^{0} = 1 (a ≠ 0).</p><p>Hai lũy thừa cùng cơ số: nhân thì cộng số mũ, chia thì trừ số mũ. Lũy thừa của lũy thừa: nhân số mũ.</p><div class='note'><b>Lưu ý:</b> (a^{m})^{n} khác lũy thừa tầng a mũ (m mũ n). Ví dụ (2^{3})^{2} = 2^{6} = 64 còn 2 mũ (3²) = 2^{9} = 512.</div>"},
 {h:"Tính nhanh và tổng dãy cách đều",html:"<p>Dùng giao hoán, kết hợp, phân phối để nhóm các số tròn chục, tròn trăm, hoặc đặt thừa số chung. Với dãy cách đều, nhóm đầu với cuối thành các cặp có tổng bằng nhau.</p>"},
 {h:"So sánh lũy thừa và chữ số tận cùng",html:"<ul><li>So sánh: đưa về cùng cơ số (số mũ lớn hơn thì lớn hơn) hoặc cùng số mũ (cơ số lớn hơn thì lớn hơn), hoặc bắc cầu qua một số trung gian.</li><li>Chữ số tận cùng của a^{n} chỉ phụ thuộc chữ số tận cùng của a và n. Tận cùng 0, 1, 5, 6 giữ nguyên. Tận cùng 2, 3, 7, 8 lặp chu kỳ 4. Tận cùng 4, 9 lặp chu kỳ 2.</li></ul>"}
 ],
@@ -208,7 +268,7 @@ formulas:[
 {n:"Tổng n số tự nhiên đầu tiên",f:"1 + 2 + … + n = n(n+1) : 2"},
 {n:"Tổng n số lẻ đầu tiên",f:"1 + 3 + 5 + … + (2n−1) = n²"},
 {n:"Tổng các lũy thừa của 2",f:"1 + 2 + 2² + … + 2^{n} = 2^{n+1} − 1"},
-{n:"Chu kỳ chữ số tận cùng",f:"2: 2,4,8,6 · 3: 3,9,7,1 · 7: 7,9,3,1 · 8: 8,4,2,6",note:"Lấy số mũ chia 4 rồi xét số dư (dư 0 ứng với vị trí cuối chu kỳ)"}
+{n:"Chu kỳ chữ số tận cùng",f:"2: 2,4,8,6\n3: 3,9,7,1\n7: 7,9,3,1\n8: 8,4,2,6",note:"Lấy số mũ chia 4 rồi xét số dư (dư 0 ứng với vị trí cuối chu kỳ)"}
 ],
 examples:[
 {lv:1,q:"Tính: 2^{3}·2^{4} : 2^{5} + 3·(5² − 4²)",ans:["31"],sol:["2^{3}·2^{4} = 2^{7}; 2^{7} : 2^{5} = 2² = 4.","Trong ngoặc: 5² − 4² = 25 − 16 = 9, nên 3·9 = 27.","Kết quả: 4 + 27 = <b>31</b>."]},
@@ -223,7 +283,7 @@ quiz:[
 {q:"Số phần tử của tập hợp A = {3; 6; 9; …; 300} là:",o:["99","100","101","97"],a:1,e:"(300 − 3) : 3 + 1 = 100."},
 {q:"Tổng 1 + 3 + 5 + … + 99 bằng:",o:["2450","2500","2550","5000"],a:1,e:"Có 50 số hạng, tổng = (1 + 99)·50 : 2 = 2500 (cũng bằng 50²)."},
 {q:"Chữ số tận cùng của 2^{2025} là:",o:["2","4","6","8"],a:0,e:"Tận cùng của 2^{n} lặp chu kỳ 4: 2, 4, 8, 6. 2025 chia 4 dư 1 nên tận cùng là 2."},
-{q:"So sánh 2^{100} và 10^{30}:",o:["2^{100} &gt; 10^{30}","2^{100} &lt; 10^{30}","2^{100} = 10^{30}","Không so sánh được"],a:0,e:"2^{100} = (2^{10})^{10} = 1024^{10} &gt; 1000^{10} = 10^{30}."}
+{lv:3,q:"So sánh 2^{100} và 10^{30}:",o:["2^{100} &gt; 10^{30}","2^{100} &lt; 10^{30}","2^{100} = 10^{30}","Không so sánh được"],a:0,e:"2^{100} = (2^{10})^{10} = 1024^{10} &gt; 1000^{10} = 10^{30}."}
 ]
 });
 
@@ -243,7 +303,7 @@ formulas:[
 {n:"Chia hết cho 3 và 9",f:"Tổng chữ số chia hết cho 3 (hoặc 9)"},
 {n:"Chia hết cho 11",f:"(Σ chữ số hàng lẻ) − (Σ chữ số hàng chẵn) chia hết cho 11"},
 {n:"Hai số nguyên tố cùng nhau",f:"ƯCLN(m, n) = 1 và a chia hết m, n ⇒ a chia hết m·n"},
-{n:"Số liên tiếp",f:"n(n+1) chia hết cho 2 · n(n+1)(n+2) chia hết cho 6"},
+{n:"Số liên tiếp",f:"n(n+1) chia hết cho 2\nn(n+1)(n+2) chia hết cho 6"},
 {n:"Quy về ước của hằng số",f:"(n + a) chia hết (n + b) ⇒ (a − b) chia hết (n + b)"}
 ],
 examples:[
@@ -260,13 +320,11 @@ quiz:[
 {q:"Số 72 có bao nhiêu ước tự nhiên?",o:["9","10","12","14"],a:2,e:"72 = 2^{3}·3² nên số ước là (3+1)(2+1) = 12."},
 {q:"Cho A = 15 + 21 + x (x ∈ ℕ). A chia hết cho 3 khi và chỉ khi:",o:["x chia hết cho 3","x chia hết cho 9","x không chia hết cho 3","x chia hết cho 6"],a:0,e:"15 và 21 đều chia hết cho 3, nên A chia hết cho 3 khi x chia hết cho 3."},
 {q:"Tìm chữ số x để 5x7 chia hết cho 9:",o:["3","6","9","0"],a:1,e:"5 + x + 7 = 12 + x chia hết cho 9 thì x = 6 (tổng 18)."},
-{q:"Tích của ba số tự nhiên liên tiếp luôn chia hết cho số nào sau đây?",o:["6","12","8","10"],a:0,e:"Ví dụ 1·2·3 = 6 không chia hết cho 12, 8, 10. Tích ba số liên tiếp luôn chia hết cho 6."}
+{lv:3,q:"Tích của ba số tự nhiên liên tiếp luôn chia hết cho số nào sau đây?",o:["6","12","8","10"],a:0,e:"Ví dụ 1·2·3 = 6 không chia hết cho 12, 8, 10. Tích ba số liên tiếp luôn chia hết cho 6."}
 ]
 });
-
 </script>
-<script>
-window.TOPICS=window.TOPICS||[];
+<script>window.TOPICS=window.TOPICS||[];
 TOPICS.push({
 id:"t3",n:3,name:"ƯCLN, BCNN và bài toán ứng dụng",
 blurb:"Tìm ƯCLN, BCNN bằng thừa số nguyên tố, thuật toán Euclid, bài toán chia nhóm và lịch trùng.",
@@ -294,8 +352,6 @@ examples:[
 {lv:4,q:"Có bao nhiêu cặp số tự nhiên (a; b) với a &lt; b, a + b = 48 và ƯCLN(a; b) = 6?",ans:["2"],sol:["Đặt a = 6a′, b = 6b′ với ƯCLN(a′; b′) = 1 và a′ &lt; b′. Từ a + b = 48 có a′ + b′ = 8.","Các cặp (a′; b′) có tổng 8: (1; 7), (2; 6), (3; 5). Loại (2; 6) vì ƯCLN = 2.","Còn (1; 7) và (3; 5), tương ứng (6; 42) và (18; 30). Có <b>2</b> cặp."]}
 ],
 quiz:[
-{q:"ƯCLN(18; 30) bằng:",o:["3","6","9","12"],a:1,e:"18 = 2·3² và 30 = 2·3·5, ƯCLN = 2·3 = 6."},
-{q:"BCNN(8; 12) bằng:",o:["4","24","48","96"],a:1,e:"8 = 2³ và 12 = 2²·3, BCNN = 2³·3 = 24."},
 {q:"Hai số a, b có ƯCLN = 5 và BCNN = 60. Tích a·b bằng:",o:["65","300","12","55"],a:1,e:"a·b = ƯCLN · BCNN = 5·60 = 300."},
 {q:"Cặp số nào nguyên tố cùng nhau?",o:["12 và 18","21 và 35","15 và 28","14 và 21"],a:2,e:"15 = 3·5 và 28 = 2²·7 không có ước nguyên tố chung nên ƯCLN = 1. Các cặp còn lại có ước chung 6, 7, 7."},
 {q:"Lớp có 36 nam và 45 nữ, chia thành các tổ có số nam và số nữ như nhau. Nhiều nhất có bao nhiêu tổ?",o:["3","6","9","12"],a:2,e:"Số tổ là ƯCLN(36; 45) = 9 (mỗi tổ 4 nam, 5 nữ)."},
@@ -316,9 +372,9 @@ theory:[
 formulas:[
 {n:"Giá trị tuyệt đối",f:"|a| = a (a ≥ 0); |a| = −a (a &lt; 0)"},
 {n:"Phép trừ",f:"a − b = a + (−b)"},
-{n:"Quy tắc dấu",f:"(+)(+) = + · (−)(−) = + · (+)(−) = −"},
+{n:"Quy tắc dấu",f:"(+)(+) = +\n(−)(−) = +\n(+)(−) = −"},
 {n:"Phương trình |x| = a",f:"a &gt; 0 ⇒ x = ±a"},
-{n:"Bất đẳng thức",f:"|x| ≥ 0 · |x − a| + |x − b| ≥ |a − b|",note:"Dấu bằng khi x nằm giữa a và b"},
+{n:"Bất đẳng thức",f:"|x| ≥ 0\n|x − a| + |x − b| ≥ |a − b|",note:"Dấu bằng khi x nằm giữa a và b"},
 {n:"Chuyển vế",f:"a + b = c ⇒ a = c − b"},
 {n:"Tổng dãy đan dấu",f:"Ghép từng cặp liên tiếp để mỗi cặp có giá trị bằng nhau"}
 ],
@@ -331,18 +387,14 @@ examples:[
 {lv:4,q:"Tìm giá trị nhỏ nhất của biểu thức A = |x − 2| + |x + 3| với x là số nguyên.",ans:["5"],sol:["|x − 2| là khoảng cách từ x đến 2, |x + 3| là khoảng cách từ x đến −3 trên trục số.","Tổng hai khoảng cách này không bé hơn khoảng cách giữa 2 và −3, tức là 5. Dấu bằng khi −3 ≤ x ≤ 2.","Giá trị nhỏ nhất là <b>5</b>."]}
 ],
 quiz:[
-{q:"Kết quả của (−12) + (−8) là:",o:["4","−4","20","−20"],a:3,e:"Hai số cùng dấu âm: 12 + 8 = 20, giữ dấu âm nên −20."},
-{q:"Giá trị của |−7| + |5| − |−3| là:",o:["9","15","−5","−1"],a:0,e:"7 + 5 − 3 = 9."},
 {q:"Kết quả của (−3)·(−4)·(−5) là:",o:["60","−60","−12","−47"],a:1,e:"Có ba thừa số âm (lẻ) nên tích âm: 3·4·5 = 60 cho −60."},
 {q:"Các số nguyên x thỏa mãn |x| = 6 là:",o:["Chỉ x = 6","Chỉ x = −6","x = 6 hoặc x = −6","Không có số nào"],a:2,e:"Hai số cách 0 một khoảng 6 là 6 và −6."},
 {q:"Giá trị của 15 − (7 − 3 + 2) là:",o:["9","7","13","11"],a:0,e:"Trong ngoặc: 7 − 3 + 2 = 6. Vậy 15 − 6 = 9."},
 {q:"Giá trị nhỏ nhất của biểu thức |x| + 3 là:",o:["0","3","−3","Không có"],a:1,e:"|x| ≥ 0 nên |x| + 3 ≥ 3, dấu bằng khi x = 0."}
 ]
 });
-
 </script>
-<script>
-window.TOPICS=window.TOPICS||[];
+<script>window.TOPICS=window.TOPICS||[];
 TOPICS.push({
 id:"t5",n:5,name:"Phân số",
 blurb:"Rút gọn, quy đồng, so sánh, bốn phép tính, tách phân số, tổng dãy phân số.",
@@ -360,7 +412,7 @@ formulas:[
 {n:"Chia",f:"{{a|b}} : {{c|d}} = {{ad|bc}}"},
 {n:"Tách phân số (hiệu mẫu bằng 1)",f:"{{1|n(n+1)}} = {{1|n}} − {{1|n+1}}"},
 {n:"Tách phân số (hiệu mẫu bằng k)",f:"{{1|n(n+k)}} = {{1|k}}·({{1|n}} − {{1|n+k}})"},
-{n:"Phân số của một số",f:"a · {{m|n}} · tìm số: a : {{m|n}}"},
+{n:"Phân số của một số",f:"Tìm {{m|n}} của a: a · {{m|n}}\nTìm số khi biết {{m|n}} của nó bằng a: a : {{m|n}}"},
 {n:"So sánh qua phần bù",f:"{{a|b}} &lt; {{c|d}} khi 1 − {{a|b}} &gt; 1 − {{c|d}}"}
 ],
 examples:[
@@ -373,10 +425,8 @@ examples:[
 {lv:4,q:"Có bao nhiêu số nguyên n để {{n+5|n+2}} là số nguyên?",ans:["4"],sol:["{{n+5|n+2}} = 1 + {{3|n+2}}. Cần (n + 2) là ước của 3.","n + 2 ∈ {−3; −1; 1; 3} nên n ∈ {−5; −3; −1; 1}.","Có <b>4</b> giá trị."]}
 ],
 quiz:[
-{q:"Rút gọn {{36|48}} đến tối giản được:",o:["{{3|4}}","{{6|8}}","{{4|3}}","{{9|16}}"],a:0,e:"ƯCLN(36; 48) = 12 nên {{36|48}} = {{3|4}}. {{6|8}} chưa tối giản."},
 {q:"Giá trị của {{1|1·2}} + {{1|2·3}} + {{1|3·4}} là:",o:["{{3|4}}","{{1|4}}","{{5|6}}","{{11|12}}"],a:0,e:"Dùng {{1|n(n+1)}} = {{1|n}} − {{1|n+1}}: tổng = 1 − {{1|4}} = {{3|4}}."},
 {q:"Giá trị của {{1|2}} + {{1|3}} + {{1|6}} là:",o:["1","{{5|6}}","{{3|11}}","2"],a:0,e:"Quy đồng mẫu 6: {{3|6}} + {{2|6}} + {{1|6}} = {{6|6}} = 1."},
-{q:"{{3|5}} của 40 bằng:",o:["24","8","25","15"],a:0,e:"40 · {{3|5}} = 24."},
 {q:"Một số có {{2|3}} của nó bằng 18. Số đó là:",o:["12","27","30","54"],a:1,e:"18 : {{2|3}} = 18 · {{3|2}} = 27."},
 {q:"Phân số nào lớn nhất trong các phân số {{3|4}}, {{5|8}}, {{7|12}}, {{2|3}}?",o:["{{3|4}}","{{5|8}}","{{7|12}}","{{2|3}}"],a:0,e:"Quy đồng mẫu 24: {{18|24}}, {{15|24}}, {{14|24}}, {{16|24}}. Lớn nhất là {{18|24}} = {{3|4}}."}
 ]
@@ -398,7 +448,7 @@ formulas:[
 {n:"Giá sau khi giảm a%",f:"Giá cũ · {{100 − a|100}}"},
 {n:"Tăng a% rồi giảm a%",f:"Giá cũ · (1 − {{a²|10000}})",note:"Luôn giảm {{a²|100}}% so với giá cũ"},
 {n:"Nồng độ dung dịch",f:"{{m chất tan|m dung dịch}} · 100%"},
-{n:"Số thập phân thường gặp",f:"0,5 = 1/2 · 0,25 = 1/4 · 0,125 = 1/8 · 0,75 = 3/4"}
+{n:"Số thập phân thường gặp",f:"0,5 = 1/2\n0,25 = 1/4\n0,125 = 1/8\n0,75 = 3/4"}
 ],
 examples:[
 {lv:1,q:"Tính 12,5 + 3,75 × 2.",ans:["20"],sol:["Nhân trước: 3,75 × 2 = 7,5.","12,5 + 7,5 = <b>20</b>."]},
@@ -410,18 +460,13 @@ examples:[
 {lv:4,q:"Lớp 6A có số học sinh giỏi bằng 25% sĩ số. Nếu thêm 3 bạn giỏi nữa (chuyển từ nhóm khác sang) thì học sinh giỏi chiếm 40% sĩ số. Lớp có bao nhiêu học sinh?",ans:["20"],sol:["Sĩ số không đổi. Phần trăm tăng thêm: 40% − 25% = 15% sĩ số, tương ứng 3 bạn.","Sĩ số = 3 : 15% = <b>20</b> học sinh."]}
 ],
 quiz:[
-{q:"Số thập phân 0,75 bằng phân số tối giản nào?",o:["{{3|4}}","{{7|5}}","{{3|5}}","{{1|75}}"],a:0,e:"0,75 = {{75|100}} = {{3|4}}."},
-{q:"20% của 150 bằng:",o:["30","20","3","75"],a:0,e:"150 · 0,2 = 30."},
 {q:"Số thập phân lớn nhất trong các số 0,8; 0,09; 0,81; 0,799 là:",o:["0,8","0,09","0,81","0,799"],a:2,e:"Phần nguyên đều bằng 0. Viết 0,8 = 0,80 và 0,799 &lt; 0,80. So 0,80 với 0,81 thì 0,81 lớn nhất."},
-{q:"Làm tròn 12,3456 đến hàng phần trăm được:",o:["12,3","12,35","12,34","12,346"],a:1,e:"Chữ số hàng phần nghìn là 5 nên làm tròn lên: 12,35."},
 {q:"Một áo giá 300 000 đồng, giảm 15% thì còn:",o:["255 000 đồng","285 000 đồng","345 000 đồng","45 000 đồng"],a:0,e:"300 000 · 0,85 = 255 000."},
 {q:"Số a bằng 40% của b. Hỏi b bằng bao nhiêu phần trăm của a?",o:["40%","60%","250%","140%"],a:2,e:"a = 0,4·b nên b = a : 0,4 = 2,5·a = 250% của a."}
 ]
 });
-
 </script>
-<script>
-window.TOPICS=window.TOPICS||[];
+<script>window.TOPICS=window.TOPICS||[];
 TOPICS.push({
 id:"t7",n:7,name:"Toán có lời văn nâng cao",
 blurb:"Tổng hiệu tỉ, tuổi, giả thiết tạm, năng suất chung, vận tốc trung bình, tính ngược.",
@@ -433,12 +478,12 @@ theory:[
 {h:"Năng suất chung và vận tốc trung bình",html:"<ul><li>Một người làm xong trong a ngày thì mỗi ngày làm {{1|a}} công việc. Cùng làm: cộng năng suất, thời gian chung là nghịch đảo của tổng.</li><li>Vận tốc trung bình = tổng quãng đường : tổng thời gian, không phải trung bình cộng hai vận tốc.</li></ul>"}
 ],
 formulas:[
-{n:"Tổng hiệu",f:"lớn = (T + H) : 2 · bé = (T − H) : 2"},
+{n:"Tổng hiệu",f:"lớn = (T + H) : 2\nbé = (T − H) : 2"},
 {n:"Tổng tỉ",f:"1 phần = T : (a + b)"},
 {n:"Hiệu tỉ",f:"1 phần = H : (a − b)"},
 {n:"Giả thiết tạm",f:"số chó = (tổng chân − 2 · tổng con) : 2"},
 {n:"Làm chung",f:"{{1|a}} + {{1|b}} = {{1|t}}"},
-{n:"Quãng đường",f:"s = v · t · v = s : t · t = s : v"},
+{n:"Quãng đường",f:"s = v\nt\nv = s : t\nt = s : v"},
 {n:"Vận tốc trung bình đi và về",f:"{{2·v₁·v₂|v₁+v₂}}",note:"Khi đi và về cùng quãng đường"},
 {n:"Tỉ lệ nghịch",f:"Số người × số ngày = hằng số (cùng một công việc)"}
 ],
@@ -452,10 +497,7 @@ examples:[
 {lv:4,q:"Chia một số kẹo cho ba bạn: An lấy {{1|3}} tổng số kẹo, Bình lấy {{1|2}} số kẹo còn lại, Cường lấy nốt 8 viên. Hỏi tổng số kẹo?",ans:["24"],sol:["Sau An còn {{2|3}} tổng số. Bình lấy {{1|2}} của {{2|3}} = {{1|3}} tổng số.","Còn lại cho Cường: {{2|3}} − {{1|3}} = {{1|3}} tổng số, bằng 8 viên.","Tổng số kẹo = 8 : {{1|3}} = <b>24</b> viên."]}
 ],
 quiz:[
-{q:"Hai số có tổng 50 và hiệu 10. Số bé là:",o:["20","30","25","40"],a:0,e:"Số bé = (50 − 10) : 2 = 20."},
-{q:"Hai số có tổng 90 và tỉ số 2 : 3. Số lớn là:",o:["36","54","45","60"],a:1,e:"Một phần = 90 : 5 = 18. Số lớn = 3 · 18 = 54."},
 {q:"Mẹ 36 tuổi, con 6 tuổi. Sau bao nhiêu năm nữa tuổi mẹ gấp 3 lần tuổi con?",o:["6","9","12","15"],a:1,e:"Hiệu tuổi 30. Khi mẹ gấp 3 lần con, hiệu ứng với 2 phần nên con 15 tuổi. Sau 15 − 6 = 9 năm."},
-{q:"9 người làm xong một công việc trong 8 ngày. Với năng suất như nhau, 12 người làm xong trong:",o:["6 ngày","10 ngày","12 ngày","7 ngày"],a:0,e:"Khối lượng công việc 9 · 8 = 72 công. 72 : 12 = 6 ngày."},
 {q:"Vòi A chảy đầy bể trong 3 giờ, vòi xả B làm cạn bể đầy trong 6 giờ. Mở cả hai vòi, sau bao lâu bể đầy?",o:["2 giờ","6 giờ","9 giờ","4,5 giờ"],a:1,e:"Mỗi giờ nước tăng {{1|3}} − {{1|6}} = {{1|6}} bể nên cần 6 giờ."},
 {q:"Có 20 chiếc xe hai bánh và ba bánh, tổng cộng 50 bánh. Số xe ba bánh là:",o:["5","10","15","20"],a:1,e:"Giả sử cả 20 xe hai bánh thì có 40 bánh. Thiếu 10 bánh, mỗi xe ba bánh hơn 1 bánh nên có 10 xe ba bánh."}
 ]
@@ -476,7 +518,7 @@ formulas:[
 {n:"Trung điểm",f:"M trung điểm AB ⇒ MA = MB = AB : 2"},
 {n:"Tia nằm giữa",f:"Oz nằm giữa Ox, Oy ⇒ xÔz + zÔy = xÔy"},
 {n:"Tia phân giác",f:"Oz phân giác xOy ⇒ xÔz = zÔy = xÔy : 2"},
-{n:"Góc phụ, góc bù",f:"phụ: tổng 90° · bù: tổng 180°"},
+{n:"Góc phụ, góc bù",f:"phụ: tổng 90°\nbù: tổng 180°"},
 {n:"Đếm đường thẳng, đoạn thẳng, góc",f:"n(n−1) : 2"},
 {n:"Có k điểm thẳng hàng",f:"n(n−1)/2 − k(k−1)/2 + 1"}
 ],
@@ -490,18 +532,14 @@ examples:[
 {lv:4,q:"Cho 20 điểm, trong đó có đúng 5 điểm thẳng hàng. Ngoài 5 điểm đó, không có ba điểm nào khác thẳng hàng. Vẽ được bao nhiêu đường thẳng đi qua ít nhất hai trong các điểm đó?",ans:["181"],sol:["Nếu không có ba điểm nào thẳng hàng thì có 20·19 : 2 = 190 đường thẳng.","5 điểm thẳng hàng nếu coi từng cặp thì được đếm 5·4 : 2 = 10 lần, nhưng thực tế chỉ là 1 đường.","Số đường thẳng = 190 − 10 + 1 = <b>181</b>."]}
 ],
 quiz:[
-{q:"Góc có số đo 110° là góc:",o:["Nhọn","Vuông","Tù","Bẹt"],a:2,e:"Góc lớn hơn 90° và nhỏ hơn 180° là góc tù."},
 {q:"M nằm giữa A và B, AM = 4 cm, MB = 6 cm. Độ dài AB là:",o:["2 cm","10 cm","24 cm","5 cm"],a:1,e:"AM + MB = AB nên AB = 10 cm."},
 {q:"Số đoạn thẳng tạo bởi 6 điểm phân biệt trên một đường thẳng là:",o:["12","15","30","36"],a:1,e:"6·5 : 2 = 15."},
-{q:"Hai góc phụ nhau, một góc 35°. Góc còn lại là:",o:["55°","145°","65°","35°"],a:0,e:"90° − 35° = 55°."},
 {q:"Oz là tia phân giác của góc xOy = 80°. Số đo xÔz là:",o:["160°","40°","80°","20°"],a:1,e:"80° : 2 = 40°."},
 {q:"Cho 5 điểm, không có ba điểm nào thẳng hàng. Số đường thẳng đi qua hai điểm là:",o:["5","10","20","25"],a:1,e:"5·4 : 2 = 10."}
 ]
 });
-
 </script>
-<script>
-window.TOPICS=window.TOPICS||[];
+<script>window.TOPICS=window.TOPICS||[];
 TOPICS.push({
 id:"t9",n:9,name:"Hình phẳng, chu vi, diện tích, đối xứng",
 blurb:"Tam giác đều, hình vuông, chữ nhật, thoi, bình hành, thang cân, lục giác đều và trục đối xứng.",
@@ -512,14 +550,14 @@ theory:[
 {h:"Kỹ thuật nâng cao",html:"<ul><li>Cắt ghép hình để tính diện tích: nối trung điểm các cạnh của hình chữ nhật cho hình thoi có diện tích bằng nửa hình chữ nhật.</li><li>Cùng chu vi, hình vuông có diện tích lớn nhất trong các hình chữ nhật.</li><li>Tăng giảm cạnh theo phần trăm: nhân các hệ số, ví dụ tăng 20% và giảm 20% cho hệ số 1,2 · 0,8 = 0,96.</li></ul>"}
 ],
 formulas:[
-{n:"Hình vuông cạnh a",f:"C = 4a · S = a²"},
-{n:"Hình chữ nhật a × b",f:"C = 2(a + b) · S = a·b"},
+{n:"Hình vuông cạnh a",f:"C = 4a (chu vi)\nS = a² (diện tích)"},
+{n:"Hình chữ nhật a × b",f:"C = 2(a + b) (chu vi)\nS = a·b (diện tích)"},
 {n:"Tam giác",f:"S = {{1|2}}·a·h"},
-{n:"Hình thoi (hai đường chéo d₁, d₂)",f:"S = {{1|2}}·d₁·d₂ · C = 4a"},
-{n:"Hình bình hành",f:"S = a·h · C = 2(a + b)"},
+{n:"Hình thoi (hai đường chéo d₁, d₂)",f:"S = {{1|2}}·d₁·d₂ (diện tích)\nC = 4a (chu vi)"},
+{n:"Hình bình hành",f:"S = a·h (diện tích)\nC = 2(a + b) (chu vi)"},
 {n:"Hình thang cân",f:"S = {{1|2}}(a + b)·h"},
-{n:"Lục giác đều cạnh a",f:"C = 6a · S = 6 × S(tam giác đều cạnh a)",note:"Đường chéo chính dài 2a"},
-{n:"Số trục đối xứng",f:"Tam giác đều 3 · Vuông 4 · Chữ nhật 2 · Thoi 2 · Lục giác đều 6"}
+{n:"Lục giác đều cạnh a",f:"C = 6a (chu vi)\nS = 6 × S(tam giác đều cạnh a) (diện tích)",note:"Đường chéo chính dài 2a"},
+{n:"Số trục đối xứng",f:"Tam giác đều: 3 trục\nHình vuông: 4 trục\nHình chữ nhật: 2 trục\nHình thoi: 2 trục\nLục giác đều: 6 trục"}
 ],
 examples:[
 {lv:1,q:"Hình chữ nhật có chiều dài 12 cm, chiều rộng 7 cm. Tính diện tích (cm²).",ans:["84"],sol:["S = 12 · 7 = <b>84</b> cm²."]},
@@ -531,8 +569,6 @@ examples:[
 {lv:4,q:"Nối trung điểm bốn cạnh của hình chữ nhật 12 cm × 8 cm được một hình thoi. Tính diện tích hình thoi đó (cm²).",ans:["48"],sol:["Hai đường chéo của hình thoi chính là các đoạn nối trung điểm cặp cạnh đối của hình chữ nhật, dài 12 cm và 8 cm.","S = {{1|2}}·12·8 = <b>48</b> cm², bằng nửa diện tích hình chữ nhật (96 cm²)."]}
 ],
 quiz:[
-{q:"Hình vuông cạnh 9 cm có diện tích:",o:["36 cm²","81 cm²","18 cm²","72 cm²"],a:1,e:"S = 9² = 81 cm²."},
-{q:"Hình chữ nhật 8 cm × 5 cm có chu vi:",o:["40 cm","26 cm","13 cm","36 cm"],a:1,e:"C = 2·(8 + 5) = 26 cm."},
 {q:"Tam giác đều có bao nhiêu trục đối xứng?",o:["1","2","3","6"],a:2,e:"Mỗi đường cao là một trục đối xứng nên có 3 trục."},
 {q:"Hình thoi có hai đường chéo 16 cm và 12 cm. Diện tích là:",o:["192 cm²","96 cm²","56 cm²","48 cm²"],a:1,e:"S = {{1|2}}·16·12 = 96 cm²."},
 {q:"Mỗi góc của lục giác đều có số đo:",o:["60°","90°","120°","135°"],a:2,e:"Lục giác đều gồm 6 tam giác đều ghép lại, mỗi góc của lục giác gồm hai góc 60° nên bằng 120°."},
@@ -566,18 +602,907 @@ examples:[
 {lv:4,q:"Lớp A có 30 học sinh, điểm trung bình môn Toán là 7,2. Lớp B có 20 học sinh, điểm trung bình 8,2. Điểm trung bình môn Toán của cả hai lớp là bao nhiêu?",ans:["7.6"],sol:["Tổng điểm lớp A = 30 · 7,2 = 216; lớp B = 20 · 8,2 = 164.","Tổng cộng 380 điểm cho 50 học sinh.","Trung bình = 380 : 50 = <b>7,6</b> (không phải 7,7 là trung bình cộng hai số 7,2 và 8,2)."]}
 ],
 quiz:[
-{q:"Tung một con xúc xắc 60 lần, mặt 6 chấm xuất hiện 12 lần. Xác suất thực nghiệm của mặt 6 chấm là:",o:["{{1|6}}","{{1|5}}","{{1|12}}","{{1|10}}"],a:1,e:"P = {{12|60}} = {{1|5}}."},
-{q:"Trung bình cộng của 6, 8, 10, 12 là:",o:["8","9","10","36"],a:1,e:"Tổng = 36, chia cho 4 được 9."},
 {q:"Xác suất thực nghiệm của một sự kiện luôn có giá trị:",o:["Từ 0 đến 1","Lớn hơn 1","Là số âm","Bằng {{1|2}}"],a:0,e:"Số lần xảy ra không vượt quá tổng số lần thực hiện, nên P nằm trong đoạn từ 0 đến 1."},
 {q:"Một đội bóng thi đấu 20 trận, thắng 12 trận. Xác suất thực nghiệm đội thắng một trận là:",o:["{{3|5}}","{{2|5}}","{{1|2}}","{{12|8}}"],a:0,e:"P = {{12|20}} = {{3|5}}."},
 {q:"Ba bài kiểm tra có trung bình 6,5. Bài thứ tư phải được bao nhiêu điểm để trung bình bốn bài là 7?",o:["8","8,5","9","7,5"],a:1,e:"Tổng 4 bài = 28, tổng 3 bài = 19,5. Bài thứ tư = 28 − 19,5 = 8,5."},
 {q:"Tung đồng xu 25 lần, xác suất thực nghiệm mặt ngửa là 0,4. Số lần xuất hiện mặt ngửa là:",o:["8","10","12","15"],a:1,e:"25 · 0,4 = 10."}
 ]
 });
-
 </script>
-<script>
-/* Banner minh họa: một đội áo đỏ tay trắng nâng cúp. Hình vẽ gốc, không dùng logo hay ảnh thật. */
+<script>window.EXT=window.EXT||function(id,o){
+  var t=TOPICS.filter(function(x){return x.id===id})[0];
+  ['theory','formulas','examples','quiz'].forEach(function(k){ if(o[k]) Array.prototype.push.apply(t[k],o[k]); });
+};
+
+EXT("t1",{
+theory:[
+{h:"Nâng cao: tổng lũy thừa, tổng bình phương, tích liên tiếp",html:"<p>Nhân hai vế với cơ số rồi trừ để triệt tiêu: với S = 1 + a + a² + … + a^{n} thì a·S − S = a^{n+1} − 1. Với tổng dạng k(k+1) hãy tách k(k+1) = {{1|3}}[k(k+1)(k+2) − (k−1)k(k+1)] để các số hạng triệt tiêu liên tiếp.</p>"},
+{h:"Nâng cao: số chính phương và đếm chữ số",html:"<ul><li>Số chính phương không có tận cùng 2, 3, 7, 8. Số chính phương lẻ chia 4 dư 1, chia 3 chỉ dư 0 hoặc 1.</li><li>Có 9 số có một chữ số (1 đến 9), 90 số có hai chữ số, 900 số có ba chữ số: số có k chữ số là 9·10^{k−1} số.</li><li>Tổng chữ số tận cùng của các lũy thừa: nhóm 10 số liên tiếp cho cùng tổng tận cùng, dùng để tìm chữ số tận cùng của tổng lớn.</li></ul>"},
+{h:"Nâng cao: so sánh lũy thừa khó",html:"<p>Đưa về cùng số mũ bằng cách tìm ước chung của các số mũ (ví dụ 2^{300} và 3^{200} cùng số mũ 100). Nếu số mũ nguyên tố cùng nhau, so sánh qua lũy thừa trung gian, ví dụ 2^{13} = 8192 &gt; 5^{5} = 3125 để suy ra 2^{91} &gt; 5^{35}.</p>"}
+],
+formulas:[
+{n:"Tổng lũy thừa bất kỳ",f:"1 + a + a² + … + a^{n} = {{a^{n+1} − 1|a − 1}}",note:"Với a = 2 thì tổng = 2^{n+1} − 1; với a = 3 thì tổng = (3^{n+1} − 1) : 2"},
+{n:"Tổng bình phương",f:"1² + 2² + … + n² = {{n(n+1)(2n+1)|6}}"},
+{n:"Tổng lập phương",f:"1³ + 2³ + … + n³ = [{{n(n+1)|2}}]²"},
+{n:"Tổng tích hai số liên tiếp",f:"1·2 + 2·3 + … + n(n+1) = {{n(n+1)(n+2)|3}}"},
+{n:"Hiệu hai bình phương",f:"a² − b² = (a − b)(a + b)"},
+{n:"Đếm chữ số",f:"Số có k chữ số: 9·10^{k−1} số. Từ 1 đến 99 có 9 + 90·2 = 189 chữ số"},
+{n:"Số chính phương",f:"Tận cùng chỉ có thể là 0, 1, 4, 5, 6, 9"}
+],
+examples:[
+{lv:2,q:"Tính 2^{15}·4^{5} : 8^{6}.",ans:["128"],sol:["Đưa về cơ số 2: 4^{5} = 2^{10} và 8^{6} = 2^{18}.","2^{15}·2^{10} : 2^{18} = 2^{25−18} = 2^{7} = <b>128</b>."]},
+{lv:2,q:"Tìm x biết (2x − 1)³ = 125.",ans:["3"],sol:["125 = 5³ nên 2x − 1 = 5.","x = <b>3</b>."]},
+{lv:3,q:"Tính S = 1 + 3 + 3² + … + 3^{10}.",ans:["88573"],sol:["3S = 3 + 3² + … + 3^{11}. Trừ hai vế: 3S − S = 3^{11} − 1.","S = (3^{11} − 1) : 2 = (177147 − 1) : 2 = <b>88573</b>."]},
+{lv:3,q:"Tính A = 1·2 + 2·3 + 3·4 + … + 30·31.",ans:["9920"],sol:["Tách 3·k(k+1) = k(k+1)(k+2) − (k−1)k(k+1). Cộng lại, các số hạng giữa triệt tiêu.","3A = 30·31·32, nên A = 30·31·32 : 3 = <b>9920</b>."]},
+{lv:3,q:"Viết liên tiếp các số tự nhiên từ 1 đến 100 thành một dãy chữ số. Dãy có bao nhiêu chữ số?",ans:["192"],sol:["Số có 1 chữ số: 9 số, dùng 9 chữ số. Số có 2 chữ số: 90 số, dùng 180 chữ số. Số 100 dùng 3 chữ số.","Tổng: 9 + 180 + 3 = <b>192</b>."]},
+{lv:3,q:"Tìm chữ số tận cùng của tổng 1^{2026} + 2^{2026} + … + 10^{2026}.",ans:["5"],sol:["2026 chia 4 dư 2, nên tận cùng của n^{2026} giống n²: 1, 4, 9, 6, 5, 6, 9, 4, 1, 0.","Tổng các chữ số tận cùng: 1 + 4 + 9 + 6 + 5 + 6 + 9 + 4 + 1 + 0 = 45, tận cùng là <b>5</b>."]},
+{lv:3,q:"So sánh 2^{91} và 5^{35}. Số nào lớn hơn?",sol:["Đưa về cùng số mũ 7: 2^{91} = (2^{13})^{7} = 8192^{7} và 5^{35} = (5^{5})^{7} = 3125^{7}.","Vì 8192 &gt; 3125 nên <b>2^{91} lớn hơn 5^{35}</b>."]},
+{lv:3,q:"Tìm số tự nhiên x biết 3^{x+2} − 3^{x} = 72.",ans:["2"],sol:["3^{x}·(3² − 1) = 72 nên 3^{x}·8 = 72.","3^{x} = 9 = 3², vậy x = <b>2</b>."]},
+{lv:3,q:"Tìm số tự nhiên n nhỏ nhất sao cho 2^{n} lớn hơn 1000.",ans:["10"],sol:["2^{9} = 512 &lt; 1000 còn 2^{10} = 1024 &gt; 1000.","Vậy n nhỏ nhất là <b>10</b>."]},
+{lv:3,q:"Tìm x biết 1 + 2 + 3 + … + x = 666.",ans:["36"],sol:["x(x+1) : 2 = 666 nên x(x+1) = 1332.","1332 = 36·37 nên x = <b>36</b>."]},
+{lv:4,q:"Có bao nhiêu số chính phương có hai chữ số?",ans:["6"],sol:["Số chính phương có hai chữ số nằm từ 4² = 16 (vì 3² = 9 chỉ có một chữ số) đến 9² = 81 (10² = 100 có ba chữ số).","Các số: 16, 25, 36, 49, 64, 81. Có <b>6</b> số."]},
+{lv:4,q:"Tính B = 1² + 2² + 3² + … + 20².",ans:["2870"],sol:["Dùng công thức n(n+1)(2n+1) : 6 với n = 20.","B = 20·21·41 : 6 = 17220 : 6 = <b>2870</b>."]},
+{lv:4,q:"Tính C = 1³ + 2³ + … + 10³.",ans:["3025"],sol:["Tổng lập phương n số đầu bằng bình phương của tổng 1 + 2 + … + n.","1 + 2 + … + 10 = 55 nên C = 55² = <b>3025</b>."]},
+{lv:4,q:"Cho S = 1 + 2 + 2² + … + 2^{2025}. Tìm chữ số tận cùng của S.",ans:["3"],sol:["S = 2^{2026} − 1 (nhân hai vế với 2 rồi trừ).","2026 chia 4 dư 2 nên 2^{2026} tận cùng là 4 (chu kỳ 2, 4, 8, 6).","Do đó S tận cùng là 4 − 1 = <b>3</b>."]},
+{lv:4,q:"Tìm chữ số tận cùng của lũy thừa tầng 9 mũ (9 mũ 9), tức 9 lũy thừa 9^{9}.",ans:["9"],sol:["Tận cùng của 9^{n} lặp chu kỳ 2: n lẻ cho 9, n chẵn cho 1.","Số mũ 9^{9} là số lẻ (tích các số lẻ). Vậy chữ số tận cùng là <b>9</b>."]}
+],
+quiz:[
+{lv:3,q:"Giá trị của 1² + 2² + 3² + 4² + 5² là:",o:["45","55","65","225"],a:1,e:"1 + 4 + 9 + 16 + 25 = 55 (hoặc 5·6·11 : 6 = 55)."},
+{lv:3,q:"Chữ số tận cùng của 3^{100} là:",o:["1","3","7","9"],a:0,e:"Chu kỳ 3, 9, 7, 1. 100 chia hết cho 4 nên tận cùng là 1."},
+{lv:3,q:"Số nào sau đây không thể là số chính phương?",o:["1936","2025","2027","4096"],a:2,e:"2027 tận cùng 7. Còn 1936 = 44², 2025 = 45², 4096 = 64²."},
+{lv:3,q:"So sánh 2^{30} và 3^{20}:",o:["2^{30} &lt; 3^{20}","2^{30} &gt; 3^{20}","2^{30} = 3^{20}","Không so sánh được"],a:0,e:"2^{30} = 8^{10} và 3^{20} = 9^{10}, mà 8 &lt; 9."}
+]
+});
+
+EXT("t2",{
+theory:[
+{h:"Nâng cao: đếm ước, tổng ước, số chữ số 0 của n!",html:"<ul><li>Tổng các ước của n = p^{a}·q^{b} là {{p^{a+1} − 1|p − 1}}·{{q^{b+1} − 1|q − 1}}.</li><li>Số chữ số 0 tận cùng của n! bằng số thừa số 5 trong tích: [n/5] + [n/25] + [n/125] + … (dấu [ ] là phần nguyên).</li></ul>"},
+{h:"Nâng cao: số nguyên tố dạng đặc biệt",html:"<p>Số nguyên tố p &gt; 3 có dạng 6k + 1 hoặc 6k − 1. Để tìm số nguyên tố thỏa điều kiện cho trước, xét p chia 3 dư 0, 1, 2: nếu một biểu thức luôn chia hết cho 3 (và lớn hơn 3) với dư 1 và 2 thì chỉ còn p = 3 (hoặc p = 2).</p><div class='note'><b>Mẹo:</b> bình phương của số không chia hết cho 3 luôn chia 3 dư 1. Số chính phương chia 4 dư 0 hoặc 1.</div>"},
+{h:"Nâng cao: chứng minh chia hết bằng tách và nhóm",html:"<ul><li>10^{n} − 1 gồm n chữ số 9 nên chia hết cho 9 và cho 3, từ đó 10^{n} + 8 chia hết cho 9.</li><li>Tổng 5 số liên tiếp chia hết cho 5; tổng k số tự nhiên liên tiếp với k lẻ chia hết cho k.</li><li>(p − 1)(p + 1) với p lẻ là tích hai số chẵn liên tiếp nên chia hết cho 8.</li></ul>"}
+],
+formulas:[
+{n:"Tổng các ước",f:"σ(p^{a}·q^{b}) = {{p^{a+1} − 1|p − 1}} · {{q^{b+1} − 1|q − 1}}"},
+{n:"Chữ số 0 tận cùng của n!",f:"[n/5] + [n/25] + [n/125] + …"},
+{n:"Số nguyên tố lớn hơn 3",f:"p = 6k ± 1\np² − 1 chia hết cho 24"},
+{n:"Bình phương",f:"n² chia 3 dư 0 hoặc 1\nn² chia 4 dư 0 hoặc 1"},
+{n:"Dấu hiệu chia hết cho 4 và 8",f:"Hai (ba) chữ số cuối chia hết cho 4 (8)"},
+{n:"Số lượng ước",f:"Số ước của n lẻ ⇔ n là số chính phương"}
+],
+examples:[
+{lv:2,q:"Tìm chữ số a để số 3a7a chia hết cho 11.",ans:["5"],sol:["Tổng chữ số hàng lẻ: 3 + 7 = 10. Tổng chữ số hàng chẵn: a + a = 2a.","Hiệu 10 − 2a phải chia hết cho 11. Với a là chữ số thì 10 − 2a nằm từ −8 đến 10, nên bằng 0, tức a = <b>5</b> (3575 = 11·325)."]},
+{lv:3,q:"Có bao nhiêu số nguyên tố p &lt; 20 mà 2p + 1 cũng là số nguyên tố?",ans:["4"],sol:["Xét p = 2, 3, 5, 7, 11, 13, 17, 19 cho 2p + 1 = 5, 7, 11, 15, 23, 27, 35, 39.","Các số nguyên tố: p = 2, 3, 5, 11. Có <b>4</b> số."]},
+{lv:3,q:"Có bao nhiêu số tự nhiên n để 2n + 7 chia hết cho n + 1?",ans:["2"],sol:["2n + 7 = 2(n + 1) + 5 nên n + 1 phải là ước của 5.","n + 1 ∈ {1; 5} cho n ∈ {0; 4}. Có <b>2</b> số."]},
+{lv:3,q:"Tính tổng tất cả các ước tự nhiên của 120.",ans:["360"],sol:["120 = 2³·3·5.","Tổng ước = (1 + 2 + 4 + 8)(1 + 3)(1 + 5) = 15·4·6 = <b>360</b>."]},
+{lv:3,q:"Có bao nhiêu số có dạng 3a4b (a, b là chữ số) chia hết cho 45?",ans:["2"],sol:["Chia hết cho 45 = 5·9 (nguyên tố cùng nhau). Chia hết cho 5 thì b = 0 hoặc 5.","b = 0: 3 + a + 4 + 0 = 7 + a chia hết cho 9 nên a = 2, số 3240. b = 5: 12 + a chia hết cho 9 nên a = 6, số 3645.","Có <b>2</b> số."]},
+{lv:3,q:"Số tự nhiên n nhỏ nhất để n! chia hết cho 1000 là bao nhiêu?",ans:["15"],sol:["1000 = 2³·5³. Thừa số 2 trong n! luôn nhiều hơn thừa số 5, nên chỉ cần đủ ba thừa số 5.","14! có hai thừa số 5 (từ 5 và 10), 15! có ba (5, 10, 15). Vậy n = <b>15</b>."]},
+{lv:3,q:"Số 50! tận cùng bằng bao nhiêu chữ số 0?",ans:["12"],sol:["Số thừa số 5: [50/5] + [50/25] = 10 + 2 = 12.","Số thừa số 2 nhiều hơn, nên có <b>12</b> chữ số 0."]},
+{lv:3,q:"Tìm số nguyên tố p để p + 10 và p + 14 cùng là số nguyên tố.",ans:["3"],sol:["p = 3 cho 13 và 17 đều nguyên tố.","p chia 3 dư 1 thì p + 14 chia hết cho 3 (lớn hơn 3, là hợp số). p chia 3 dư 2 thì p + 10 chia hết cho 3 (hợp số). p = 2, 5 không thỏa.","Vậy p = <b>3</b>."]},
+{lv:3,q:"Chứng minh tổng của 5 số tự nhiên liên tiếp luôn chia hết cho 5.",sol:["Gọi năm số là n, n + 1, n + 2, n + 3, n + 4.","Tổng = 5n + 10 = 5(n + 2) chia hết cho 5. <b>Điều phải chứng minh.</b>"]},
+{lv:3,q:"Chứng minh 10^{n} + 8 chia hết cho 9 với mọi n ∈ ℕ*.",sol:["10^{n} − 1 là số gồm n chữ số 9 nên chia hết cho 9.","10^{n} + 8 = (10^{n} − 1) + 9, tổng của hai số chia hết cho 9. <b>Điều phải chứng minh.</b>"]},
+{lv:4,q:"Chứng minh rằng với số nguyên tố p &gt; 3 thì p² − 1 chia hết cho 24.",sol:["p² − 1 = (p − 1)(p + 1). p lẻ nên p − 1 và p + 1 là hai số chẵn liên tiếp: một số chia hết cho 4, số kia chia hết cho 2, tích chia hết cho 8.","Trong ba số liên tiếp p − 1, p, p + 1 có một số chia hết cho 3. p là số nguyên tố lớn hơn 3 nên p không chia hết cho 3, suy ra (p − 1)(p + 1) chia hết cho 3.","Vì ƯCLN(8; 3) = 1 nên tích chia hết cho 8·3 = <b>24</b>."]},
+{lv:4,q:"Có bao nhiêu số tự nhiên có hai chữ số ab mà số đó chia hết cho tích a·b?",ans:["5"],sol:["Thử các số có b khác 0: 11 (1 chia hết), 12 (chia 2 được 6), 15 (chia 5 được 3), 24 (chia 8 được 3), 36 (chia 18 được 2).","Các số còn lại như 22, 33, 44, 48, 63, 84, … không thỏa. Có <b>5</b> số: 11, 12, 15, 24, 36."]},
+{lv:4,q:"Tìm số nguyên tố p sao cho 8p² + 1 cũng là số nguyên tố.",ans:["3"],sol:["p = 3 cho 8·9 + 1 = 73, là số nguyên tố.","p = 2 cho 33 là hợp số. p &gt; 3 thì p² chia 3 dư 1 nên 8p² + 1 chia 3 dư 8 + 1 = 9, chia hết cho 3, là hợp số.","Vậy p = <b>3</b>."]},
+{lv:4,q:"Tìm số tự nhiên nhỏ nhất có đúng 12 ước.",ans:["60"],sol:["Số ước (a+1)(b+1)… = 12 = 12 = 6·2 = 4·3 = 3·2·2.","Dạng p²·q·r nhỏ nhất: 2²·3·5 = 60 (nhỏ hơn 2^{5}·3 = 96, 2³·3² = 72, 2^{11}). Kiểm tra các số nhỏ hơn 60 không có 12 ước. Đáp số <b>60</b>."]}
+],
+quiz:[
+{lv:3,q:"Số 50! tận cùng bằng bao nhiêu chữ số 0?",o:["10","12","13","15"],a:1,e:"Số thừa số 5 là 10 + 2 = 12."},
+{lv:4,q:"Với p là số nguyên tố lớn hơn 3, p² − 1 luôn chia hết cho số nào sau đây?",o:["24","16","36","48"],a:0,e:"p = 5 cho 24, chỉ chia hết cho 24 trong các số cho. Chứng minh tổng quát: chia hết cho 8 và 3."},
+{lv:3,q:"Có bao nhiêu số nguyên tố p để p + 2 và p + 4 cùng là số nguyên tố?",o:["0","1","2","3"],a:1,e:"Chỉ p = 3 (3, 5, 7). Với p &gt; 3 một trong p, p + 2, p + 4 chia hết cho 3."},
+{lv:3,q:"Tổng các ước tự nhiên của 28 là:",o:["28","56","48","60"],a:1,e:"28 = 2²·7: (1 + 2 + 4)(1 + 7) = 56. 28 là số hoàn hảo vì tổng ước thực sự bằng 28."}
+]
+});
+</script>
+<script>EXT("t3",{
+theory:[
+{h:"Nâng cao: tính chất của ƯCLN và BCNN",html:"<ul><li>ƯCLN(a, b) = ƯCLN(a − b, b) (a &gt; b): trừ bớt rồi tìm tiếp, đây là gốc của thuật toán Euclid.</li><li>Số ước chung của a và b bằng số ước của ƯCLN(a, b).</li><li>Nếu d | a và d | b thì d | (m·a + n·b) với mọi m, n. Dùng để chặn ƯCLN của hai biểu thức chứa n.</li></ul>"},
+{h:"Nâng cao: bài toán số dư và bài toán chia lưới",html:"<p>Dạng a chia m dư r (hoặc thiếu k): chuyển về a − r (hoặc a + k) chia hết cho BCNN. Dạng hai số biết ƯCLN và tổng (hoặc tích): đặt a = d·a′, b = d·b′ với a′, b′ nguyên tố cùng nhau rồi liệt kê.</p><p>Chia hình chữ nhật m × n thành các ô vuông bằng nhau lớn nhất thì cạnh ô là ƯCLN(m, n) và số ô là (m : d)·(n : d).</p>"},
+{h:"Nâng cao: phân số chưa tối giản, ƯCLN của các số dạng 2 mũ m trừ 1",html:"<p>Để tìm n làm phân số {{an+b|cn+d}} chưa tối giản, gọi d là ước chung, suy ra d là ước của |ad − bc|. Với lũy thừa: ƯCLN(a^{m} − 1, a^{n} − 1) = a^{ƯCLN(m, n)} − 1.</p>"}
+],
+formulas:[
+{n:"Trừ bớt",f:"ƯCLN(a, b) = ƯCLN(a − b, b)"},
+{n:"Nhân với hằng số",f:"ƯCLN(k·a, k·b) = k·ƯCLN(a, b)\nBCNN(k·a, k·b) = k·BCNN(a, b)"},
+{n:"Số ước chung",f:"Số ước chung của a, b = số ước của ƯCLN(a, b)"},
+{n:"Hai biểu thức chứa n",f:"d | (an + b) và d | (cn + e) ⇒ d | (a·e − b·c)"},
+{n:"Lũy thừa",f:"ƯCLN(a^{m} − 1, a^{n} − 1) = a^{ƯCLN(m,n)} − 1"},
+{n:"Chia lưới",f:"Ô vuông lớn nhất có cạnh ƯCLN(m, n); số ô = mn : ƯCLN²"},
+{n:"Nguyên tố cùng nhau",f:"ƯCLN(a, b) = 1 ⇒ BCNN(a, b) = a·b"}
+],
+examples:[
+{lv:2,q:"Dùng thuật toán Euclid tìm ƯCLN(252; 198).",ans:["18"],sol:["252 = 198·1 + 54; 198 = 54·3 + 36; 54 = 36·1 + 18; 36 = 18·2 + 0.","ƯCLN = số chia cuối cùng = <b>18</b>."]},
+{lv:2,q:"Tìm BCNN(24; 36; 60).",ans:["360"],sol:["24 = 2³·3, 36 = 2²·3², 60 = 2²·3·5.","BCNN = 2³·3²·5 = <b>360</b>."]},
+{lv:3,q:"Hai số 72 và 108 có bao nhiêu ước chung?",ans:["9"],sol:["ƯCLN(72; 108) = 36 = 2²·3².","Ước chung chính là ước của 36, số ước (2 + 1)(2 + 1) = <b>9</b>."]},
+{lv:3,q:"Số học sinh khối 6 trong khoảng từ 200 đến 300. Khi xếp hàng 8, hàng 10 hay hàng 12 đều vừa đủ. Hỏi khối có bao nhiêu học sinh?",ans:["240"],sol:["Số học sinh là bội chung của 8, 10, 12. BCNN = 2³·3·5 = 120.","Các bội: 120, 240, 360, … Trong khoảng 200 đến 300 chỉ có <b>240</b>."]},
+{lv:3,q:"Tìm số tự nhiên nhỏ nhất lớn hơn 2, chia cho 3, 4 và 5 đều dư 2.",ans:["62"],sol:["n − 2 chia hết cho 3, 4, 5, tức chia hết cho BCNN = 60.","n − 2 &gt; 0 nên n − 2 nhỏ nhất bằng 60, vậy n = <b>62</b> (số 2 cũng chia 3, 4, 5 dư 2 nhưng không lớn hơn 2)."]},
+{lv:3,q:"Tìm số tự nhiên nhỏ nhất chia 5 dư 4, chia 7 dư 6, chia 9 dư 8.",ans:["314"],sol:["Mỗi trường hợp đều thiếu 1: n + 1 chia hết cho 5, 7 và 9.","BCNN(5; 7; 9) = 315 nên n + 1 = 315, n = <b>314</b>."]},
+{lv:3,q:"Hai số có ƯCLN bằng 12 và BCNN bằng 180. Biết một số là 36, tìm số còn lại.",ans:["60"],sol:["Tích = 12·180 = 2160.","Số còn lại = 2160 : 36 = <b>60</b>. Thử: ƯCLN(36; 60) = 12, BCNN = 180."]},
+{lv:3,q:"Một mảnh vườn hình chữ nhật 120 m × 168 m được chia thành các ô vuông bằng nhau, cạnh lớn nhất có thể (không thừa). Có bao nhiêu ô?",ans:["35"],sol:["Cạnh ô là ƯCLN(120; 168) = 24 m.","Số ô = (120 : 24)·(168 : 24) = 5·7 = <b>35</b>."]},
+{lv:3,q:"Ba đèn nhấp nháy lần lượt sau mỗi 6 giây, 8 giây và 10 giây. Ba đèn cùng sáng lúc giây 0. Từ giây 0 đến giây 600 (tính cả hai mốc) có bao nhiêu thời điểm cả ba đèn cùng sáng?",ans:["6"],sol:["BCNN(6; 8; 10) = 120 giây.","Các thời điểm: 0, 120, 240, 360, 480, 600. Có <b>6</b> thời điểm."]},
+{lv:3,q:"Tìm số tự nhiên nhỏ nhất lớn hơn 5 mà chia cho 18, 24 và 30 đều dư 5.",ans:["365"],sol:["n − 5 chia hết cho 18, 24, 30. BCNN = 2³·3²·5 = 360.","n − 5 = 360 nên n = <b>365</b>."]},
+{lv:3,q:"Chứng minh với mọi n ∈ ℕ, phân số {{n+1|2n+3}} là phân số tối giản.",sol:["Gọi d là ước chung của n + 1 và 2n + 3.","Khi đó d | (2n + 3) − 2(n + 1) = 1 nên d = 1. <b>Phân số tối giản.</b>"]},
+{lv:4,q:"Có bao nhiêu số tự nhiên n (1 ≤ n ≤ 30) để phân số {{n+3|2n+1}} chưa tối giản?",ans:["6"],sol:["Gọi d là ước chung. d | 2(n + 3) − (2n + 1) = 5 nên d = 5.","Cần 5 | n + 3, tức n chia 5 dư 2: n = 2, 7, 12, 17, 22, 27 (khi đó 2n + 1 cũng chia hết cho 5).","Có <b>6</b> giá trị."]},
+{lv:4,q:"Tìm ƯCLN(2^{12} − 1; 2^{8} − 1).",ans:["15"],sol:["ƯCLN(12; 8) = 4 nên ƯCLN = 2^{4} − 1 = <b>15</b>.","Kiểm tra: 4095 = 255·16 + 15 và 255 = 15·17."]},
+{lv:4,q:"Hai số tự nhiên a &lt; b có tổng bằng 84 và BCNN bằng 144. Tìm số lớn b.",ans:["48"],sol:["Gọi d = ƯCLN, a = d·a′, b = d·b′. d là ước của 84 và của 144 nên d | 12.","d = 12: a′ + b′ = 7 và a′b′ = 12 cho (3; 4), hai số nguyên tố cùng nhau, ta có (36; 48). Các d khác (6, 4, 3, 2, 1) đều không cho cặp phù hợp.","Số lớn là <b>48</b>."]}
+],
+quiz:[
+{lv:3,q:"Hai số 48 và 72 có bao nhiêu ước chung?",o:["6","8","10","12"],a:1,e:"ƯCLN = 24 = 2³·3, có (3 + 1)(1 + 1) = 8 ước."},
+{lv:3,q:"Số tự nhiên nhỏ nhất chia 4 dư 3, chia 5 dư 4, chia 6 dư 5 là:",o:["59","61","119","29"],a:0,e:"n + 1 chia hết cho 4, 5, 6 nên n + 1 = 60, n = 59."},
+{lv:3,q:"Hai số có ƯCLN bằng 12 và tích bằng 1440. BCNN của chúng là:",o:["120","60","12","1440"],a:0,e:"BCNN = 1440 : 12 = 120."},
+{lv:4,q:"ƯCLN(2^{10} − 1; 2^{6} − 1) bằng:",o:["1","3","7","63"],a:1,e:"ƯCLN(10; 6) = 2 nên ƯCLN = 2² − 1 = 3."}
+]
+});
+
+EXT("t4",{
+theory:[
+{h:"Nâng cao: giá trị lớn nhất, nhỏ nhất",html:"<ul><li>|A| ≥ 0 và A² ≥ 0, nên c + |A| ≥ c (nhỏ nhất bằng c khi A = 0) và c − |A| ≤ c (lớn nhất bằng c khi A = 0).</li><li>|x − a| + |x − b| có giá trị nhỏ nhất bằng |a − b|, đạt khi x nằm giữa a và b. Với ba điểm, tổng khoảng cách nhỏ nhất khi x là điểm ở giữa.</li></ul>"},
+{h:"Nâng cao: phương trình tích và ước số",html:"<p>Nếu (x − a)(y − b) = k với x, y nguyên thì x − a và y − b là một cặp ước của k (kể cả ước âm). Biến đổi xy + x − y = c thành (x − 1)(y + 1) = c − 1 rồi liệt kê.</p><p>Tích hai thừa số nhỏ hơn 0 khi hai thừa số trái dấu: (x + 1)(x − 3) &lt; 0 khi −1 &lt; x &lt; 3.</p>"},
+{h:"Nâng cao: tổng dãy, phương trình chứa nhiều giá trị tuyệt đối",html:"<p>Với dãy xen dấu, ghép từng cặp hoặc chia thành nhóm có tổng bằng nhau. Với |x − a| + |x − b| = c, xét ba khoảng x ≤ a, a &lt; x &lt; b, x ≥ b và bỏ giá trị tuyệt đối theo từng khoảng.</p>"}
+],
+formulas:[
+{n:"Giá trị nhỏ nhất, lớn nhất",f:"c + |A| ≥ c\nc − |A| ≤ c"},
+{n:"Tổng hai khoảng cách",f:"|x − a| + |x − b| ≥ |a − b|",note:"Dấu bằng khi x nằm giữa a và b"},
+{n:"Tích bằng k",f:"(x − a)(y − b) = k ⇒ cặp ước (m, k:m) của k"},
+{n:"Tích trái dấu",f:"A·B &lt; 0 ⇔ A, B trái dấu"},
+{n:"Tổng các số nguyên liên tiếp",f:"Tổng từ −n đến n bằng 0"},
+{n:"Tích giá trị tuyệt đối",f:"|a·b| = |a|·|b|"},
+{n:"Chia hết trong ℤ",f:"(n + a) | k ⇒ n + a ∈ Ư(k) gồm cả số âm"}
+],
+examples:[
+{lv:2,q:"Tính A = (−1) + 2 + (−3) + 4 + … + (−99) + 100.",ans:["50"],sol:["Ghép 50 cặp: (−1 + 2) + (−3 + 4) + … + (−99 + 100).","Mỗi cặp bằng 1 nên A = <b>50</b>."]},
+{lv:2,q:"Tìm x biết 3(x − 2) − 2(x + 1) = −5.",ans:["3"],sol:["Bỏ ngoặc: 3x − 6 − 2x − 2 = x − 8.","x − 8 = −5 nên x = <b>3</b>."]},
+{lv:3,q:"Tìm các số nguyên x thỏa |2x − 1| = 7. Nhập tổng các giá trị x.",ans:["1"],sol:["2x − 1 = 7 hoặc 2x − 1 = −7.","x = 4 hoặc x = −3. Tổng: 4 + (−3) = <b>1</b>."]},
+{lv:3,q:"Tìm x biết |x + 2| + 3 = 3.",ans:["-2"],sol:["|x + 2| = 0 nên x + 2 = 0.","x = <b>−2</b>."]},
+{lv:3,q:"Có bao nhiêu cặp số nguyên (x; y) thỏa (x − 1)(y + 2) = 5?",ans:["4"],sol:["5 có các cặp ước nguyên (1; 5), (5; 1), (−1; −5), (−5; −1).","Mỗi cặp cho đúng một cặp (x; y). Có <b>4</b> cặp."]},
+{lv:3,q:"Tìm giá trị lớn nhất của B = 10 − |x − 3|.",ans:["10"],sol:["|x − 3| ≥ 0 nên B ≤ 10.","Dấu bằng khi x = 3. Giá trị lớn nhất là <b>10</b>."]},
+{lv:3,q:"Tính S = 1 + (−2) + 3 + (−4) + … + 2025 + (−2026).",ans:["-1013"],sol:["Có 2026 số hạng, ghép thành 1013 cặp (1 − 2), (3 − 4), …","Mỗi cặp bằng −1 nên S = <b>−1013</b>."]},
+{lv:3,q:"Có bao nhiêu số nguyên n để (n − 3) chia hết cho (n + 2)?",ans:["4"],sol:["n − 3 = (n + 2) − 5 nên n + 2 là ước của 5.","n + 2 ∈ {−5; −1; 1; 5} cho n ∈ {−7; −3; −1; 3}. Có <b>4</b> số."]},
+{lv:3,q:"Tính tổng tất cả các số nguyên x thỏa mãn −10 ≤ x &lt; 8.",ans:["-27"],sol:["Các số từ −10 đến 7. Các cặp đối nhau từ −7 đến 7 có tổng 0.","Còn lại −10 + (−9) + (−8) = <b>−27</b>."]},
+{lv:3,q:"Có bao nhiêu số nguyên x thỏa (x + 1)(x − 3) &lt; 0?",ans:["3"],sol:["Tích âm khi hai thừa số trái dấu, tức −1 &lt; x &lt; 3.","Các số nguyên: 0, 1, 2. Có <b>3</b> số."]},
+{lv:4,q:"Tìm giá trị nhỏ nhất của C = |x − 1| + |x − 5| + |x − 9|.",ans:["8"],sol:["Tách |x − 1| + |x − 9| ≥ |1 − 9| = 8, dấu bằng khi 1 ≤ x ≤ 9. Còn |x − 5| ≥ 0, dấu bằng khi x = 5.","Hai dấu bằng cùng xảy ra tại x = 5 nên giá trị nhỏ nhất là <b>8</b>."]},
+{lv:4,q:"Có bao nhiêu cặp số nguyên (x; y) thỏa xy + x − y = 5?",ans:["6"],sol:["xy + x − y = (x − 1)(y + 1) + 1 nên (x − 1)(y + 1) = 4.","Các cặp ước của 4: (1; 4), (2; 2), (4; 1), (−1; −4), (−2; −2), (−4; −1). Có <b>6</b> cặp."]},
+{lv:4,q:"Có bao nhiêu số nguyên x thỏa |x − 2| + |x − 3| = 1?",ans:["2"],sol:["Tổng hai khoảng cách bằng 1 = khoảng cách giữa 2 và 3, nên x nằm trong đoạn từ 2 đến 3.","Các số nguyên: 2 và 3. Có <b>2</b> số."]},
+{lv:4,q:"Tìm các số nguyên x thỏa |x| + |x − 4| = 6. Nhập tổng các giá trị x.",ans:["4"],sol:["x ≤ 0: −x + 4 − x = 6 nên x = −1. 0 &lt; x &lt; 4: x + 4 − x = 4, khác 6. x ≥ 4: x + x − 4 = 6 nên x = 5.","Hai nghiệm −1 và 5, tổng <b>4</b>."]}
+],
+quiz:[
+{lv:3,q:"Giá trị lớn nhất của biểu thức 7 − |x + 1| là:",o:["7","6","8","Không có"],a:0,e:"|x + 1| ≥ 0 nên 7 − |x + 1| ≤ 7, dấu bằng khi x = −1."},
+{lv:3,q:"Có bao nhiêu cặp số nguyên (x; y) thỏa (x − 2)(y + 1) = 3?",o:["2","3","4","6"],a:2,e:"3 có các cặp ước (1; 3), (3; 1), (−1; −3), (−3; −1): 4 cặp."},
+{lv:4,q:"Giá trị nhỏ nhất của |x − 1| + |x − 7| là:",o:["0","6","8","7"],a:1,e:"Tổng không nhỏ hơn |1 − 7| = 6, đạt khi 1 ≤ x ≤ 7."},
+{lv:3,q:"Tổng các số nguyên x thỏa −5 ≤ x ≤ 4 là:",o:["−5","0","5","−4"],a:0,e:"Các số từ −4 đến 4 triệt tiêu, còn lại −5."}
+]
+});
+</script>
+<script>EXT("t5",{
+theory:[
+{h:"Nâng cao: tích dãy phân số và tổng dãy dạng mở rộng",html:"<ul><li>Tích triệt tiêu: (1 − {{1|2}})(1 − {{1|3}})…(1 − {{1|n}}) = {{1|2}}·{{2|3}}·…·{{n−1|n}} = {{1|n}}.</li><li>Tổng dạng {{k|n(n+k)}} = {{1|n}} − {{1|n+k}}, ví dụ {{2|1·3}} + {{2|3·5}} + … + {{2|99·101}} = 1 − {{1|101}}.</li><li>Ba thừa số: {{1|n(n+1)(n+2)}} = {{1|2}}[{{1|n(n+1)}} − {{1|(n+1)(n+2)}}].</li></ul>"},
+{h:"Nâng cao: so sánh bằng phần bù, bằng nhân và phương pháp chặn",html:"<p>Với a, b, m dương: nếu {{a|b}} &lt; 1 thì {{a|b}} &lt; {{a+m|b+m}}; nếu {{a|b}} &gt; 1 thì ngược lại. Để chứng minh tổng dạng {{1|k²}} nhỏ hơn 1, dùng {{1|k²}} &lt; {{1|k(k−1)}} = {{1|k−1}} − {{1|k}} rồi triệt tiêu.</p>"},
+{h:"Nâng cao: phân số nguyên, phân số tối giản, thêm cùng một số",html:"<p>Để {{an+b|cn+d}} nguyên, tách phần nguyên rồi cho mẫu là ước của phần dư. Muốn chứng minh phân số tối giản, gọi d là ước chung rồi chỉ ra d | 1. Khi cộng cùng một số x vào tử và mẫu, hiệu mẫu − tử không đổi; dùng điều này để lập phương trình.</p>"}
+],
+formulas:[
+{n:"Tích triệt tiêu",f:"(1 − {{1|2}})(1 − {{1|3}})…(1 − {{1|n}}) = {{1|n}}"},
+{n:"Tách phân số hiệu k",f:"{{k|n(n+k)}} = {{1|n}} − {{1|n+k}}"},
+{n:"Tách ba thừa số",f:"{{1|n(n+1)(n+2)}} = {{1|2}}[{{1|n(n+1)}} − {{1|(n+1)(n+2)}}]"},
+{n:"Chặn tổng",f:"{{1|k²}} &lt; {{1|k(k−1)}} = {{1|k−1}} − {{1|k}}"},
+{n:"Thêm m vào tử và mẫu",f:"{{a|b}} &lt; 1 ⇒ {{a|b}} &lt; {{a+m|b+m}}"},
+{n:"Phân số nguyên",f:"{{an+b|n+c}} = a + {{b − ac|n+c}}"},
+{n:"Tối giản",f:"d | A và d | B ⇒ d | (mA − nB)"}
+],
+examples:[
+{lv:2,q:"Tính {{3|4}} : {{9|8}} + {{2|3}} (nhập dạng a/b).",ans:["4/3"],sol:["{{3|4}} : {{9|8}} = {{3|4}}·{{8|9}} = {{24|36}} = {{2|3}}.","{{2|3}} + {{2|3}} = <b>{{4|3}}</b>."]},
+{lv:2,q:"Tìm phân số bằng {{3|5}} mà tổng của tử và mẫu bằng 64. Nhập tử của phân số đó.",ans:["24"],sol:["Phân số có dạng {{3k|5k}} với 3k + 5k = 64 nên k = 8.","Phân số là {{24|40}}, tử là <b>24</b>."]},
+{lv:3,q:"Tính C = (1 − {{1|2}})(1 − {{1|3}})(1 − {{1|4}})…(1 − {{1|100}}) (nhập dạng a/b).",ans:["1/100"],sol:["Mỗi thừa số là {{k−1|k}}, nên C = {{1|2}}·{{2|3}}·{{3|4}}·…·{{99|100}}.","Các tử và mẫu triệt tiêu liên tiếp, còn lại <b>{{1|100}}</b>."]},
+{lv:3,q:"Tính D = {{2|1·3}} + {{2|3·5}} + {{2|5·7}} + … + {{2|99·101}} (nhập dạng a/b).",ans:["100/101"],sol:["Mỗi số hạng {{2|n(n+2)}} = {{1|n}} − {{1|n+2}}.","D = 1 − {{1|3}} + {{1|3}} − {{1|5}} + … + {{1|99}} − {{1|101}} = 1 − {{1|101}} = <b>{{100|101}}</b>."]},
+{lv:3,q:"Tính E = {{1|2·4}} + {{1|4·6}} + {{1|6·8}} + … + {{1|48·50}} (nhập dạng a/b).",ans:["6/25"],sol:["{{1|2k(2k+2)}} = {{1|4}}·{{1|k(k+1)}} với k = 1, 2, …, 24.","E = {{1|4}}(1 − {{1|25}}) = {{1|4}}·{{24|25}} = <b>{{6|25}}</b>."]},
+{lv:3,q:"Tìm x biết x − ({{1|2}} + {{1|6}} + {{1|12}} + {{1|20}}) = {{1|5}} (nhập dạng a/b hoặc số).",ans:["1"],sol:["Các số hạng là {{1|1·2}}, {{1|2·3}}, {{1|3·4}}, {{1|4·5}}, tổng = 1 − {{1|5}} = {{4|5}}.","x = {{4|5}} + {{1|5}} = <b>1</b>."]},
+{lv:3,q:"Có bao nhiêu số nguyên n để {{n+10|n+1}} là số nguyên?",ans:["6"],sol:["{{n+10|n+1}} = 1 + {{9|n+1}}, cần n + 1 là ước nguyên của 9.","Ư(9) = {±1; ±3; ±9} gồm 6 số, mỗi số cho một giá trị n. Có <b>6</b> số."]},
+{lv:3,q:"Cùng thêm một số tự nhiên x vào tử và mẫu của phân số {{7|12}} thì được phân số {{3|4}}. Tìm x.",ans:["8"],sol:["{{7+x|12+x}} = {{3|4}} nên 4(7 + x) = 3(12 + x).","28 + 4x = 36 + 3x, suy ra x = <b>8</b>."]},
+{lv:3,q:"Có bao nhiêu số tự nhiên x thỏa {{1|2}} &lt; {{x|9}} &lt; {{2|3}}?",ans:["1"],sol:["Quy đồng mẫu 18: {{9|18}} &lt; {{2x|18}} &lt; {{12|18}}, tức 9 &lt; 2x &lt; 12.","2x ∈ {10} (2x chẵn), nên x = 5. Có <b>1</b> số."]},
+{lv:4,q:"So sánh A = {{10^{2025}+1|10^{2026}+1}} và B = {{10^{2026}+1|10^{2027}+1}}.",sol:["10A = {{10^{2026}+10|10^{2026}+1}} = 1 + {{9|10^{2026}+1}} và 10B = 1 + {{9|10^{2027}+1}}.","Vì 10^{2026} + 1 &lt; 10^{2027} + 1 nên {{9|10^{2026}+1}} &gt; {{9|10^{2027}+1}}.","Vậy 10A &gt; 10B, tức <b>A &gt; B</b>."]},
+{lv:4,q:"Chứng minh với mọi n ∈ ℕ, phân số {{12n+1|30n+2}} là phân số tối giản.",sol:["Gọi d là ước chung của 12n + 1 và 30n + 2.","d | 5(12n + 1) − 2(30n + 2) = 60n + 5 − 60n − 4 = 1.","Vậy d = 1, <b>phân số tối giản</b>."]},
+{lv:4,q:"Chứng minh S = {{1|2²}} + {{1|3²}} + {{1|4²}} + … + {{1|100²}} &lt; 1.",sol:["Với k ≥ 2: {{1|k²}} &lt; {{1|k(k−1)}} = {{1|k−1}} − {{1|k}}.","S &lt; ({{1|1}} − {{1|2}}) + ({{1|2}} − {{1|3}}) + … + ({{1|99}} − {{1|100}}) = 1 − {{1|100}} &lt; 1.","<b>Điều phải chứng minh.</b>"]},
+{lv:4,q:"Tính F = {{1|1·2·3}} + {{1|2·3·4}} + … + {{1|98·99·100}} (nhập dạng a/b).",ans:["4949/19800"],sol:["{{1|n(n+1)(n+2)}} = {{1|2}}[{{1|n(n+1)}} − {{1|(n+1)(n+2)}}].","F = {{1|2}}({{1|1·2}} − {{1|99·100}}) = {{1|2}}({{1|2}} − {{1|9900}}) = {{1|2}}·{{4949|9900}}.","F = <b>{{4949|19800}}</b> (4949 = 7²·101 và 19800 = 2³·3²·5²·11 nên đã tối giản)."]}
+],
+quiz:[
+{lv:3,q:"Giá trị của (1 − {{1|2}})(1 − {{1|3}})…(1 − {{1|50}}) là:",o:["{{1|50}}","{{1|25}}","{{49|50}}","{{1|2}}"],a:0,e:"Tích bằng {{1|2}}·{{2|3}}·…·{{49|50}} = {{1|50}}."},
+{lv:3,q:"Giá trị của {{1|1·3}} + {{1|3·5}} + {{1|5·7}} là:",o:["{{3|7}}","{{1|2}}","{{1|7}}","{{6|7}}"],a:0,e:"Bằng {{1|2}}(1 − {{1|7}}) = {{1|2}}·{{6|7}} = {{3|7}}."},
+{lv:3,q:"Cùng thêm số x vào tử và mẫu của {{3|7}} được {{1|2}}. Giá trị của x là:",o:["1","2","3","4"],a:0,e:"2(3 + x) = 7 + x nên 6 + 2x = 7 + x, x = 1."},
+{lv:3,q:"Có bao nhiêu số nguyên n để {{5|n−2}} là số nguyên?",o:["2","4","6","8"],a:1,e:"n − 2 ∈ {±1; ±5} nên có 4 giá trị n."}
+]
+});
+
+EXT("t6",{
+theory:[
+{h:"Nâng cao: lãi suất, tăng giảm liên tiếp",html:"<ul><li>Lãi kép: số tiền sau n kỳ = gốc · (1 + r)^{n}. Lãi đơn: gốc · (1 + r·n).</li><li>Tăng a% rồi tăng b%: hệ số (1 + a%)(1 + b%). Giảm hai lần cùng x% có hệ số (1 − x%)².</li><li>a% của b bằng b% của a.</li></ul>"},
+{h:"Nâng cao: hỗn hợp và nồng độ",html:"<p>Trộn hai dung dịch: m₁·c₁ + m₂·c₂ = (m₁ + m₂)·c. Khi pha thêm nước thì khối lượng chất tan không đổi. Với bài rau, hoa quả phơi khô: phần khô (chất không phải nước) giữ nguyên, tính phần khô trước.</p>"},
+{h:"Nâng cao: bài toán phần trăm có điều kiện, dời dấu phẩy",html:"<p>Khi cho nhiều đại lượng quan hệ phần trăm, chọn một đại lượng làm gốc 100% rồi biểu diễn mọi thứ theo nó. Dời dấu phẩy sang trái (phải) một chữ số tương đương chia (nhân) cho 10.</p>"}
+],
+formulas:[
+{n:"Lãi kép",f:"A = P·(1 + r)^{n}"},
+{n:"Tăng rồi tăng, tăng rồi giảm",f:"(1 + a%)(1 + b%)\n(1 + a%)(1 − b%)"},
+{n:"Hỗn hợp",f:"c = {{m₁c₁ + m₂c₂|m₁ + m₂}}"},
+{n:"Bài phơi khô",f:"Khối lượng khô = khối lượng tươi × (1 − % nước); khối lượng sau = khô : (1 − % nước mới)"},
+{n:"Hoán vị phần trăm",f:"a% của b = b% của a"},
+{n:"Dời dấu phẩy",f:"Sang trái 1 chữ số: chia 10\nsang phải 1 chữ số: nhân 10"},
+{n:"Tổng dãy thập phân cách đều",f:"(số đầu + số cuối) × số số hạng : 2"}
+],
+examples:[
+{lv:2,q:"Tính nhanh 2,5 × 7,3 × 4.",ans:["73"],sol:["Nhóm 2,5 × 4 = 10.","10 × 7,3 = <b>73</b>."]},
+{lv:2,q:"Tìm số a biết a × 1,5 + a × 2,5 = 20,8.",ans:["5,2","5.2"],sol:["Đặt a làm thừa số chung: a × (1,5 + 2,5) = a × 4 = 20,8.","a = 20,8 : 4 = <b>5,2</b>."]},
+{lv:3,q:"Gửi tiết kiệm 100 triệu đồng với lãi suất 6% một năm, theo hình thức lãi kép (lãi năm đầu nhập vào gốc). Sau 2 năm có bao nhiêu triệu đồng?",ans:["112,36","112.36"],sol:["Sau năm 1: 100 · 1,06 = 106 triệu.","Sau năm 2: 106 · 1,06 = <b>112,36</b> triệu đồng."]},
+{lv:3,q:"Trộn 200 g dung dịch muối 10% với 300 g dung dịch muối 20%. Tính nồng độ phần trăm của dung dịch mới.",ans:["16"],sol:["Muối: 200 · 10% + 300 · 20% = 20 + 60 = 80 g.","Dung dịch: 200 + 300 = 500 g. Nồng độ = 80 : 500 = 0,16 = <b>16%</b>."]},
+{lv:3,q:"Giá một mặt hàng tăng 20% rồi tăng thêm 25% so với giá sau lần tăng thứ nhất. Giá cuối cùng tăng bao nhiêu phần trăm so với giá ban đầu?",ans:["50"],sol:["Hệ số: 1,2 · 1,25 = 1,5.","Giá cuối bằng 150% giá đầu, tăng <b>50%</b>."]},
+{lv:3,q:"Một mặt hàng được giảm giá 10%, sau đó cửa hàng giảm tiếp 10% trên giá đã giảm. Hỏi tổng cộng giảm bao nhiêu phần trăm so với giá gốc?",ans:["19"],sol:["Hệ số: 0,9 · 0,9 = 0,81.","Giá cuối bằng 81% giá gốc, giảm <b>19%</b> (không phải 20%)."]},
+{lv:3,q:"40% của số a bằng 25% của số b. Biết a = 50, tìm b.",ans:["80"],sol:["40% · 50 = 20.","25% của b bằng 20 nên b = 20 : 0,25 = <b>80</b>."]},
+{lv:3,q:"Kho A có số gạo bằng 60% số gạo kho B. Nếu chuyển 16 tấn từ kho B sang kho A thì hai kho bằng nhau. Hỏi cả hai kho có bao nhiêu tấn gạo?",ans:["128"],sol:["Gọi B = x, A = 0,6x. Sau khi chuyển: 0,6x + 16 = x − 16.","0,4x = 32 nên x = 80, A = 48. Tổng: 80 + 48 = <b>128</b> tấn."]},
+{lv:3,q:"Một cửa hàng niêm yết giá cao hơn giá vốn 25%, sau đó giảm 10% giá niêm yết để bán. Hỏi cửa hàng lãi bao nhiêu phần trăm so với giá vốn?",ans:["12,5","12.5"],sol:["Giá vốn là 100: niêm yết 125, bán 125 · 0,9 = 112,5.","Lãi 12,5 so với vốn 100, tức <b>12,5%</b>."]},
+{lv:3,q:"Lớp 6A có 40% học sinh giỏi, số học sinh khá bằng 75% số học sinh giỏi, còn lại 9 bạn trung bình. Lớp có bao nhiêu học sinh?",ans:["30"],sol:["Giỏi: 40% sĩ số. Khá: 75% · 40% = 30% sĩ số.","Trung bình: 100% − 40% − 30% = 30% sĩ số, bằng 9 bạn.","Sĩ số = 9 : 0,3 = <b>30</b>."]},
+{lv:4,q:"Rau tươi có 80% khối lượng là nước. Phơi 50 kg rau tươi đến khi nước chỉ còn 20% khối lượng. Rau sau phơi nặng bao nhiêu kg?",ans:["12,5","12.5"],sol:["Phần khô: 50 · (1 − 80%) = 10 kg, không đổi khi phơi.","Sau phơi phần khô chiếm 80% khối lượng, nên khối lượng = 10 : 0,8 = <b>12,5</b> kg."]},
+{lv:4,q:"Giá một mặt hàng được giảm hai lần liên tiếp, mỗi lần giảm x% so với giá ngay trước đó. Giá cuối cùng bằng 64% giá ban đầu. Tìm x.",ans:["20"],sol:["(1 − x%)² = 0,64 = 0,8².","1 − x% = 0,8 nên x = <b>20</b>."]},
+{lv:4,q:"Hai số thập phân có tổng bằng 6,6. Nếu dời dấu phẩy của số lớn sang trái một chữ số thì được số bé. Tìm số lớn.",ans:["6"],sol:["Số bé = số lớn : 10 nên tổng = 1,1 lần số lớn.","Số lớn = 6,6 : 1,1 = <b>6</b> (số bé 0,6)."]}
+],
+quiz:[
+{lv:3,q:"Pha 100 g dung dịch muối 30% với 100 g nước. Nồng độ dung dịch mới là:",o:["15%","10%","20%","30%"],a:0,e:"Muối 30 g trong 200 g dung dịch: 30 : 200 = 15%."},
+{lv:3,q:"Giá tăng 20% rồi giảm 20%. Giá cuối so với giá đầu bằng:",o:["100%","96%","104%","80%"],a:1,e:"1,2 · 0,8 = 0,96 = 96%."},
+{lv:3,q:"Gửi 50 triệu đồng, lãi kép 10% một năm. Sau 2 năm có:",o:["60 triệu","60,5 triệu","61 triệu","55 triệu"],a:1,e:"50 · 1,1 · 1,1 = 60,5."},
+{lv:4,q:"Số a bằng 120% số b. Khi đó b bằng khoảng bao nhiêu phần trăm của a?",o:["80%","83,3%","120%","20%"],a:1,e:"b = a : 1,2 ≈ 0,833a."}
+]
+});
+</script>
+<script>EXT("t7",{
+theory:[
+{h:"Nâng cao: chuyển động",html:"<ul><li>Hai vật đi ngược chiều: tổng vận tốc. Thời gian gặp = quãng đường : (v₁ + v₂).</li><li>Cùng chiều đuổi nhau: hiệu vận tốc. Thời gian đuổi kịp = khoảng cách : (v₁ − v₂).</li><li>Chạy vòng tròn cùng chiều: người nhanh gặp lại người chậm sau khi hơn một vòng, thời gian = chu vi : (v₁ − v₂).</li><li>Xuôi dòng: v_{xuôi} = v + v_{nước}. Ngược dòng: v_{ngược} = v − v_{nước}. Vận tốc dòng nước = (v_{xuôi} − v_{ngược}) : 2.</li></ul>"},
+{h:"Nâng cao: tuổi, số, trồng cây, nguyên lý Dirichlet",html:"<ul><li>Bài toán tuổi nhiều mốc thời gian: dùng hiệu tuổi không đổi, vẽ sơ đồ ở từng mốc.</li><li>Thêm chữ số a vào bên phải số x thì được 10x + a (số tăng thêm 9x + a).</li><li>Trồng cây dọc đường thẳng hai đầu có cây: số cây = quãng đường : khoảng cách + 1. Trồng quanh hồ (đường kín): số cây = chu vi : khoảng cách.</li><li>Nguyên lý Dirichlet (chuồng thỏ): nhốt n·k + 1 con thỏ vào n chuồng thì có chuồng chứa ít nhất k + 1 con.</li></ul>"},
+{h:"Nâng cao: giả thiết tạm với tiền, năng suất ba đối tượng, tính ngược",html:"<p>Với hai loại tiền hoặc hàng, giả sử mọi cái đều thuộc loại rẻ rồi bù phần chênh. Với ba người làm chung, cộng ba năng suất và lấy nghịch đảo. Với bài tính ngược, đi ngược các phép tính từ kết quả cuối.</p>"}
+],
+formulas:[
+{n:"Gặp nhau (ngược chiều)",f:"t = s : (v₁ + v₂)"},
+{n:"Đuổi kịp (cùng chiều)",f:"t = s : (v₁ − v₂)"},
+{n:"Xuôi, ngược dòng",f:"v_{nước} = (v_{xuôi} − v_{ngược}) : 2\nv_{ca nô} = (v_{xuôi} + v_{ngược}) : 2"},
+{n:"Trồng cây",f:"Đường thẳng 2 đầu: s : d + 1\nĐường kín: s : d"},
+{n:"Nguyên lý Dirichlet",f:"n·k + 1 thỏ, n chuồng ⇒ có chuồng ≥ k + 1 thỏ"},
+{n:"Viết thêm chữ số",f:"Thêm a vào bên phải x: 10x + a"},
+{n:"Ba người làm chung",f:"{{1|a}} + {{1|b}} + {{1|c}} = {{1|t}}"},
+{n:"Giả thiết tạm hai loại",f:"Số loại đắt = (tổng thực − tổng nếu cùng loại rẻ) : chênh lệch mỗi đơn vị"}
+],
+examples:[
+{lv:2,q:"Hai xe khởi hành cùng lúc từ A và B cách nhau 270 km, đi ngược chiều với vận tốc 45 km/h và 55 km/h. Sau bao nhiêu giờ hai xe gặp nhau?",ans:["2,7","2.7"],sol:["Tổng vận tốc: 45 + 55 = 100 km/h.","Thời gian gặp: 270 : 100 = <b>2,7</b> giờ."]},
+{lv:2,q:"Nghĩ một số, nhân với 3 rồi cộng 12, sau đó chia cho 5 được kết quả 9. Số đã nghĩ là bao nhiêu?",ans:["11"],sol:["Làm ngược: 9 · 5 = 45; 45 − 12 = 33; 33 : 3 = <b>11</b>."]},
+{lv:3,q:"Xe thứ nhất đi với vận tốc 40 km/h, xuất phát trước 1,5 giờ. Xe thứ hai đi cùng chiều với vận tốc 60 km/h. Sau bao nhiêu giờ kể từ lúc xe thứ hai xuất phát thì đuổi kịp xe thứ nhất?",ans:["3"],sol:["Khi xe hai xuất phát, xe một đã đi 40 · 1,5 = 60 km.","Mỗi giờ xe hai rút ngắn 60 − 40 = 20 km, nên thời gian = 60 : 20 = <b>3</b> giờ."]},
+{lv:3,q:"Dọc một con đường thẳng dài 200 m người ta trồng cây, hai đầu đường đều có cây, hai cây liên tiếp cách nhau 5 m. Cần bao nhiêu cây?",ans:["41"],sol:["Số khoảng cách: 200 : 5 = 40.","Số cây = 40 + 1 = <b>41</b> (hai đầu đều có cây)."]},
+{lv:3,q:"Cách đây 3 năm tuổi mẹ gấp 4 lần tuổi con. Sau 7 năm nữa tuổi mẹ gấp 2 lần tuổi con. Hỏi hiện nay con bao nhiêu tuổi?",ans:["8"],sol:["Cách đây 3 năm: hiệu tuổi bằng 3 phần (4 − 1), tuổi con là 1 phần. Gọi 1 phần là x thì hiệu tuổi = 3x.","Sau 7 năm nữa (tức sau 10 năm kể từ mốc đó): con = x + 10, mẹ = x + 10 + 3x = 2(x + 10), nên 4x + 10 = 2x + 20, x = 5.","Con cách đây 3 năm là 5 tuổi nên hiện nay là <b>8</b> tuổi (mẹ 23 tuổi)."]},
+{lv:3,q:"Một cửa hàng bán 40 chiếc bút gồm hai loại giá 3 000 đồng và 5 000 đồng, thu được 160 000 đồng. Hỏi có bao nhiêu chiếc bút giá 5 000 đồng?",ans:["20"],sol:["Giả sử cả 40 chiếc đều giá 3 000: 40 · 3 000 = 120 000 đồng.","Thiếu 160 000 − 120 000 = 40 000 đồng. Mỗi chiếc 5 000 đồng hơn 2 000 đồng.","Số bút 5 000 đồng = 40 000 : 2 000 = <b>20</b>."]},
+{lv:3,q:"Viết thêm chữ số 5 vào bên phải một số tự nhiên thì được số mới lớn hơn số cũ 1805 đơn vị. Tìm số cũ.",ans:["200"],sol:["Gọi số cũ là x, số mới là 10x + 5.","10x + 5 − x = 1805 nên 9x = 1800, x = <b>200</b>."]},
+{lv:3,q:"Ba bạn An, Bình, Chi có tất cả 120 viên bi. Số bi của An bằng {{2|3}} số bi của Bình, số bi của Chi bằng {{5|4}} số bi của An. Hỏi Chi có bao nhiêu viên bi?",ans:["40"],sol:["Chia An thành 2k, Bình 3k (tỉ số 2 : 3). Chi = {{5|4}}·2k = 2,5k.","Tổng = 2k + 3k + 2,5k = 7,5k = 120 nên k = 16.","Chi = 2,5 · 16 = <b>40</b> viên."]},
+{lv:3,q:"Thợ A làm một mình xong việc trong 12 ngày, thợ B trong 15 ngày, thợ C trong 20 ngày. Cả ba cùng làm thì sau bao nhiêu ngày xong?",ans:["5"],sol:["Mỗi ngày ba người làm: {{1|12}} + {{1|15}} + {{1|20}} = {{5+4+3|60}} = {{12|60}} = {{1|5}} công việc.","Thời gian: <b>5</b> ngày."]},
+{lv:3,q:"Sân vận động hình vòng tròn dài 400 m. An chạy 5 m/s, Bình chạy 3 m/s, cùng xuất phát từ một điểm, cùng chiều. Sau bao nhiêu giây An gặp Bình lần đầu (An hơn Bình đúng một vòng)?",ans:["200"],sol:["An hơn Bình 5 − 3 = 2 m mỗi giây.","An cần hơn Bình 400 m nên thời gian = 400 : 2 = <b>200</b> giây."]},
+{lv:4,q:"Một người đi xe máy từ A đến B: một phần ba quãng đường đầu đi với vận tốc 30 km/h, hai phần ba quãng đường còn lại đi với vận tốc 60 km/h. Tính vận tốc trung bình trên cả quãng đường (km/h).",ans:["45"],sol:["Chọn AB = 180 km. Đoạn đầu 60 km mất 60 : 30 = 2 giờ. Đoạn sau 120 km mất 120 : 60 = 2 giờ.","Vận tốc trung bình = 180 : 4 = <b>45</b> km/h."]},
+{lv:4,q:"Một ca nô đi xuôi dòng từ A đến B mất 3 giờ, đi ngược dòng từ B về A mất 5 giờ. Vận tốc dòng nước là 4 km/h. Tính độ dài quãng sông AB (km).",ans:["60"],sol:["Gọi vận tốc thật của ca nô là v. Cùng quãng đường nên 3(v + 4) = 5(v − 4).","3v + 12 = 5v − 20 nên v = 16 km/h.","AB = 3 · (16 + 4) = <b>60</b> km."]},
+{lv:4,q:"Trong lớp có 37 học sinh. Chứng minh có ít nhất 4 bạn sinh cùng một tháng.",sol:["Có 12 tháng, coi là 12 chuồng; 37 học sinh là 37 thỏ.","Nếu mỗi tháng có nhiều nhất 3 bạn thì tổng nhiều nhất là 12 · 3 = 36 &lt; 37, mâu thuẫn.","Vậy tồn tại một tháng có <b>ít nhất 4 bạn</b> sinh cùng tháng."]},
+{lv:4,q:"Chứng minh trong 8 số tự nhiên bất kỳ luôn có hai số mà hiệu của chúng chia hết cho 7.",sol:["Số dư khi chia một số tự nhiên cho 7 chỉ có thể là 0, 1, 2, 3, 4, 5, 6 (7 loại).","Có 8 số mà chỉ có 7 loại số dư, theo nguyên lý Dirichlet có hai số cùng số dư.","Hiệu của hai số đó chia hết cho 7. <b>Điều phải chứng minh.</b>"]}
+],
+quiz:[
+{lv:3,q:"Hai xe cùng chiều, xe sau đi 50 km/h, xe trước đi 30 km/h, ban đầu cách nhau 60 km. Sau mấy giờ xe sau đuổi kịp xe trước?",o:["2","3","4","6"],a:1,e:"Mỗi giờ rút ngắn 20 km, 60 : 20 = 3 giờ."},
+{lv:3,q:"Trồng cây dọc đường thẳng dài 120 m, hai đầu đều có cây, cách nhau 6 m. Số cây cần dùng là:",o:["20","21","19","22"],a:1,e:"120 : 6 + 1 = 21."},
+{lv:4,q:"Trong 25 học sinh, chắc chắn có ít nhất bao nhiêu bạn sinh cùng một tháng?",o:["2","3","4","5"],a:1,e:"25 = 2·12 + 1, theo nguyên lý Dirichlet có tháng có ít nhất 3 bạn."},
+{lv:4,q:"Ca nô xuôi dòng 30 km/h, ngược dòng 20 km/h. Vận tốc dòng nước là:",o:["5 km/h","10 km/h","25 km/h","50 km/h"],a:0,e:"(30 − 20) : 2 = 5 km/h."}
+]
+});
+
+EXT("t8",{
+theory:[
+{h:"Nâng cao: đường thẳng cắt nhau, chia mặt phẳng",html:"<ul><li>n đường thẳng phân biệt đôi một cắt nhau, không có ba đường đồng quy: có n(n−1)/2 giao điểm và chia mặt phẳng thành 1 + n(n+1)/2 miền.</li><li>Nếu n đường thẳng cùng đi qua một điểm O thì có 2n tia chung gốc O và chia mặt phẳng thành 2n miền.</li></ul>"},
+{h:"Nâng cao: trung điểm, độ dài khi chưa biết điểm nằm giữa",html:"<p>Nếu B nằm giữa A và C, M là trung điểm AB, N là trung điểm BC thì MN = AC : 2. Với ba điểm thẳng hàng cho trước hai độ dài, phải xét các khả năng điểm nằm giữa, thường cho hai đáp số.</p><div class='note'><b>Lưu ý:</b> tổng hai góc kề bù bằng 180°, tổng các góc quanh một điểm bằng 360°. Hai tia phân giác của hai góc kề bù vuông góc với nhau.</div>"},
+{h:"Nâng cao: đếm hình bằng tổ hợp",html:"<ul><li>Tam giác trong hình có đỉnh A và n điểm trên đường thẳng BC (kể cả B, C): số tam giác là n(n−1)/2.</li><li>Nếu có k điểm thẳng hàng trong n điểm (còn lại không có ba điểm thẳng hàng): n(n−1)/2 − k(k−1)/2 + 1 đường thẳng.</li><li>Góc tạo bởi các tia chung gốc: n tia cho n(n−1)/2 góc, nếu tính cả góc bẹt khi có hai tia đối nhau.</li></ul>"}
+],
+formulas:[
+{n:"n đường thẳng cắt nhau đôi một",f:"Giao điểm: n(n−1)/2\nMiền: 1 + n(n+1)/2"},
+{n:"Hai trung điểm liên tiếp",f:"B giữa A, C; M, N trung điểm AB, BC ⇒ MN = AC : 2"},
+{n:"Khi chưa biết điểm nào ở giữa",f:"AB = a, BC = b ⇒ AC = a + b hoặc |a − b|"},
+{n:"Hai góc kề bù",f:"x + y = 180°\nhiệu x − y = d ⇒ x = (180° + d) : 2"},
+{n:"Tam giác từ một đỉnh nối với n điểm",f:"n(n−1) : 2"},
+{n:"n đường thẳng qua một điểm",f:"2n tia chung gốc\nsố góc nhỏ hơn 180°: n(2n−1) − n = 2n(n−1)"}
+],
+examples:[
+{lv:2,q:"Trên một đường thẳng lấy 10 điểm phân biệt. Có bao nhiêu đoạn thẳng có hai đầu là các điểm đó?",ans:["45"],sol:["Số đoạn thẳng = 10·9 : 2 = <b>45</b>."]},
+{lv:3,q:"Cho 6 đường thẳng phân biệt, đôi một cắt nhau và không có ba đường nào đồng quy. Hỏi có bao nhiêu giao điểm?",ans:["15"],sol:["Mỗi cặp đường thẳng cắt nhau tại một giao điểm.","Số giao điểm = 6·5 : 2 = <b>15</b>."]},
+{lv:3,q:"5 đường thẳng đôi một cắt nhau, không có ba đường đồng quy, chia mặt phẳng thành nhiều nhất bao nhiêu miền?",ans:["16"],sol:["Số miền = 1 + 5·6 : 2 = 1 + 15 = <b>16</b>."]},
+{lv:3,q:"Trên cạnh BC của tam giác ABC lấy thêm 4 điểm D₁, D₂, D₃, D₄ (khác B, C). Nối A với các điểm đó. Có bao nhiêu tam giác có đỉnh A và hai đỉnh còn lại nằm trên BC?",ans:["15"],sol:["Trên BC có B, C và 4 điểm D, tổng cộng 6 điểm.","Mỗi cặp hai điểm trên BC cùng A tạo một tam giác: 6·5 : 2 = <b>15</b>."]},
+{lv:3,q:"Ba điểm A, B, C thẳng hàng, B nằm giữa A và C. M là trung điểm AB, N là trung điểm BC, AC = 18 cm. Tính MN (cm).",ans:["9"],sol:["MN = MB + BN = {{AB|2}} + {{BC|2}} = {{AB + BC|2}} = {{AC|2}}.","MN = 18 : 2 = <b>9</b> cm."]},
+{lv:3,q:"Tia Oz nằm giữa hai tia Ox và Oy, xÔy = 140°, xÔz bằng {{3|4}} zÔy. Tính xÔz (độ).",ans:["60"],sol:["Chia xÔz thành 3 phần, zÔy thành 4 phần, tổng 7 phần ứng với 140°.","Một phần = 20° nên xÔz = 3·20° = <b>60°</b>."]},
+{lv:3,q:"Cho n điểm phân biệt trên một đường thẳng, biết số đoạn thẳng tạo thành là 105. Tìm n.",ans:["15"],sol:["n(n − 1) : 2 = 105 nên n(n − 1) = 210.","210 = 15·14 nên n = <b>15</b>."]},
+{lv:3,q:"Cho 2025 điểm phân biệt, trong đó không có ba điểm nào thẳng hàng. Vẽ được bao nhiêu đường thẳng đi qua hai trong các điểm đó?",ans:["2049300"],sol:["Số đường thẳng = 2025·2024 : 2 = 2025·1012.","2025·1012 = 2 025 000 + 24 300 = <b>2 049 300</b>."]},
+{lv:3,q:"Cho góc bẹt xOy. Trên cùng một nửa mặt phẳng có bờ xy, vẽ 8 tia Oz₁, …, Oz₈ nằm giữa Ox và Oy. Hỏi có bao nhiêu góc (kể cả góc bẹt) có đỉnh O và hai cạnh là các tia đó?",ans:["45"],sol:["Có tất cả 10 tia chung gốc O: Ox, Oy và 8 tia Oz.","Số góc = 10·9 : 2 = <b>45</b>."]},
+{lv:3,q:"Hai góc kề bù xOy và yOz có xÔy − yÔz = 40°. Tính yÔz (độ).",ans:["70"],sol:["xÔy + yÔz = 180° và xÔy − yÔz = 40°.","xÔy = (180° + 40°) : 2 = 110°, yÔz = 180° − 110° = <b>70°</b>."]},
+{lv:4,q:"Cho 5 đường thẳng phân biệt cùng đi qua điểm O. Có bao nhiêu góc (nhỏ hơn 180°) có đỉnh O và hai cạnh là các tia nằm trên các đường thẳng đó?",ans:["40"],sol:["Mỗi đường thẳng tạo 2 tia, 5 đường có 10 tia chung gốc O.","Số cặp tia: 10·9 : 2 = 45. Có 5 cặp tia đối nhau tạo góc bẹt, cần loại ra.","Số góc nhỏ hơn 180° là 45 − 5 = <b>40</b>."]},
+{lv:4,q:"Cho 10 điểm, trong đó có đúng 4 điểm thẳng hàng, ngoài 4 điểm đó không có ba điểm nào khác thẳng hàng. Có bao nhiêu đường thẳng đi qua ít nhất hai trong các điểm đã cho?",ans:["40"],sol:["Nếu không có ba điểm thẳng hàng: 10·9 : 2 = 45 đường.","4 điểm thẳng hàng bị đếm thành 4·3 : 2 = 6 đường, nhưng thực tế chỉ là 1 đường.","Số đường = 45 − 6 + 1 = <b>40</b>."]},
+{lv:4,q:"Ba điểm A, B, C thẳng hàng, biết AB = 7 cm và BC = 3 cm. Tính tổng tất cả các giá trị có thể có của AC (cm).",ans:["14"],sol:["Nếu B nằm giữa A và C: AC = 7 + 3 = 10 cm.","Nếu C nằm giữa A và B: AC = 7 − 3 = 4 cm. Trường hợp A nằm giữa B và C không xảy ra vì khi đó BC &gt; AB.","Tổng các giá trị: 10 + 4 = <b>14</b>."]},
+{lv:4,q:"Cho xÔy = 100°. Tia Oz nằm trong góc xOy. Om là tia phân giác của xÔz, On là tia phân giác của zÔy. Tính mÔn (độ).",ans:["50"],sol:["mÔz = {{1|2}}xÔz và zÔn = {{1|2}}zÔy.","mÔn = mÔz + zÔn = {{1|2}}(xÔz + zÔy) = {{1|2}}·100° = <b>50°</b>, không phụ thuộc vị trí tia Oz."]}
+],
+quiz:[
+{lv:3,q:"7 đường thẳng phân biệt đôi một cắt nhau, không có ba đường đồng quy, có bao nhiêu giao điểm?",o:["14","21","42","28"],a:1,e:"7·6 : 2 = 21."},
+{lv:3,q:"Có bao nhiêu điểm phân biệt trên một đường thẳng nếu chúng tạo ra 105 đoạn thẳng?",o:["14","15","16","21"],a:1,e:"n(n − 1) : 2 = 105 nên n = 15."},
+{lv:4,q:"A, B, C thẳng hàng, AB = 5 cm, BC = 2 cm. Tổng các giá trị có thể có của AC là:",o:["7 cm","3 cm","10 cm","14 cm"],a:2,e:"AC = 7 hoặc AC = 3, tổng 10 cm."},
+{lv:3,q:"Hai góc kề bù có hiệu 30°. Góc lớn bằng:",o:["75°","105°","110°","150°"],a:1,e:"Góc lớn = (180° + 30°) : 2 = 105°."}
+]
+});
+</script>
+<script>EXT("t9",{
+theory:[
+{h:"Nâng cao: tỉ lệ diện tích",html:"<ul><li>Hai tam giác có chung chiều cao thì tỉ số diện tích bằng tỉ số hai đáy. Điểm D trên BC với BD = 2DC thì S(ABD) = 2·S(ADC).</li><li>Trung tuyến (nối đỉnh với trung điểm cạnh đối) chia tam giác thành hai phần diện tích bằng nhau.</li><li>Đường chéo chia hình chữ nhật, hình bình hành thành hai tam giác bằng nhau.</li></ul>"},
+{h:"Nâng cao: cắt ghép, nối trung điểm, tăng giảm cạnh",html:"<ul><li>Cắt bỏ hình vuông ở bốn góc của hình chữ nhật thì chu vi phần còn lại không đổi.</li><li>Nối trung điểm bốn cạnh hình vuông cho hình vuông có diện tích bằng nửa; nối trung điểm bốn cạnh hình chữ nhật cho hình thoi có diện tích bằng nửa hình chữ nhật.</li><li>Tăng cạnh hình vuông thêm a% thì diện tích nhân với (1 + a%)². Tăng 20% cạnh thì diện tích tăng 44%.</li></ul>"},
+{h:"Nâng cao: đếm hình trong lưới và hình thang cân",html:"<p>Lưới n × n ô vuông có 1² + 2² + … + n² hình vuông. Lưới m × n có {{m(m+1)|2}}·{{n(n+1)|2}} hình chữ nhật (kể cả hình vuông). Hình thang cân: hạ hai đường cao, mỗi phần nhô ra của đáy lớn bằng (đáy lớn − đáy nhỏ) : 2; nhận biết tam giác vuông 3-4-5, 5-12-13 để tính chiều cao.</p>"}
+],
+formulas:[
+{n:"Hình vuông và đường chéo",f:"S = d² : 2"},
+{n:"Đếm hình vuông trong lưới n × n",f:"1² + 2² + … + n²"},
+{n:"Đếm hình chữ nhật trong lưới m × n",f:"{{m(m+1)|2}} · {{n(n+1)|2}}"},
+{n:"Chung chiều cao",f:"S₁ : S₂ = đáy₁ : đáy₂"},
+{n:"Trung tuyến",f:"Chia tam giác thành hai phần diện tích bằng nhau"},
+{n:"Tăng cạnh hình vuông a%",f:"S mới = S·(1 + a%)²"},
+{n:"Chia lưới thành ô vuông lớn nhất",f:"Cạnh = ƯCLN(dài, rộng)"},
+{n:"Hình thang cân: phần nhô ra",f:"Phần nhô ra = (đáy lớn − đáy nhỏ) : 2"}
+],
+examples:[
+{lv:2,q:"Hình vuông có đường chéo dài 10 cm. Tính diện tích hình vuông (cm²).",ans:["50"],sol:["Hình vuông là hình thoi đặc biệt nên S = {{1|2}}·d₁·d₂ = {{1|2}}·10·10 = <b>50</b> cm²."]},
+{lv:3,q:"Trong lưới 4 × 4 ô vuông có bao nhiêu hình vuông (mọi kích thước)?",ans:["30"],sol:["Hình vuông 1×1: 16. Hình 2×2: 9. Hình 3×3: 4. Hình 4×4: 1.","Tổng: 16 + 9 + 4 + 1 = <b>30</b>."]},
+{lv:3,q:"Trong lưới 3 × 4 ô vuông có bao nhiêu hình chữ nhật (kể cả hình vuông)?",ans:["60"],sol:["Chọn 2 trong 4 đường ngang: 4·3 : 2 = 6 cách. Chọn 2 trong 5 đường dọc: 5·4 : 2 = 10 cách.","Số hình chữ nhật = 6·10 = <b>60</b>."]},
+{lv:3,q:"Hình chữ nhật ABCD có AB = 12 cm, AD = 8 cm. M là trung điểm AB. Tính diện tích tam giác MCD (cm²).",ans:["48"],sol:["Tam giác MCD có đáy CD = 12 cm, đường cao hạ từ M xuống CD bằng AD = 8 cm.","S = {{1|2}}·12·8 = <b>48</b> cm², bằng nửa diện tích hình chữ nhật."]},
+{lv:3,q:"Hình bình hành ABCD có diện tích 60 cm². M là trung điểm của BC. Tính diện tích tam giác ABM (cm²).",ans:["15"],sol:["Đường chéo AC chia hình bình hành thành hai tam giác bằng nhau: S(ABC) = 60 : 2 = 30.","M là trung điểm BC nên S(ABM) = {{1|2}}·S(ABC) = <b>15</b> cm²."]},
+{lv:3,q:"Hình thang có đáy lớn gấp 3 lần đáy nhỏ, chiều cao 6 cm, diện tích 72 cm². Tính độ dài đáy lớn (cm).",ans:["18"],sol:["Gọi đáy nhỏ là a, đáy lớn 3a: S = {{1|2}}(a + 3a)·6 = 12a = 72.","a = 6 nên đáy lớn = 3·6 = <b>18</b> cm."]},
+{lv:3,q:"Hình thoi có chu vi 40 cm và một đường chéo dài 12 cm. Tính diện tích hình thoi (cm²).",ans:["96"],sol:["Cạnh = 40 : 4 = 10 cm. Nửa đường chéo thứ nhất là 6 cm. Tam giác vuông có cạnh huyền 10 và một cạnh góc vuông 6 (bộ 6-8-10) nên nửa đường chéo kia bằng 8 cm.","Đường chéo thứ hai 16 cm. S = {{1|2}}·12·16 = <b>96</b> cm²."]},
+{lv:3,q:"Tam giác ABC có D thuộc cạnh BC sao cho BD = 2·DC. Diện tích tam giác ABC bằng 45 cm². Tính diện tích tam giác ABD (cm²).",ans:["30"],sol:["BD = {{2|3}}·BC. Hai tam giác ABD và ABC có chung đường cao hạ từ A.","S(ABD) = {{2|3}}·45 = <b>30</b> cm²."]},
+{lv:3,q:"Lục giác đều có diện tích gấp bao nhiêu lần diện tích tam giác đều có cùng độ dài cạnh?",ans:["6"],sol:["Lục giác đều cạnh a gồm 6 tam giác đều cạnh a ghép lại quanh tâm.","Vậy diện tích gấp <b>6</b> lần."]},
+{lv:3,q:"Chia hình chữ nhật 16 cm × 10 cm thành các hình vuông bằng nhau có cạnh lớn nhất sao cho không thừa. Có bao nhiêu hình vuông?",ans:["40"],sol:["Cạnh hình vuông là ƯCLN(16; 10) = 2 cm.","Số hình vuông = (16 : 2)·(10 : 2) = 8·5 = <b>40</b>."]},
+{lv:3,q:"Tăng độ dài cạnh một hình vuông thêm 20%. Diện tích hình vuông tăng bao nhiêu phần trăm?",ans:["44"],sol:["Cạnh mới bằng 1,2 lần, diện tích mới bằng 1,2² = 1,44 lần.","Diện tích tăng <b>44%</b>."]},
+{lv:4,q:"Từ hình vuông cạnh 12 cm cắt bỏ bốn hình vuông nhỏ cạnh 3 cm ở bốn góc. Tính chu vi phần còn lại (cm).",ans:["48"],sol:["Mỗi góc bị cắt, hai đoạn bị mất ở hai cạnh được thay bằng hai đoạn bằng chúng nằm bên trong.","Chu vi không đổi: 4·12 = <b>48</b> cm (diện tích còn 144 − 36 = 108 cm²)."]},
+{lv:4,q:"Nối trung điểm bốn cạnh của một hình vuông cạnh 10 cm được hình vuông nhỏ. Tính diện tích hình vuông nhỏ (cm²).",ans:["50"],sol:["Hình vuông lớn có diện tích 100 cm². Bốn tam giác vuông cắt ở bốn góc có diện tích mỗi cái {{1|2}}·5·5 = 12,5.","S nhỏ = 100 − 4·12,5 = <b>50</b> cm², bằng nửa hình vuông lớn."]},
+{lv:4,q:"Hình thang cân có đáy nhỏ 6 cm, đáy lớn 14 cm, cạnh bên 5 cm. Tính diện tích hình thang (cm²). (Gợi ý: bộ ba 3-4-5)",ans:["30"],sol:["Hạ hai đường cao, mỗi phần nhô ra của đáy lớn bằng (14 − 6) : 2 = 4 cm.","Tam giác vuông có cạnh huyền 5 và một cạnh góc vuông 4 nên cạnh góc vuông còn lại (chiều cao) bằng 3 cm.","S = {{1|2}}(6 + 14)·3 = <b>30</b> cm²."]}
+],
+quiz:[
+{lv:3,q:"Trong lưới 3 × 3 ô vuông có bao nhiêu hình vuông (mọi kích thước)?",o:["9","14","13","16"],a:1,e:"9 + 4 + 1 = 14."},
+{lv:4,q:"Nối trung điểm bốn cạnh của hình vuông có chu vi 20 cm được hình vuông nhỏ. Diện tích hình vuông nhỏ là:",o:["12,5 cm²","25 cm²","10 cm²","5 cm²"],a:0,e:"Cạnh hình vuông lớn 5 cm, S = 25 cm². Hình vuông nhỏ có diện tích bằng nửa: 12,5 cm²."},
+{lv:3,q:"Tam giác ABC có D là trung điểm BC, S(ABC) = 48 cm². Diện tích tam giác ABD là:",o:["12 cm²","24 cm²","16 cm²","48 cm²"],a:1,e:"Trung tuyến AD chia tam giác thành hai phần bằng nhau: 48 : 2 = 24."},
+{lv:3,q:"Tăng cạnh hình vuông thêm 50%. Diện tích tăng thêm:",o:["50%","100%","125%","225%"],a:2,e:"1,5² = 2,25 lần, tức tăng 125%."}
+]
+});
+
+EXT("t10",{
+theory:[
+{h:"Nâng cao: trung bình cộng có trọng số và gộp nhóm",html:"<ul><li>Bảng tần số: TB = {{Σ (giá trị · số lần)|Σ số lần}}.</li><li>Gộp nhóm: tổng điểm của nhóm = TB · số người; TB chung = tổng hai tổng điểm : tổng số người.</li><li>Bỏ một giá trị khỏi dãy: tổng mới = tổng cũ − giá trị bỏ; chia cho số giá trị còn lại.</li></ul>"},
+{h:"Nâng cao: dãy cách đều, tổng và trung bình",html:"<p>Với dãy cách đều, trung bình bằng trung bình của số đầu và số cuối (cũng là số hạng ở giữa nếu số số hạng lẻ). Ví dụ trung bình của 1, 2, …, 99 là 50 và trung bình của năm số hơn kém nhau 3 đơn vị bằng số ở chính giữa.</p>"},
+{h:"Nâng cao: dự đoán từ xác suất thực nghiệm",html:"<ul><li>Dự đoán số lần xảy ra trong N lần thí nghiệm: số lần ≈ P·N.</li><li>Ước lượng số phần tử chưa biết: nếu tỉ lệ bóng xanh thực nghiệm là P thì số bóng xanh trong hộp ≈ P · tổng số bóng.</li><li>Khi cộng thêm kết quả mới, tính lại xác suất bằng (số lần cũ + số lần mới) : (tổng lần cũ + tổng lần mới).</li></ul>"}
+],
+formulas:[
+{n:"Trung bình có trọng số",f:"TB = {{Σ x·n|Σ n}}"},
+{n:"Gộp hai nhóm",f:"TB = {{n₁·TB₁ + n₂·TB₂|n₁ + n₂}}"},
+{n:"Bỏ một giá trị",f:"TB mới = {{n·TB − x|n − 1}}"},
+{n:"Thêm một giá trị",f:"TB mới = {{n·TB + x|n + 1}}"},
+{n:"Dãy cách đều",f:"TB = {{số đầu + số cuối|2}}"},
+{n:"Dự đoán",f:"Số lần ≈ P · N"},
+{n:"Xác suất thực nghiệm gộp",f:"P = {{k₁ + k₂|N₁ + N₂}}"}
+],
+examples:[
+{lv:2,q:"Bảng điểm một nhóm: điểm 6 có 3 bạn, điểm 7 có 4 bạn, điểm 8 có 2 bạn, điểm 9 có 1 bạn. Tính điểm trung bình của nhóm.",ans:["7,1","7.1"],sol:["Tổng điểm = 6·3 + 7·4 + 8·2 + 9·1 = 18 + 28 + 16 + 9 = 71.","Số bạn: 3 + 4 + 2 + 1 = 10. TB = 71 : 10 = <b>7,1</b>."]},
+{lv:3,q:"Tính trung bình cộng của các số tự nhiên từ 1 đến 99.",ans:["50"],sol:["Dãy cách đều nên TB = (1 + 99) : 2 = <b>50</b>."]},
+{lv:3,q:"Tung một con xúc xắc 120 lần, mặt 3 chấm xuất hiện 30 lần. Nếu tung 600 lần, dự đoán mặt 3 chấm xuất hiện khoảng bao nhiêu lần?",ans:["150"],sol:["Xác suất thực nghiệm = {{30|120}} = {{1|4}}.","Dự đoán: 600 · {{1|4}} = <b>150</b> lần."]},
+{lv:3,q:"Trung bình cộng của 5 số là 12. Bớt đi một số thì trung bình cộng của 4 số còn lại là 10. Tìm số bị bớt.",ans:["20"],sol:["Tổng 5 số: 12·5 = 60. Tổng 4 số còn lại: 10·4 = 40.","Số bị bớt: 60 − 40 = <b>20</b>."]},
+{lv:3,q:"Một hộp có 24 quả bóng gồm bóng đỏ và bóng xanh. Lấy ngẫu nhiên một quả, ghi màu rồi trả lại, lặp 100 lần thì được 75 lần bóng đỏ. Ước lượng số quả bóng đỏ trong hộp.",ans:["18"],sol:["Xác suất thực nghiệm lấy bóng đỏ: {{75|100}} = {{3|4}}.","Số bóng đỏ ước lượng: 24 · {{3|4}} = <b>18</b> quả."]},
+{lv:3,q:"Lớp có 25 học sinh, điểm trung bình 8 (tổng 200 điểm). Bỏ điểm 10 và điểm 6 thì trung bình cộng của 23 bạn còn lại là bao nhiêu?",ans:["8"],sol:["Tổng điểm còn lại = 200 − 10 − 6 = 184.","TB = 184 : 23 = <b>8</b>."]},
+{lv:3,q:"Nhóm 1 có 5 bạn với điểm trung bình 8, nhóm 2 có 3 bạn với điểm trung bình 7. Tính điểm trung bình của cả 8 bạn.",ans:["7,625","7.625"],sol:["Tổng điểm: 5·8 + 3·7 = 40 + 21 = 61.","TB = 61 : 8 = <b>7,625</b>."]},
+{lv:3,q:"Điểm trung bình 5 bài của An là 7,2. Biết trung bình 4 bài đầu là 7. Tính điểm bài thứ năm.",ans:["8"],sol:["Tổng 5 bài: 7,2·5 = 36. Tổng 4 bài đầu: 7·4 = 28.","Bài thứ năm: 36 − 28 = <b>8</b>."]},
+{lv:3,q:"Trung bình cộng của ba số là 20. Số thứ nhất hơn số thứ hai 6 và kém số thứ ba 3. Tìm số thứ ba.",ans:["24"],sol:["Gọi số thứ hai là b: số thứ nhất b + 6, số thứ ba b + 9.","Tổng = 3b + 15 = 60 nên b = 15. Số thứ ba = <b>24</b>."]},
+{lv:3,q:"Một xạ thủ bắn 20 viên: 5 viên được 10 điểm, 8 viên được 9 điểm, 4 viên được 8 điểm, 3 viên được 7 điểm. Tính điểm trung bình mỗi viên.",ans:["8,75","8.75"],sol:["Tổng điểm = 50 + 72 + 32 + 21 = 175.","TB = 175 : 20 = <b>8,75</b>."]},
+{lv:3,q:"Gieo hai đồng xu 100 lần: hai sấp 24 lần, một sấp một ngửa 51 lần, hai ngửa 25 lần. Xác suất thực nghiệm để hai đồng xu có mặt giống nhau là bao nhiêu? (số thập phân hoặc a/b)",ans:["0,49","0.49","49/100"],sol:["Số lần hai mặt giống nhau: 24 + 25 = 49.","P = {{49|100}} = <b>0,49</b>."]},
+{lv:3,q:"Năm số tự nhiên, mỗi số hơn số liền trước 3 đơn vị, có trung bình cộng bằng 20. Tìm số lớn nhất.",ans:["26"],sol:["Dãy cách đều có 5 số, trung bình bằng số ở giữa, tức số thứ ba = 20.","Các số: 14, 17, 20, 23, 26. Số lớn nhất là <b>26</b>."]},
+{lv:4,q:"Bảy số có trung bình cộng 10. Thêm hai số bằng nhau thì trung bình của chín số là 11. Tìm mỗi số thêm vào.",ans:["14,5","14.5"],sol:["Tổng 7 số: 70. Tổng 9 số: 99.","Hai số thêm có tổng 99 − 70 = 29, mỗi số <b>14,5</b>."]},
+{lv:4,q:"Sau 40 lần tung đồng xu có 18 lần ngửa. Ít nhất bao nhiêu lần ngửa trong 10 lần tung tiếp theo thì xác suất thực nghiệm mặt ngửa của cả 50 lần đạt từ 0,5 trở lên?",ans:["7"],sol:["Cần ít nhất 0,5·50 = 25 lần ngửa trong 50 lần.","Đã có 18 nên cần thêm 25 − 18 = <b>7</b> lần ngửa."]}
+],
+quiz:[
+{lv:3,q:"Trung bình cộng của các số lẻ từ 1 đến 99 là:",o:["49","50","51","100"],a:1,e:"Dãy cách đều: (1 + 99) : 2 = 50."},
+{lv:3,q:"Trung bình cộng 5 số là 18. Bớt một số thì trung bình 4 số còn lại là 16. Số bị bớt là:",o:["20","24","26","28"],a:2,e:"90 − 64 = 26."},
+{lv:3,q:"Hộp có 40 quả bóng đỏ và xanh. Lấy ngẫu nhiên có hoàn lại 200 lần, được 50 lần bóng xanh. Ước lượng số bóng xanh trong hộp:",o:["10","12","8","20"],a:0,e:"Tỉ lệ xanh {{50|200}} = {{1|4}}; 40·{{1|4}} = 10."},
+{lv:4,q:"Một nhóm 10 học sinh có điểm trung bình 6, nhóm khác 30 học sinh có điểm trung bình 8. Trung bình chung của 40 học sinh là:",o:["7","7,5","8","6,5"],a:1,e:"(60 + 240) : 40 = 7,5."}
+]
+});
+</script>
+<script>EXT("t3",{quiz:[
+{lv:3,q:"Số tự nhiên nhỏ nhất chia 7 dư 3 và chia 9 dư 5 là:",o:["59","122","31","63"],a:0,e:"n + 4 chia hết cho 7 và 9 nên n + 4 = 63, n = 59."},
+{lv:4,q:"ƯCLN(2n + 5; n + 2) với mọi số tự nhiên n bằng:",o:["1","2","5","n + 2"],a:0,e:"Ước chung d chia hết (2n + 5) − 2(n + 2) = 1 nên d = 1."}
+]});
+EXT("t4",{quiz:[
+{lv:3,q:"Có bao nhiêu số nguyên x thỏa |x − 3| ≤ 2?",o:["3","4","5","6"],a:2,e:"−2 ≤ x − 3 ≤ 2 nên 1 ≤ x ≤ 5, có 5 số nguyên."},
+{lv:4,q:"Giá trị nhỏ nhất của |x − 4| + |x + 2| + 3 là:",o:["3","6","9","11"],a:2,e:"|x − 4| + |x + 2| ≥ |4 − (−2)| = 6, cộng 3 được 9."}
+]});
+EXT("t5",{quiz:[
+{lv:3,q:"So sánh {{17|18}} và {{18|19}}:",o:["{{17|18}} &gt; {{18|19}}","{{17|18}} &lt; {{18|19}}","{{17|18}} = {{18|19}}","Không so sánh được"],a:1,e:"Phần bù: 1 − {{17|18}} = {{1|18}} &gt; {{1|19}} = 1 − {{18|19}}, nên {{17|18}} nhỏ hơn."},
+{lv:4,q:"Giá trị của {{1|1·2·3}} + {{1|2·3·4}} là:",o:["{{5|24}}","{{1|4}}","{{1|3}}","{{3|8}}"],a:0,e:"{{1|6}} + {{1|24}} = {{4|24}} + {{1|24}} = {{5|24}}."}
+]});
+EXT("t6",{quiz:[
+{lv:3,q:"Giá tăng 25% rồi giảm 20%. Giá cuối so với giá đầu bằng:",o:["100%","105%","95%","99%"],a:0,e:"1,25 · 0,8 = 1, giá không đổi."},
+{lv:3,q:"Trộn 300 g dung dịch muối 20% với 200 g nước. Nồng độ mới là:",o:["12%","10%","8%","15%"],a:0,e:"Muối 60 g trong 500 g dung dịch: 60 : 500 = 12%."},
+{lv:3,q:"Giá giảm 10% rồi giảm tiếp 20% trên giá đã giảm. Tổng cộng giảm so với giá đầu:",o:["30%","28%","25%","72%"],a:1,e:"0,9 · 0,8 = 0,72 nên giá còn 72%, giảm 28%."}
+]});
+EXT("t7",{quiz:[
+{lv:3,q:"Hai xe đi ngược chiều, vận tốc 45 km/h và 60 km/h, gặp nhau sau 2 giờ. Quãng đường giữa hai nơi xuất phát là:",o:["105 km","210 km","100 km","180 km"],a:1,e:"(45 + 60)·2 = 210 km."},
+{lv:4,q:"Vòi A đầy bể trong 4 giờ, vòi B đầy bể trong 6 giờ, vòi C xả cạn bể đầy trong 12 giờ. Mở cả ba vòi, bể đầy sau:",o:["2 giờ","3 giờ","4 giờ","5 giờ"],a:1,e:"Mỗi giờ: {{1|4}} + {{1|6}} − {{1|12}} = {{4|12}} = {{1|3}} bể, nên 3 giờ."},
+{lv:3,q:"Viết thêm chữ số 7 vào bên phải một số tự nhiên thì số mới lớn hơn số cũ 1087 đơn vị. Số cũ là:",o:["120","121","119","108"],a:0,e:"10x + 7 − x = 1087 nên 9x = 1080, x = 120."}
+]});
+EXT("t8",{quiz:[
+{lv:3,q:"10 tia chung gốc, không có hai tia nào trùng nhau, tạo ra bao nhiêu góc?",o:["20","45","90","10"],a:1,e:"10·9 : 2 = 45."},
+{lv:4,q:"Cho xÔy = 90°, Oz nằm trong góc xOy. Om là phân giác xÔz, On là phân giác zÔy. Số đo mÔn là:",o:["30°","45°","60°","90°"],a:1,e:"mÔn = {{1|2}}(xÔz + zÔy) = {{1|2}}·90° = 45°."}
+]});
+EXT("t9",{quiz:[
+{lv:3,q:"Hình chữ nhật có chu vi 40 cm, chiều dài gấp 3 lần chiều rộng. Diện tích là:",o:["75 cm²","100 cm²","96 cm²","150 cm²"],a:0,e:"Dài + rộng = 20, dài = 3 rộng nên rộng 5, dài 15. S = 75."},
+{lv:3,q:"Hình vuông có đường chéo dài 8 cm. Diện tích hình vuông là:",o:["32 cm²","64 cm²","16 cm²","24 cm²"],a:0,e:"S = d² : 2 = 64 : 2 = 32."}
+]});
+EXT("t10",{quiz:[
+{lv:4,q:"Trung bình cộng của 30 số là 12. Thêm một số nữa thì trung bình của 31 số là 13. Số thêm vào là:",o:["25","43","13","31"],a:1,e:"31·13 − 30·12 = 403 − 360 = 43."},
+{lv:3,q:"Gieo xúc xắc 300 lần, mặt 6 chấm xuất hiện 45 lần. Dự đoán trong 800 lần gieo, mặt 6 chấm xuất hiện khoảng:",o:["100 lần","120 lần","133 lần","150 lần"],a:1,e:"P = 45 : 300 = 0,15. 800·0,15 = 120."}
+]});
+</script>
+<script>EXT("t7",{
+theory:[
+{h:"Nguyên lý Dirichlet (chuồng thỏ): các dạng thường gặp",html:"<p>Nguyên lý chỉ cho biết có một chuồng thỏa điều kiện, không chỉ ra đó là chuồng nào. Cách làm gồm ba bước: xác định đâu là <b>thỏ</b>, đâu là <b>chuồng</b>; chia chuồng sao cho số chuồng ít hơn số thỏ; rồi kết luận.</p><ul><li><b>Dạng cơ bản:</b> nhốt n + 1 con thỏ vào n chuồng thì có ít nhất một chuồng chứa từ 2 con trở lên. Ví dụ 5 con thỏ vào 4 chuồng.</li><li><b>Dạng tổng quát:</b> nhốt N con thỏ vào n chuồng thì có chuồng chứa ít nhất N : n con (làm tròn lên). Nếu N = n·k + 1 thì có chuồng chứa ít nhất k + 1 con. Ví dụ 37 học sinh, 12 tháng: 37 = 3·12 + 1, có tháng có ít nhất 4 bạn.</li><li><b>Dạng \"trường hợp xấu nhất\":</b> có k loại đồ vật, muốn chắc chắn lấy được m vật cùng loại thì phải lấy ít nhất k·(m − 1) + 1 vật. Ví dụ 3 màu bi, muốn 3 bi cùng màu: 3·2 + 1 = 7 bi.</li><li><b>Dạng số dư:</b> trong n + 1 số tự nhiên bất kỳ có hai số cùng số dư khi chia cho n, nên hiệu của chúng chia hết cho n. Với chữ số tận cùng, 11 số bất kỳ có hai số cùng chữ số tận cùng.</li><li><b>Dạng ghép cặp:</b> chia tập hợp thành các cặp có tính chất cần tìm (ví dụ cặp có tổng bằng 21 trong {1; 2; …; 20} gồm 10 cặp), chọn nhiều hơn số cặp thì có hai số cùng một cặp.</li></ul>"}
+],
+formulas:[
+{n:"Dirichlet: dạng cơ bản",f:"n + 1 thỏ, n chuồng ⇒ có chuồng ≥ 2 thỏ"},
+{n:"Dirichlet: trường hợp xấu nhất",f:"k loại, cần m vật cùng loại ⇒ lấy ít nhất k·(m − 1) + 1 vật"},
+{n:"Dirichlet: số dư",f:"n + 1 số tự nhiên ⇒ có hai số cùng số dư khi chia cho n\nHiệu của hai số đó chia hết cho n"}
+],
+examples:[
+{lv:3,q:"Trong túi có 10 bi đỏ, 10 bi xanh và 10 bi vàng, cùng kích thước. Nhắm mắt lấy bi ra, cần lấy ít nhất bao nhiêu bi để chắc chắn có 3 bi cùng màu?",ans:["7"],sol:["Trường hợp xấu nhất: mỗi màu mới có 2 bi, tổng cộng 2·3 = 6 bi mà chưa có 3 bi cùng màu.","Lấy thêm bi thứ 7: bi này thuộc một trong ba màu nên màu đó đủ 3 bi.","Công thức: k·(m − 1) + 1 = 3·2 + 1 = 7. <b>Đáp số: 7.</b>"]},
+{lv:3,q:"Trong túi có 10 bi đỏ và 10 bi xanh. Cần lấy ít nhất bao nhiêu bi để chắc chắn có hai bi khác màu?",ans:["11"],sol:["Trường hợp xấu nhất: 10 bi đầu tiên đều là bi đỏ, vẫn chưa có hai bi khác màu.","Bi thứ 11 chắc chắn là bi xanh vì túi không còn bi đỏ, khi đó có hai bi khác màu.","<b>Đáp số: 11.</b> Lưu ý bài này không áp dụng công thức k·(m − 1) + 1, phải xét trường hợp xấu nhất."]},
+{lv:3,q:"Trong lớp có 37 học sinh. Chắc chắn có ít nhất bao nhiêu bạn sinh cùng một tháng?",ans:["4"],sol:["Có 12 tháng. Nếu mỗi tháng có nhiều nhất 3 bạn thì lớp có nhiều nhất 3·12 = 36 bạn.","Lớp có 37 bạn nên có tháng có ít nhất 4 bạn. Ta có 37 = 3·12 + 1.","<b>Đáp số: 4.</b>"]},
+{lv:3,q:"Cần chọn ít nhất bao nhiêu số tự nhiên bất kỳ để chắc chắn có hai số có cùng chữ số tận cùng?",ans:["11"],sol:["Chữ số tận cùng chỉ có 10 khả năng: 0, 1, 2, …, 9. Coi đó là 10 chuồng.","Chọn 11 số (11 con thỏ) thì có hai số cùng chuồng, tức cùng chữ số tận cùng.","Chọn 10 số thì chưa chắc, ví dụ 10, 11, …, 19. <b>Đáp số: 11.</b>"]},
+{lv:4,q:"Trong 100 số tự nhiên bất kỳ, chắc chắn có ít nhất bao nhiêu số cho cùng số dư khi chia cho 7?",ans:["15"],sol:["Số dư khi chia cho 7 có 7 khả năng, đó là 7 chuồng.","Nếu mỗi số dư có nhiều nhất 14 số thì tổng số số không vượt quá 14·7 = 98 < 100.","Vậy có số dư xuất hiện ít nhất 15 lần. Ta có 100 = 14·7 + 2. <b>Đáp số: 15.</b>"]},
+{lv:4,q:"Cần chọn ít nhất bao nhiêu số từ tập {1; 2; …; 20} để chắc chắn có hai số có tổng bằng 21?",ans:["11"],sol:["Ghép các số thành 10 cặp có tổng 21: (1; 20), (2; 19), …, (10; 11). Đó là 10 chuồng.","Chọn 11 số thì có hai số cùng một cặp, tổng của chúng bằng 21.","Chọn 10 số thì chưa chắc, ví dụ 1, 2, …, 10 có tổng hai số nhiều nhất là 19. <b>Đáp số: 11.</b>"]},
+{lv:4,q:"Chứng minh trong 5 số tự nhiên bất kỳ luôn chọn được ba số có tổng chia hết cho 3.",sol:["Số dư khi chia một số cho 3 chỉ là 0, 1 hoặc 2.","<b>Trường hợp 1:</b> cả ba số dư 0, 1, 2 đều xuất hiện. Chọn ba số có dư lần lượt 0, 1, 2 thì tổng có dư 0 + 1 + 2 = 3 nên chia hết cho 3.","<b>Trường hợp 2:</b> có nhiều nhất hai loại số dư. Có 5 số mà chỉ có 2 loại số dư, theo nguyên lý Dirichlet có loại số dư xuất hiện ít nhất 3 lần (vì 5 = 2·2 + 1). Ba số cùng dư r có tổng dư 3r nên chia hết cho 3.","Cả hai trường hợp đều chọn được. <b>Điều phải chứng minh.</b>"]}
+],
+quiz:[
+{lv:3,q:"Có 13 người, chắc chắn có ít nhất bao nhiêu người sinh cùng một tháng?",o:["1","2","3","4"],a:1,e:"13 = 1·12 + 1 nên có tháng có ít nhất 2 người."},
+{lv:3,q:"Túi có rất nhiều bi thuộc 5 màu. Cần lấy ít nhất bao nhiêu bi để chắc chắn có 4 bi cùng màu?",o:["16","15","20","21"],a:0,e:"Trường hợp xấu nhất mỗi màu có 3 bi, tổng 15 bi. Lấy thêm 1 bi nữa được 16 bi: 5·3 + 1 = 16."},
+{lv:4,q:"Trong 9 số tự nhiên bất kỳ, nguyên lý Dirichlet bảo đảm có hai số có hiệu chia hết cho:",o:["8","9","10","12"],a:0,e:"Số dư khi chia cho 8 có 8 khả năng, có 9 số nên có hai số cùng số dư, hiệu chia hết cho 8."}
+]});
+</script>
+<script>/* Hình minh họa SVG cho công thức hình học — khóa theo tên công thức */
+(function(){
+var G=window.GEO={};
+function S(b,h){return '<svg class="gfig" viewBox="0 0 240 '+(h||130)+'" role="img" aria-label="Hình minh họa công thức">'+b+'</svg>'}
+function T(x,y,s,c,a){return '<text x="'+x+'" y="'+y+'" class="gt'+(c?' '+c:'')+'" text-anchor="'+(a||'middle')+'">'+s+'</text>'}
+function L(a,b,c,d,k){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" class="'+(k||'gl')+'"/>'}
+function P(p,k){return '<polygon points="'+p+'" class="'+(k||'gp')+'"/>'}
+function R(x,y,w,h,k){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+(k||'gp')+'"/>'}
+function D(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3" class="gd"/>'}
+function RA(x,y,ux,uy,vx,vy,s){s=s||9;return '<polyline points="'+(x+ux*s)+','+(y+uy*s)+' '+(x+(ux+vx)*s)+','+(y+(uy+vy)*s)+' '+(x+vx*s)+','+(y+vy*s)+'" class="gl thin"/>'}
+function TK(x1,y1,x2,y2,n){ /* dấu gạch bằng nhau ở trung điểm đoạn */
+  var mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l,o='';
+  for(var i=0;i<n;i++){var t=(i-(n-1)/2)*5,cx=mx+dx/l*t,cy=my+dy/l*t;o+=L((cx-nx*5).toFixed(1),(cy-ny*5).toFixed(1),(cx+nx*5).toFixed(1),(cy+ny*5).toFixed(1),'gl red thin')}
+  return o}
+function DIM(x1,x2,y,s,c){return L(x1,y,x2,y,'gl dim')+L(x1,y-4,x1,y+4,'gl dim')+L(x2,y-4,x2,y+4,'gl dim')+T((x1+x2)/2,y-5,s,c||'')}
+function ARC(cx,cy,r,a1,a2,k){var f=Math.PI/180,x1=cx+r*Math.cos(a1*f),y1=cy-r*Math.sin(a1*f),x2=cx+r*Math.cos(a2*f),y2=cy-r*Math.sin(a2*f);
+  return '<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+r+' '+r+' 0 '+((a2-a1)>180?1:0)+' 0 '+x2.toFixed(1)+' '+y2.toFixed(1)+'" class="'+(k||'ga')+'"/>'}
+function AL(cx,cy,r,a,s,c){var f=Math.PI/180;return T((cx+r*Math.cos(a*f)).toFixed(1),(cy-r*Math.sin(a*f)+4).toFixed(1),s,c||'')}
+function RAY(cx,cy,len,a,k){var f=Math.PI/180;return L(cx,cy,(cx+len*Math.cos(a*f)).toFixed(1),(cy-len*Math.sin(a*f)).toFixed(1),k||'gl')}
+function ptsLbl(arr){var o='';arr.forEach(function(p){o+=D(p[0],p[1])+T(p[0]+(p[3]||0),p[1]+(p[4]||16),p[2],'b')});return o}
+
+/* ---- Chuyên đề 8 ---- */
+G["Điểm nằm giữa"]=S(L(30,50,210,50)+ptsLbl([[30,50,'A'],[100,50,'M'],[210,50,'B']])+DIM(30,100,88,'AM','r')+DIM(100,210,88,'MB','n')+DIM(30,210,118,'AB = AM + MB','b'));
+G["Trung điểm"]=S(L(30,55,210,55)+ptsLbl([[30,55,'A'],[120,55,'M'],[210,55,'B']])+TK(30,55,120,55,1)+TK(120,55,210,55,1)+DIM(30,120,95,'AB : 2','r')+DIM(120,210,95,'AB : 2','r'));
+G["Tia nằm giữa"]=S(RAY(50,105,170,0)+RAY(50,105,125,38)+RAY(50,105,92,85)+ARC(50,105,50,0,38,'ga r')+ARC(50,105,50,38,85,'ga n')+ARC(50,105,80,0,85,'ga g')+
+  AL(50,105,64,19,'α','r')+AL(50,105,64,61,'β','n')+AL(50,105,95,60,'α + β','g')+T(224,109,'x','b')+T(158,32,'z','b')+T(62,12,'y','b')+T(40,121,'O','b'));
+G["Tia phân giác"]=S(RAY(50,105,170,0)+RAY(50,105,150,32,'gl red')+RAY(50,105,105,64)+ARC(50,105,60,0,32,'ga r')+ARC(50,105,68,0,32,'ga r')+ARC(50,105,60,32,64,'ga r')+ARC(50,105,68,32,64,'ga r')+
+  AL(50,105,88,16,'α','r')+AL(50,105,88,48,'α','r')+T(224,109,'x','b')+T(190,28,'z','b')+T(103,10,'y','b')+T(40,121,'O','b')+T(150,121,'xÔy = 2α','n'));
+G["Góc phụ, góc bù"]=S(
+  L(25,105,105,105)+L(25,105,25,20)+RAY(25,105,95,40,'gl red')+ARC(25,105,32,0,40,'ga r')+ARC(25,105,32,40,90,'ga n')+AL(25,105,46,20,'α','r')+AL(25,105,46,65,'β','n')+T(65,126,'phụ: α + β = 90°','b')+
+  L(130,105,230,105)+RAY(180,105,80,55,'gl red')+ARC(180,105,30,0,55,'ga r')+ARC(180,105,30,55,180,'ga n')+AL(180,105,44,27,'α','r')+AL(180,105,44,115,'β','n')+T(180,126,'bù: α + β = 180°','b'));
+G["Đếm đường thẳng, đoạn thẳng, góc"]=S(L(40,95,120,115)+L(40,95,200,80)+L(40,95,90,25)+L(120,115,200,80)+L(120,115,90,25)+L(200,80,90,25)+ptsLbl([[40,95,'A',-10,4],[120,115,'B',0,15],[200,80,'C',12,4],[90,25,'D',-10,4]])+T(120,141,'n = 4 điểm → 4·3 : 2 = 6 đoạn','n'),148);
+G["Có k điểm thẳng hàng"]=S(L(20,95,220,95,'gl red thick')+L(40,95,80,30,'gl thin')+L(110,95,80,30,'gl thin')+L(190,95,80,30,'gl thin')+L(40,95,160,28,'gl thin')+L(110,95,160,28,'gl thin')+L(190,95,160,28,'gl thin')+L(80,30,160,28,'gl thin')+
+  ptsLbl([[40,95,'A',0,16],[110,95,'B',0,16],[190,95,'C',0,16],[80,30,'D',-10,4],[160,28,'E',10,4]])+T(120,140,'n = 5, k = 3: 10 − 3 + 1 = 8 đường','n'),148);
+G["n đường thẳng cắt nhau đôi một"]=S(L(15,100,225,100)+L(77,122,141,15)+L(163,122,99,15)+D(90,100)+D(150,100)+D(120,50)+T(196,60,'n = 3','r b')+T(120,142,'3 giao điểm · 7 miền','n b'),150);
+G["Hai trung điểm liên tiếp"]=S(L(20,50,220,50)+ptsLbl([[20,50,'A'],[80,50,'M'],[140,50,'B'],[180,50,'N'],[220,50,'C']])+TK(20,50,80,50,1)+TK(80,50,140,50,1)+TK(140,50,180,50,2)+TK(180,50,220,50,2)+DIM(80,180,88,'MN','r')+DIM(20,220,116,'MN = AC : 2','b'));
+G["Khi chưa biết điểm nào ở giữa"]=S(L(30,28,210,28)+ptsLbl([[30,28,'A',0,-8],[130,28,'B',0,-8],[200,28,'C',0,-8]])+DIM(30,130,60,'a','n')+DIM(130,200,60,'b','n')+T(120,78,'AC = a + b','r b')+
+  L(30,108,210,108)+ptsLbl([[30,108,'A',0,-8],[120,108,'C',0,-8],[190,108,'B',0,-8]])+T(120,134,'C giữa A, B: AC = a − b','r b'),142);
+G["Hai góc kề bù"]=S(L(20,100,220,100)+RAY(120,100,100,62,'gl red')+ARC(120,100,34,0,62,'ga n')+ARC(120,100,34,62,180,'ga r')+AL(120,100,50,31,'x','n')+AL(120,100,50,120,'y','r')+D(120,100)+T(120,120,'O','b')+T(120,128,'','')+T(22,30,'x + y = 180°','n b','start'));
+G["Tam giác từ một đỉnh nối với n điểm"]=S(L(120,15,40,105)+L(120,15,200,105)+L(40,105,200,105)+L(120,15,93,105,'gl thin')+L(120,15,147,105,'gl thin')+ptsLbl([[120,15,'A',0,-7],[40,105,'B',-8,16],[93,105,'P',0,16],[147,105,'Q',0,16],[200,105,'C',8,16]])+T(120,10,'','')+T(205,40,'n = 4','r b','start'),135);
+G["n đường thẳng qua một điểm"]=S(RAY(120,58,60,0)+RAY(120,58,60,60)+RAY(120,58,60,120)+RAY(120,58,60,180)+RAY(120,58,60,240)+RAY(120,58,60,300)+D(120,58)+T(128,52,'O','b','start')+T(120,134,'n = 3 đường → 2n = 6 tia chung gốc O','n'),142);
+
+/* ---- Chuyên đề 9 ---- */
+G["Hình vuông cạnh a"]=S(R(60,15,90,90)+RA(60,105,1,0,0,-1)+RA(150,15,-1,0,0,1)+TK(60,15,150,15,1)+TK(150,15,150,105,1)+TK(150,105,60,105,1)+TK(60,105,60,15,1)+T(105,124,'a','b')+T(165,65,'a','b','start')+T(105,66,'S = a²','r b'));
+G["Hình chữ nhật a × b"]=S(R(40,22,160,80)+RA(40,102,1,0,0,-1)+RA(200,22,-1,0,0,1)+T(120,120,'a','b')+T(30,66,'b','b','end')+T(120,67,'S = a · b','r b')+T(120,14,'C = 2(a + b)','n'));
+G["Tam giác"]=S(P('30,105 200,105 140,20')+L(140,20,140,105,'gl dash red')+RA(140,105,-1,0,0,-1)+ptsLbl([[140,20,'A',0,-8]])+T(115,122,'đáy a','b')+T(148,66,'h','r b','start')+T(22,52,'S = ½ · a · h','n b','start'));
+G["Hình thoi (hai đường chéo d₁, d₂)"]=S(P('120,8 200,65 120,122 40,65')+L(40,65,200,65,'gl dash red')+L(120,8,120,122,'gl dash red')+RA(120,65,1,0,0,-1,8)+TK(120,8,200,65,1)+TK(200,65,120,122,1)+TK(120,122,40,65,1)+TK(40,65,120,8,1)+T(172,60,'d₁','r b')+T(127,36,'d₂','r b','start')+T(168,28,'a','b','start')+T(236,121,'S = ½d₁d₂','n b','end'));
+G["Hình bình hành"]=S(P('45,105 175,105 210,28 80,28')+L(80,28,80,105,'gl dash red')+RA(80,105,1,0,0,-1)+T(110,122,'đáy a','b')+T(87,70,'h','r b','start')+T(206,70,'b','b','start')+T(140,64,'S = a · h','n b'));
+G["Hình thang cân"]=S(P('30,105 210,105 165,28 75,28')+L(75,28,75,105,'gl dash red')+RA(75,105,1,0,0,-1)+TK(30,105,75,28,1)+TK(210,105,165,28,1)+T(120,20,'đáy nhỏ b','b')+T(120,122,'đáy lớn a','b')+T(70,72,'h','r b','end')+T(132,74,'S = ½(a+b)·h','n b'));
+(function(){var c=[],o='',i,a,x,y;for(i=0;i<6;i++){a=i*60*Math.PI/180;c.push([120+56*Math.cos(a),65-56*Math.sin(a)])}
+  G["Lục giác đều cạnh a"]=S(P(c.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' '))+c.map(function(p){return L(120,65,p[0].toFixed(1),p[1].toFixed(1),'gl thin')}).join('')+D(120,65)+T(172,112,'cạnh a','b','start')+T(8,22,'6 tam giác','r b','start')+T(8,38,'đều','r b','start'),130)})();
+G["Số trục đối xứng"]=S(
+  P('40,20 12,85 68,85')+L(40,8,40,95,'gl dash red')+L(12,85,54,52.5,'gl dash red')+L(68,85,26,52.5,'gl dash red')+T(40,112,'Tam giác đều','b')+T(40,127,'3 trục','r b')+
+  R(92,30,56,56)+L(120,22,120,94,'gl dash red')+L(84,58,156,58,'gl dash red')+L(92,30,148,86,'gl dash red')+L(148,30,92,86,'gl dash red')+T(120,112,'Hình vuông','b')+T(120,127,'4 trục','r b')+
+  R(176,35,56,40)+L(204,28,204,82,'gl dash red')+L(170,55,238,55,'gl dash red')+T(204,112,'Chữ nhật','b')+T(204,127,'2 trục','r b'),134);
+G["Hình vuông và đường chéo"]=S(R(70,12,100,100)+L(70,12,170,112,'gl dash red')+L(170,12,70,112,'gl dash red')+RA(120,62,0,-1,1,0,8)+T(150,38,'d','r b')+T(120,128,'đường chéo d','b')+T(120,144,'S = d² : 2','n b'),150);
+G["Đếm hình vuông trong lưới n × n"]=S(R(20,10,108,108,'gp nofill')+L(56,10,56,118,'gl thin')+L(92,10,92,118,'gl thin')+L(20,46,128,46,'gl thin')+L(20,82,128,82,'gl thin')+R(56,46,72,72,'gp hl')+R(20,10,36,36,'gp hl2')+
+  T(142,36,'1² : 9 ô','b','start')+T(142,56,'2² : 4 ô','r b','start')+T(142,76,'3² : 1 ô','b','start')+T(142,104,'Tổng 14','n b','start'),128);
+G["Đếm hình chữ nhật trong lưới m × n"]=S(R(30,12,150,80,'gp nofill')+L(80,12,80,92,'gl thin')+L(130,12,130,92,'gl thin')+L(30,52,180,52,'gl thin')+R(80,12,100,40,'gp hl')+T(120,114,'3 cột × 2 hàng: 6 · 3 = 18 hình','n b'),126);
+G["Chung chiều cao"]=S(P('120,15 30,105 85,105','gp hl2')+P('120,15 85,105 210,105','gp hl')+L(30,105,210,105)+L(120,15,120,105,'gl dash red')+RA(120,105,-1,0,0,-1)+L(120,15,85,105)+ptsLbl([[120,15,'A',0,-7],[30,105,'B',-8,16],[85,105,'D',0,16],[210,105,'C',8,16]])+T(127,66,'h','r b','start')+T(120,144,'S(ABD) : S(ADC) = BD : DC','n b'),150);
+G["Trung tuyến"]=S(P('150,15 35,105 120,105','gp hl2')+P('150,15 120,105 205,105','gp hl')+L(35,105,205,105)+L(150,15,120,105)+TK(35,105,120,105,1)+TK(120,105,205,105,1)+ptsLbl([[150,15,'A',0,-7],[35,105,'B',-8,16],[120,105,'M',0,16],[205,105,'C',8,16]])+T(120,144,'AM trung tuyến: S(ABM) = S(AMC)','n b'),150);
+G["Tăng cạnh hình vuông a%"]=S(R(25,22,92,92,'gp hl')+R(25,44,70,70)+T(60,84,'S','b')+T(60,128,'a','b','middle')+T(135,50,'cạnh × (1 + a%)','b','start')+T(135,72,'S × (1 + a%)²','r b','start')+T(135,98,'VD: +10% →','n','start')+T(135,114,'S × 1,21 (+21%)','n b','start'),134);
+G["Chia lưới thành ô vuông lớn nhất"]=S(R(15,18,156,104,'gp nofill')+L(67,18,67,122,'gl thin')+L(119,18,119,122,'gl thin')+L(15,70,171,70,'gl thin')+T(93,12,'dài 12','b')+T(9,72,'8','b','end')+T(180,56,'ƯCLN','r b','start')+T(180,72,'(12; 8) = 4','r b','start')+T(180,92,'6 ô vuông','n','start')+T(180,108,'cạnh 4','n','start'),130);
+G["Hình thang cân: phần nhô ra"]=S(P('30,100 210,100 170,28 70,28')+L(70,28,70,100,'gl dash red')+L(170,28,170,100,'gl dash red')+RA(70,100,1,0,0,-1)+RA(170,100,-1,0,0,-1)+L(30,114,70,114,'gl red thick')+L(170,114,210,114,'gl red thick')+T(50,128,'x','r b')+T(190,128,'x','r b')+T(120,20,'đáy nhỏ d','b')+T(120,88,'đáy lớn D','b')+T(120,64,'x = (D − d) : 2','n b'),134);
+window.GH={S:S,T:T,L:L,P:P,R:R,D:D,RA:RA,TK:TK,DIM:DIM,ARC:ARC,AL:AL,RAY:RAY,ptsLbl:ptsLbl};
+})();
+</script>
+<script>/* Hình minh họa cho phần Lý thuyết: khóa "mã chuyên đề|số thứ tự mục" */
+(function(){
+var H=window.GH,S=H.S,T=H.T,L=H.L,P=H.P,R=H.R,D=H.D,RA=H.RA,TK=H.TK,DIM=H.DIM,ARC=H.ARC,AL=H.AL,RAY=H.RAY,G=window.GEO;
+var F=window.TF={};
+function Ci(x,y,r,k){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+(k||'gp')+'"/>'}
+function AR(x1,y,x2,k){var d=x2>x1?1:-1;return L(x1,y,x2,y,k||'gl')+'<polygon points="'+x2+','+y+' '+(x2-8*d)+','+(y-4)+' '+(x2-8*d)+','+(y+4)+'" class="gd"/>'}
+function NL(x0,x1,y,a,b,hi){var o=AR(x0-10,y,x1+12),X=function(v){return x0+(x1-x0)*(v-a)/(b-a)};
+  for(var i=a;i<=b;i++){o+=L(X(i),y-4,X(i),y+4,'gl thin')+T(X(i),y+18,(i<0?'−'+(-i):''+i),(hi&&hi.indexOf(i)>=0)?'r b':'sm')}
+  return {s:o,X:X}}
+function two(a,b){return a+b}
+var sm='sm';
+
+/* ===== Chuyên đề 1 ===== */
+(function(){var n=NL(25,215,60,0,8),o=n.s,i;
+ for(i=0;i<=8;i++)o+=i==0?Ci(n.X(i),60,4.5,'gp nofill'):D(n.X(i),60);
+ F['t1|0']=S(o+T(120,22,'ℕ = {0; 1; 2; 3; …}','n b')+L(n.X(1),88,n.X(8)+10,88,'gl red thick')+T(130,108,'ℕ* = {1; 2; 3; …} (bỏ số 0)','r b'),122);
+})();
+(function(){var o='',k,v=[1,2,4,8,16],lab=['2⁰ = 1','2¹ = 2','2² = 4','2³ = 8','2⁴ = 16'];
+ for(k=0;k<5;k++){o+=R(28+42*k,108-v[k]*5,32,v[k]*5,k==4?'gp hl':'gp')+T(44+42*k,124,lab[k],'sm')}
+ F['t1|2']=S(T(120,14,'Số mũ tăng thêm 1 thì lũy thừa gấp đôi','n b')+o,134);
+})();
+F['t1|5']=S(
+ R(20,28,6,22,'gp hl')+R(26,28,12,22)+R(38,28,24,22)+R(62,28,48,22)+T(10,44,'S','b')+T(23,44,'1','sm')+T(32,44,'2','sm')+T(50,44,'4','sm')+T(86,44,'8','sm')+
+ R(26,62,12,22)+R(38,62,24,22)+R(62,62,48,22)+R(110,62,96,22,'gp hl')+T(10,78,'2S','b')+T(32,78,'2','sm')+T(50,78,'4','sm')+T(86,78,'8','sm')+T(158,78,'16','sm')+
+ L(26,50,26,62,'gl dim')+L(110,50,110,62,'gl dim')+
+ T(120,108,'2S − S = 16 − 1 = 15','r b')+T(120,124,'1 + 2 + 4 + 8 = 2⁴ − 1','n b'),134);
+
+/* ===== Chuyên đề 2 ===== */
+(function(){var pr=[2,3,5,7,11,13,17,19,23,29],o='',i,x,y;
+ for(i=1;i<=30;i++){x=10+((i-1)%10)*22;y=10+Math.floor((i-1)/10)*24;var p=pr.indexOf(i)>=0;
+  o+=R(x,y,21,22,p?'gp hl':'gp nofill')+T(x+10.5,y+15,i,p?'r b':'sm')}
+ F['t2|2']=S(o+T(120,96,'Các số nguyên tố được tô đỏ','n b'),106);
+})();
+F['t2|3']=S(L(120,24,80,52)+L(120,24,160,52)+L(80,60,60,88)+L(80,60,100,88)+L(160,60,140,88)+L(160,60,180,88)+
+ Ci(120,20,12)+T(120,25,'60','b')+Ci(80,56,11)+T(80,61,'6','b')+Ci(160,56,11)+T(160,61,'10','b')+
+ Ci(60,95,10,'gp hl')+T(60,100,'2','r b')+Ci(100,95,10,'gp hl')+T(100,100,'3','r b')+Ci(140,95,10,'gp hl')+T(140,100,'2','r b')+Ci(180,95,10,'gp hl')+T(180,100,'5','r b')+
+ T(120,126,'60 = 2² · 3 · 5','n b'),134);
+
+/* ===== Chuyên đề 3 ===== */
+F['t3|0']=S(Ci(92,60,48,'gp hl2')+Ci(148,60,48,'gp hl')+T(60,14,'Ư(12)','n b')+T(180,14,'Ư(18)','r b')+T(68,64,'4, 12','sm')+T(120,52,'1, 2,','b')+T(120,70,'3, 6','b')+T(172,64,'9, 18','sm')+T(120,124,'ƯC = {1; 2; 3; 6} · ƯCLN(12; 18) = 6','r b'),132);
+F['t3|2']=S(R(30,20,72,72,'gp hl2')+R(102,20,72,72,'gp hl2')+R(174,20,36,36,'gp hl')+R(174,56,36,36,'gp hl')+
+ T(66,62,'12 × 12','sm')+T(138,62,'12 × 12','sm')+T(192,42,'6','r b')+T(192,78,'6','r b')+T(120,12,'30','b')+T(22,60,'12','b','end')+
+ T(120,108,'30 = 12·2 + 6  ·  12 = 6·2','b')+T(120,126,'ƯCLN(30; 12) = 6','r b'),134);
+
+/* ===== Chuyên đề 4 ===== */
+(function(){var n=NL(25,215,66,-5,5,[0]),X=n.X;
+ F['t4|0']=S(n.s+D(X(-3),66)+D(X(3),66)+D(X(0),66)+T(X(-3),48,'−3','r b')+T(X(3),48,'3','r b')+T(120,16,'−3 và 3 là hai số đối nhau','n b')+
+  DIM(X(-3),X(0),104,'|−3| = 3')+DIM(X(0),X(3),104,'|3| = 3'),122);
+ function arcA(x1,x2,y,up,lab){var m=(x1+x2)/2,c=up?y-50:y+50,ye=up?y-5:y+5;return '<path d="M'+x1+' '+ye+' Q'+m+' '+c+' '+x2+' '+ye+'" class="gl red" />'+'<polygon points="'+x2+','+ye+' '+(x2-5)+','+(ye+(up?-7:7))+' '+(x2+5)+','+(ye+(up?-7:7))+'" class="gd"/>'+T(m,up?y-34:y+42,lab,'r b')}
+ var n2=NL(25,215,70,-5,5),X2=n2.X;
+ F['t4|1']=S(n2.s+arcA(X2(-2),X2(3),70,1,'+5')+arcA(X2(3),X2(-2),70,0,'−5')+T(120,12,'(−2) + 5 = 3','r b')+T(120,134,'3 + (−5) = −2','n b'),144);
+})();
+
+/* ===== Chuyên đề 5 ===== */
+(function(){var o='',i;
+ for(i=0;i<4;i++)o+=R(40+i*40,16,40,22,i<3?'gp hl':'gp nofill');
+ for(i=0;i<8;i++)o+=R(40+i*20,64,20,22,i<6?'gp hl':'gp nofill');
+ F['t5|0']=S(o+T(34,32,'3/4','b','end')+T(34,80,'6/8','b','end')+T(120,58,'=','b')+T(120,116,'Nhân cả tử và mẫu với 2: giá trị không đổi','n sm b'),128);
+})();
+(function(){var o='',i;
+ for(i=0;i<6;i++)o+=R(50+i*30,14,30,22,i<3?'gp hl':'gp nofill')+R(50+i*30,62,30,22,i<4?'gp hl2':'gp nofill');
+ F['t5|1']=S(o+T(44,30,'1/2','b','end')+T(44,78,'2/3','b','end')+T(140,50,'= 3/6','r b')+T(140,98,'= 4/6','n b')+T(120,124,'Quy đồng mẫu 6: 3/6 < 4/6 nên 1/2 < 2/3','n sm b'),132);
+})();
+(function(){var o='',i;
+ for(i=0;i<5;i++)o+=R(30+i*36,44,36,26,i<3?'gp hl':'gp nofill')+T(48+i*36,62,'8','sm');
+ F['t5|3']=S(DIM(30,210,36,'cả số: 40','n')+o+DIM(30,138,92,'3 phần','r')+T(120,118,'3/5 của 40 = 40 : 5 · 3 = 24','r b'),128);
+})();
+
+/* ===== Chuyên đề 6 ===== */
+(function(){var hd=['chục','đơn vị','1/10','1/100','1/1000'],dg=[1,2,3,4,5],xs=[16,54,110,148,186],o='',i;
+ for(i=0;i<5;i++)o+=T(xs[i]+19,26,hd[i],'sm')+R(xs[i],34,38,40,i<2?'gp hl2':'gp hl')+T(xs[i]+19,64,dg[i],'b');
+ F['t6|0']=S(o+T(101,66,',','b')+T(120,100,'12,345 = 12 + 3/10 + 4/100 + 5/1000','n b')+T(120,118,'Mỗi hàng bằng 1/10 hàng liền trước','sm'),128);
+})();
+(function(){var o='',i;
+ o+=R(20,14,90,27,'gp hl')+R(20,41,45,9,'gp hl');
+ for(i=0;i<=10;i++)o+=L(20+i*9,14,20+i*9,104,'gl thin')+L(20,14+i*9,110,14+i*9,'gl thin');
+ F['t6|2']=S(o+T(165,50,'35%','r b')+T(165,72,'= 35/100','n b')+T(165,94,'= 0,35','n b')+T(120,124,'35 ô trong 100 ô','sm'),132);
+})();
+F['t6|3']=S(T(56,32,'Cũ','b','end')+R(62,18,90,20)+T(107,33,'100%','b')+
+ T(56,66,'Tăng 20%','sm b','end')+R(62,52,90,20)+R(152,52,18,20,'gp hl')+T(107,67,'100%','sm')+T(180,67,'= 120%','r b','start')+
+ T(56,100,'Giảm 20%','sm b','end')+R(62,86,72,20)+R(134,86,18,20,'gp nofill')+T(98,101,'80%','b')+T(160,101,'= 80%','n b','start')+
+ T(120,128,'Tăng a%: × (1 + a%) · Giảm a%: × (1 − a%)','sm b'),136);
+
+/* ===== Chuyên đề 7 ===== */
+F['t7|1']=S(T(54,24,'Bé','b','end')+R(60,12,70,16)+T(54,46,'Lớn','b','end')+R(60,34,70,16)+R(130,34,40,16,'gp hl')+T(150,46,'hiệu','sm')+DIM(60,170,70,'tổng','n')+
+ T(120,92,'bé = (tổng − hiệu) : 2','n sm b')+T(120,107,'lớn = (tổng + hiệu) : 2','n sm b')+
+ T(54,134,'Bé','b','end')+R(60,122,40,16)+L(80,122,80,138,'gl thin')+T(54,156,'Lớn','b','end')+R(60,144,60,16)+L(80,144,80,160,'gl thin')+L(100,144,100,160,'gl thin')+T(200,137,'tỉ 2 : 3','r b')+T(200,157,'tổng 5 phần','n sm b'),170);
+F['t7|2']=S(T(120,12,'Hiện nay','b')+T(54,34,'con','n','end')+R(60,22,40,14)+T(54,54,'mẹ','r','end')+R(60,42,100,14)+DIM(100,160,78,'hiệu','n')+
+ T(120,92,'Sau n năm','b')+T(54,112,'con','n','end')+R(60,100,40,14)+R(100,100,30,14,'gp hl')+T(54,132,'mẹ','r','end')+R(60,120,100,14)+R(160,120,30,14,'gp hl')+DIM(130,190,152,'hiệu không đổi','r')+T(115,111,'+ n','sm')+T(175,131,'+ n','sm'),164);
+(function(){var o='',i;
+ for(i=0;i<12;i++)o+=R(30+i*15,28,15,22,(i%3<2)?'gp hl2':'gp hl');
+ for(i=0;i<4;i++)o+=L(30+i*45,24,30+i*45,54,'gl')+T(52+i*45,66,'giờ '+(i+1),'sm');
+ F['t7|4']=S(T(120,16,'Cả bể = 12 phần','b')+o+T(75,92,'vòi A: 2 phần/giờ','n b')+T(185,92,'vòi B: 1 phần/giờ','r b')+T(120,118,'Cùng mở: 3 phần/giờ ⇒ 12 : 3 = 4 giờ','n b'),130);
+})();
+F['t7|5']=S(T(120,12,'Ngược chiều: t = S : (v₁ + v₂)','n b')+D(30,36)+AR(36,36,104,'gl red')+D(210,36)+AR(204,36,136,'gl')+T(30,54,'v₁','sm')+T(210,54,'v₂','sm')+
+ T(120,80,'Cùng chiều: t = S : (v₁ − v₂)','n b')+D(30,112)+AR(36,112,150,'gl red')+D(100,112)+AR(106,112,170,'gl')+T(30,130,'v₁ (nhanh)','sm')+T(100,130,'v₂','sm')+DIM(30,100,98,'S','g'),138);
+
+/* ===== Chuyên đề 8: tái sử dụng hình công thức ===== */
+(function(){
+ F['t8|0']=S(AR(60,26,20,'gl')+AR(180,26,222,'gl')+L(20,26,222,26)+D(90,26)+D(150,26)+T(90,44,'A','b')+T(150,44,'B','b')+T(120,12,'Đường thẳng AB (kéo dài hai phía)','n b')+
+  D(40,70)+AR(40,70,222,'gl')+T(40,88,'O','b')+T(130,64,'Tia Ox (gốc O, kéo dài một phía)','n b')+
+  L(80,112,170,112,'gl red thick')+D(80,112)+D(170,112)+T(80,128,'A','b')+T(170,128,'B','b')+T(125,102,'Đoạn thẳng AB (có hai đầu)','n b'),136);
+ var ang=function(o,r){return o};
+ F['t8|2']=S(RAY(15,92,40,0)+RAY(15,92,40,40)+ARC(15,92,16,0,40,'ga r')+T(40,118,'nhọn','b')+T(40,131,'< 90°','sm')+
+  RAY(80,92,40,0)+RAY(80,92,40,90)+RA(80,92,1,0,0,-1,9)+T(100,118,'vuông','b')+T(100,131,'= 90°','sm')+
+  RAY(148,92,40,0)+RAY(148,92,40,130)+ARC(148,92,16,0,130,'ga r')+T(150,118,'tù','b')+T(150,131,'90° – 180°','sm')+
+  L(190,92,232,92)+RAY(211,92,21,0,'gl')+ARC(211,92,12,0,180,'ga r')+T(212,118,'bẹt','b')+T(212,131,'= 180°','sm'),136);
+ F['t8|1']=G["Điểm nằm giữa"]+G["Trung điểm"];
+ F['t8|3']=G["Tia nằm giữa"]+G["Tia phân giác"];
+ F['t8|4']=G["Đếm đường thẳng, đoạn thẳng, góc"]+G["Có k điểm thẳng hàng"];
+ F['t8|5']=G["n đường thẳng cắt nhau đôi một"];
+ F['t8|6']=G["Hai trung điểm liên tiếp"]+G["Khi chưa biết điểm nào ở giữa"];
+ F['t8|7']=G["Tam giác từ một đỉnh nối với n điểm"]+G["n đường thẳng qua một điểm"];
+})();
+
+/* ===== Chuyên đề 9 ===== */
+F['t9|0']=S(P('40,12 18,48 62,48')+TK(40,12,18,48,1)+TK(40,12,62,48,1)+TK(18,48,62,48,1)+T(40,64,'Tam giác đều','sm')+
+ R(102,12,36,36)+RA(102,48,1,0,0,-1,8)+T(120,64,'Vuông','sm')+
+ R(172,16,56,28)+RA(172,44,1,0,0,-1,8)+T(200,64,'Chữ nhật','sm')+
+ P('40,78 62,98 40,118 18,98')+T(40,132,'Thoi','sm')+
+ P('100,116 130,116 144,80 114,80')+T(122,132,'Bình hành','sm')+
+ P('172,116 228,116 216,80 184,80')+T(200,132,'Thang cân','sm'),140);
+F['t9|1']=G["Hình vuông cạnh a"]+G["Hình chữ nhật a × b"];
+F['t9|2']=G["Số trục đối xứng"];
+F['t9|3']=S(R(12,22,100,70,'gp nofill')+P('62,22 112,57 62,92 12,57','gp hl')+T(62,60,'½','r b')+T(62,112,'thoi = ½ chữ nhật','sm')+
+ R(138,14,84,84,'gp nofill')+P('180,14 222,56 180,98 138,56','gp hl')+T(180,60,'½','r b')+T(180,112,'vuông nhỏ = ½ vuông','sm')+T(120,130,'Nối trung điểm: diện tích còn một nửa','n sm b'),138);
+F['t9|4']=G["Chung chiều cao"]+G["Trung tuyến"];
+F['t9|5']=S(R(70,15,100,100,'gp nofill')+'<polygon points="95,15 145,15 145,40 170,40 170,90 145,90 145,115 95,115 95,90 70,90 70,40 95,40" class="gp hl2"/>'.replace('145,90 145,115 95,115 95,90 70,90 70,40','145,90 145,115 95,115 95,90 70,90 70,40')+
+ T(120,10,'','')+T(120,132,'Cắt 4 góc: chu vi phần còn lại không đổi','n b'),140)+G["Tăng cạnh hình vuông a%"];
+F['t9|6']=G["Đếm hình vuông trong lưới n × n"]+G["Đếm hình chữ nhật trong lưới m × n"]+G["Hình thang cân: phần nhô ra"];
+
+/* ===== Chuyên đề 10 ===== */
+(function(){var v=[12,8,10,10],nm=['Toán','Văn','Anh','Khác'],o='',i;
+ for(i=0;i<4;i++)o+=R(38+i*50,104-v[i]*5,36,v[i]*5,i==0?'gp hl':'gp hl2')+T(56+i*50,98-v[i]*5,v[i],'b')+T(56+i*50,120,nm[i],'sm');
+ F['t10|0']=S(T(120,12,'Số học sinh yêu thích mỗi môn','n b')+L(28,104,226,104)+o,130);
+})();
+(function(){var v=[4,8,6,10],o='',i;
+ for(i=0;i<4;i++)o+=R(40+i*45,108-v[i]*9,32,v[i]*9,'gp hl2')+T(56+i*45,102-v[i]*9,v[i],'b');
+ F['t10|1']=S(L(28,108,226,108)+o+L(28,45,226,45,'gl red dash')+T(30,38,'TB = 7','r b','start')+T(120,126,'TB = (4 + 8 + 6 + 10) : 4 = 7','n b'),134);
+})();
+(function(){var o='',i;
+ for(i=0;i<40;i++)o+=Ci(18+(i%8)*22,22+Math.floor(i/8)*20,7,i<18?'gp hl':'gp nofill');
+ F['t10|2']=S(o+T(236,52,'ngửa','r b','end')+T(236,68,'18 lần','r b','end')+T(120,134,'Xác suất thực nghiệm = 18 : 40 = 0,45','n b'),144);
+})();
+
+/* ===== Nguyên lý Dirichlet (chuyên đề 7) ===== */
+(function(){
+function Rb(cx,cy,k){return '<ellipse cx="'+(cx-3.5)+'" cy="'+(cy-9)+'" rx="2" ry="5" class="'+(k||'gp')+'"/><ellipse cx="'+(cx+3.5)+'" cy="'+(cy-9)+'" rx="2" ry="5" class="'+(k||'gp')+'"/>'+Ci(cx,cy,6.5,k||'gp')}
+var o,i,xs=[14,68,122,176];
+o=T(120,18,'5 thỏ vào 4 chuồng','n b');
+for(i=0;i<4;i++)o+=R(xs[i],40,46,50,i==0?'gp hl':'gp nofill')+T(xs[i]+23,106,'chuồng '+(i+1),'sm');
+o+=Rb(xs[0]+14,74,'gp hl')+Rb(xs[0]+32,74,'gp hl');for(i=1;i<4;i++)o+=Rb(xs[i]+23,74);
+var A=S(o+T(120,126,'⇒ có chuồng chứa ≥ 2 thỏ','r b'),134);
+/* 37 học sinh, 12 tháng */
+o=T(120,14,'37 học sinh, 12 tháng sinh','n b');var c,r,x,y,k;
+for(i=0;i<12;i++){c=i%6;r=Math.floor(i/6);x=21+36*c;y=26+r*40;var hi=(i==9);
+ o+=R(x,y,30,32,hi?'gp hl':'gp nofill');
+ if(hi){[[10,10],[20,10],[10,22],[20,22]].forEach(function(d){o+=Ci(x+d[0],y+d[1],3.6,'gp hl')})}
+ else{for(k=0;k<3;k++)o+=Ci(x+7.5+k*7.5,y+16,3.3,'gp hl2')}}
+var B=S(o+T(120,116,'37 = 3·12 + 1','n b')+T(120,132,'⇒ có tháng ≥ 4 bạn','r b'),140);
+/* số dư */
+o=T(120,16,'8 số, 7 loại số dư khi chia cho 7','n sm b');
+for(i=0;i<7;i++){x=7+33*i;o+=R(x,34,28,46,i==3?'gp hl':'gp nofill')+T(x+14,96,'dư '+i,'sm');
+ if(i==3){o+=Ci(x+8,57,5,'gp hl')+Ci(x+20,57,5,'gp hl')}else o+=Ci(x+14,57,5,'gp hl2')}
+var C=S(o+T(120,116,'Hai số cùng số dư ⇒ hiệu chia hết cho 7','r sm b'),126);
+/* xấu nhất */
+o=T(120,16,'Xấu nhất: mỗi màu mới có 2 bi','n sm b');
+var cl=['gp hl','gp hl2','gp g'],nm=['đỏ','xanh','vàng'];
+for(i=0;i<3;i++){x=15+75*i;o+=R(x,28,62,46,'gp nofill')+Ci(x+20,51,8,cl[i])+Ci(x+42,51,8,cl[i])+T(x+31,90,nm[i],'sm')}
+var D2=S(o+T(120,110,'Thêm bi thứ 7: màu nào cũng đủ 3 bi','r sm b')+T(120,126,'k·(m − 1) + 1 = 3·2 + 1 = 7','n sm b'),134);
+F['t7|8']=A+B+C+D2;
+G["Dirichlet: dạng cơ bản"]=A;G["Nguyên lý Dirichlet"]=B;G["Dirichlet: số dư"]=C;G["Dirichlet: trường hợp xấu nhất"]=D2;
+})();
+})();
+</script>
+<script>/* Video minh họa lời giải: hoạt hình SVG từng bước, có phụ đề */
+(function(){
+var VIDS=window.VIDS=[];
+function t(x,y,s,c,a){return '<text x="'+x+'" y="'+y+'" class="vt'+(c?' '+c:'')+'" text-anchor="'+(a||'middle')+'">'+s+'</text>'}
+function l(a,b,c,d,k,dl){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" class="vl'+(k?' '+k:'')+(dl?' dl':'')+'"'+(dl?' pathLength="1"':'')+'/>'}
+function r(x,y,w,h,k){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="vr'+(k?' '+k:'')+'"/>'}
+function pg(p,k){return '<polygon points="'+p+'" class="vr'+(k?' '+k:'')+'"/>'}
+function ra(x,y,ux,uy,vx,vy,s){s=s||8;return '<polyline points="'+(x+ux*s)+','+(y+uy*s)+' '+(x+(ux+vx)*s)+','+(y+(uy+vy)*s)+' '+(x+vx*s)+','+(y+vy*s)+'" class="vl thin"/>'}
+function arc(cx,cy,R,a1,a2,k){var f=Math.PI/180;return '<path d="M'+(cx+R*Math.cos(a1*f)).toFixed(1)+' '+(cy-R*Math.sin(a1*f)).toFixed(1)+' A'+R+' '+R+' 0 '+((a2-a1)>180?1:0)+' 0 '+(cx+R*Math.cos(a2*f)).toFixed(1)+' '+(cy-R*Math.sin(a2*f)).toFixed(1)+'" class="vl'+(k?' '+k:'')+'"/>'}
+function pa(cx,cy,R,a,s,c){var f=Math.PI/180;return t((cx+R*Math.cos(a*f)).toFixed(1),(cy-R*Math.sin(a*f)+4).toFixed(1),s,c)}
+function ray(cx,cy,len,a,k,dl){var f=Math.PI/180;return l(cx,cy,(cx+len*Math.cos(a*f)).toFixed(1),(cy-len*Math.sin(a*f)).toFixed(1),k,dl)}
+/* xếp biểu thức: chuỗi hoặc phân số {n,d}, tự căn giữa nếu x0=null */
+function seq(tk,x0,y,size){size=size||13;var cw=size*.56,gap=size*.3,it=[],tot=0;
+  tk.forEach(function(k){var w;if(typeof k==='string'||k.s!==undefined){var s=typeof k==='string'?k:k.s;w=Math.max(1,s.length)*cw+2}else w=Math.max(String(k.n).length,String(k.d).length)*cw+6;it.push({k:k,w:w});tot+=w+gap});
+  tot-=gap;var x=(x0==null)?(320-tot)/2:x0,o='',pos=[];
+  it.forEach(function(e){var cx=x+e.w/2,k=e.k,st=' style="font-size:'+size+'px"';
+    if(typeof k==='string'||k.s!==undefined){var s=typeof k==='string'?k:k.s,c=typeof k==='string'?'':k.c;o+='<text x="'+cx.toFixed(1)+'" y="'+(y+size*.35).toFixed(1)+'" class="vt'+(c?' '+c:'')+'" text-anchor="middle"'+st+'>'+s+'</text>'}
+    else{var c=k.c||'';o+='<text x="'+cx.toFixed(1)+'" y="'+(y-size*.25).toFixed(1)+'" class="vt'+(c?' '+c:'')+'" text-anchor="middle"'+st+'>'+k.n+'</text>'+l((cx-e.w/2+1).toFixed(1),y,(cx+e.w/2-1).toFixed(1),y,'thin')+'<text x="'+cx.toFixed(1)+'" y="'+(y+size*.95).toFixed(1)+'" class="vt'+(c?' '+c:'')+'" text-anchor="middle"'+st+'>'+k.d+'</text>'}
+    pos.push({cx:cx,w:e.w});x+=e.w+gap});
+  return {svg:o,pos:pos,w:tot}}
+function F(n,d,c){return {n:n,d:d,c:c}}
+function V(m,title,steps){VIDS.push({m:m,t:title,steps:steps})}
+function slash(p,y,size){size=size||13;return l((p.cx-p.w/2-1).toFixed(1),y+size,(p.cx+p.w/2+1).toFixed(1),y-size,'r',1)}
+function sk(p,y,up,size){size=size||13;var yy=up?y-size*.6:y+size*.57;return l((p.cx-p.w/2+1).toFixed(1),yy.toFixed(1),(p.cx+p.w/2-1).toFixed(1),yy.toFixed(1),'r',1)}
+
+/* 1. Tổng 1/(1·2)+…+1/(99·100) */
+(function(){
+var y=80,tk=['A','=','1','−',F(1,2),'+',F(1,2),'−',F(1,3),'+',F(1,3),'−','…','−',F(1,99),'+',F(1,99),'−',F(1,100)],S=seq(tk,null,y,12);
+var big=seq(['A','=','1','−',F(1,100),'=',F(99,100,'r')],null,72,20);
+V('A = {{1|1·2}}','Tổng các phân số có tử 1, mẫu là tích hai số liên tiếp',[
+ {c:'Đề bài: tính A = 1/(1·2) + 1/(2·3) + … + 1/(99·100). Ở mỗi mẫu số, hai thừa số hơn kém nhau đúng 1 đơn vị.',s:seq(['A','=',F(1,'1·2'),'+',F(1,'2·3'),'+',F(1,'3·4'),'+','…','+',F(1,'99·100')],null,80,13).svg},
+ {cl:1,c:'Ý tưởng: tách mỗi phân số thành hiệu hai phân số. Với n khác 0: 1/(n(n+1)) = 1/n − 1/(n+1). Ví dụ 1/(2·3) = 1/2 − 1/3.',s:r(24,22,272,60,'hl')+seq(['Công thức:',F(1,'n(n+1)'),'=',F(1,'n'),'−',F(1,'n+1')],null,52,14).svg+seq(['Ví dụ:',F(1,'2·3'),'=',F(1,2),'−',F(1,3)],null,125,14).svg},
+ {cl:1,c:'Áp dụng cho từng số hạng: 1/(1·2) = 1 − 1/2; 1/(2·3) = 1/2 − 1/3; … ; 1/(99·100) = 1/99 − 1/100.',s:seq([F(1,'1·2'),'=','1','−',F(1,2)],70,38,14).svg+seq([F(1,'2·3'),'=',F(1,2),'−',F(1,3)],70,76,14).svg+t(110,112,'⋮','b')+seq([F(1,'99·100'),'=',F(1,99),'−',F(1,100)],70,148,14).svg},
+ {cl:1,c:'Cộng lại: A = (1 − 1/2) + (1/2 − 1/3) + (1/3 − 1/4) + … + (1/99 − 1/100). Bỏ ngoặc, ta được dãy cộng trừ xen kẽ.',s:S.svg},
+ {c:'Các cặp đối nhau −1/2 + 1/2, −1/3 + 1/3, … , −1/99 + 1/99 triệt tiêu nhau, mỗi cặp có tổng bằng 0.',s:[4,6,8,10,14,16].map(function(i){return slash(S.pos[i],y,12)}).join('')},
+ {cl:1,c:'Chỉ còn số hạng đầu 1 và số hạng cuối −1/100: A = 1 − 1/100 = 99/100. Đáp số: 99/100.',s:big.svg+r(40,112,240,16,'b')+r(40,112,237.6,16,'bf')+t(160,146,'99/100 của cả đoạn','n')}
+]);
+})();
+
+/* 2. Tích (1−1/2)(1−1/3)…(1−1/100) */
+(function(){
+var y=80,tk=['C','=',F(1,2),'×',F(2,3),'×',F(3,4),'×','…','×',F(98,99),'×',F(99,100)],S=seq(tk,null,y,13);
+function cut(a,b){return sk(S.pos[a],y,0,13)+sk(S.pos[b],y,1,13)}
+V('Tính C = (1 −','Tích (1 − 1/2)(1 − 1/3)…(1 − 1/100)',[
+ {c:'Đề bài: tính C = (1 − 1/2)(1 − 1/3)(1 − 1/4)…(1 − 1/100). Có 99 thừa số.',s:seq(['C','=','(1 −',F(1,2),')','(1 −',F(1,3),')','…','(1 −',F(1,100),')'],null,80,12).svg},
+ {cl:1,c:'Quy đồng từng thừa số: 1 − 1/k = (k − 1)/k. Chẳng hạn 1 − 1/2 = 1/2; 1 − 1/3 = 2/3; 1 − 1/4 = 3/4.',s:seq(['1','−',F(1,2),'=',F(1,2)],80,34,14).svg+seq(['1','−',F(1,3),'=',F(2,3)],80,72,14).svg+seq(['1','−',F(1,4),'=',F(3,4)],80,110,14).svg+r(60,128,200,40,'hl')+seq(['Tổng quát:','1','−',F(1,'k'),'=',F('k − 1','k')],null,148,13).svg},
+ {cl:1,c:'Viết lại tích: C = 1/2 · 2/3 · 3/4 · … · 98/99 · 99/100. Tử số của phân số sau bằng mẫu số của phân số trước.',s:S.svg},
+ {c:'Rút gọn chéo: mẫu 2 triệt tiêu với tử 2, mẫu 3 với tử 3, … , mẫu 99 với tử 99. Mọi số ở giữa đều bị rút gọn.',s:cut(2,4)+cut(4,6)+cut(10,12)},
+ {cl:1,c:'Còn lại tử số 1 ở phân số đầu và mẫu số 100 ở phân số cuối: C = 1/100. Đáp số: 1/100.',s:seq(['C','=',F(1,100,'r')],null,80,24).svg}
+]);
+})();
+
+/* 3. Vườn 120 × 168, ô vuông lớn nhất */
+(function(){
+var x0=46,y0=44,w=126,h=90,u=18,g='';
+for(var k=1;k<=6;k++)g+=l(x0+u*k,y0,x0+u*k,y0+h,'thin',1);
+for(k=1;k<=4;k++)g+=l(x0,y0+u*k,x0+w,y0+u*k,'thin',1);
+V('Một mảnh vườn hình chữ nhật 120','Chia mảnh vườn 120 m × 168 m thành ô vuông lớn nhất',[
+ {c:'Mảnh vườn hình chữ nhật 120 m × 168 m, chia thành các ô vuông bằng nhau, không thừa, cạnh ô lớn nhất có thể.',s:r(x0,y0,w,h,'b')+t(x0+w/2,36,'168 m','b')+t(x0-6,y0+h/2+4,'120 m','b','end')},
+ {c:'Cạnh ô vuông phải chia hết cả 120 lẫn 168, mà lại lớn nhất, nên cạnh ô = ƯCLN(120; 168).',s:t(192,62,'Cạnh ô lớn nhất','','start')+t(192,80,'= ƯCLN(120; 168)','r b','start')},
+ {c:'Thuật toán Euclid, bước 1: lấy 168 chia cho 120 được thương 1, dư 48.',s:t(192,106,'168 = 120·1 + 48','','start')},
+ {c:'Bước 2: lấy 120 chia cho số dư 48 được thương 2, dư 24.',s:t(192,124,'120 = 48·2 + 24','','start')},
+ {c:'Bước 3: lấy 48 chia cho 24 được thương 2, dư 0. Số chia cuối cùng là 24, vậy ƯCLN(120; 168) = 24.',s:t(192,142,'48 = 24·2 + 0','','start')+t(192,160,'ƯCLN = 24','r b','start')},
+ {c:'Cạnh mỗi ô vuông là 24 m. Chiều dài 168 m chia được 168 : 24 = 7 ô, chiều rộng 120 m chia được 120 : 24 = 5 ô.',s:g+t(x0+w/2,y0+h+14,'7 ô','n b')+t(x0-6,y0+h/2+22,'5 ô','n b','end')},
+ {c:'Số ô vuông = 7 · 5 = 35 ô. Đáp số: 35.',s:t(24,176,'Số ô = (168 : 24) · (120 : 24) = 7 · 5 = 35','r b','start')}
+]);
+})();
+
+/* 4. Tuổi mẹ con */
+V('Cách đây 3 năm tuổi mẹ','Bài toán tuổi: dùng sơ đồ đoạn thẳng',[
+ {c:'Gọi một "đoạn" là tuổi của con cách đây 3 năm. Ta vẽ sơ đồ tuổi hai mẹ con ở hai mốc thời gian.',s:t(60,22,'Cách đây 3 năm','b','start')},
+ {c:'Cách đây 3 năm, mẹ gấp 4 lần con: con 1 đoạn, mẹ 4 đoạn, nên hiệu tuổi mẹ con là 3 đoạn.',s:t(54,40,'con','n','end')+r(60,28,30,16,'b')+t(54,62,'mẹ','r','end')+r(60,50,30,16,'r')+r(90,50,30,16,'r')+r(120,50,30,16,'r')+r(150,50,30,16,'r')+l(90,78,180,78,'dim')+l(90,74,90,82,'dim')+l(180,74,180,82,'dim')+t(135,93,'hiệu = 3 đoạn','b')},
+ {c:'Sau 7 năm nữa, mẹ gấp 2 lần con, nên hiệu tuổi bằng đúng tuổi con lúc đó. Từ mốc trước tới mốc sau là 10 năm, nên tuổi con tăng thêm 10.',s:t(60,108,'Sau 7 năm nữa','b','start')+t(54,126,'con','n','end')+r(60,114,30,16,'b')+r(90,114,60,16,'g')+t(120,126,'+10 tuổi','sm')+t(54,148,'mẹ','r','end')+r(60,136,90,16,'r')+r(150,136,90,16,'r')+l(150,162,240,162,'dim')+l(150,158,150,166,'dim')+l(240,158,240,166,'dim')+t(195,176,'hiệu = 1 lần tuổi con','b')},
+ {c:'Hiệu tuổi mẹ con không đổi theo thời gian: 3 đoạn = 1 đoạn + 10. Suy ra 2 đoạn = 10, tức 1 đoạn = 5.',s:t(184,30,'3 đoạn = 1 đoạn + 10','r b','start')+t(184,48,'⇒ 2 đoạn = 10','','start')+t(184,66,'⇒ 1 đoạn = 5 tuổi','r b','start')},
+ {c:'Cách đây 3 năm con 5 tuổi, nên hiện nay con 5 + 3 = 8 tuổi. Đáp số: 8 tuổi.',s:t(192,102,'3 năm trước: 5 tuổi','','start')+t(192,120,'Hiện nay: 5 + 3 = 8','r b','start')}
+]);
+
+/* 5. Phân giác lồng nhau */
+(function(){var ox=110,oy=150;
+V('Cho góc xOy = 120°','Hai lần chia đôi góc: tính góc tOy',[
+ {c:'Cho góc xOy = 120°. Ta vẽ hai tia Ox, Oy và đánh dấu góc 120°.',s:ray(ox,oy,130,0,'',1)+ray(ox,oy,130,120,'',1)+arc(ox,oy,28,0,120,'r')+t(14,22,'xOy = 120°','r b','start')+t(248,156,'x','b')+t(40,34,'y','b')+t(ox-8,oy+14,'O','b')},
+ {c:'Oz là tia phân giác của góc xOy, nên chia góc thành hai phần bằng nhau: xOz = zOy = 120° : 2 = 60°.',s:ray(ox,oy,130,60,'r',1)+arc(ox,oy,62,0,60,'n')+arc(ox,oy,68,60,120,'n')+pa(ox,oy,84,30,'60°','n b')+pa(ox,oy,84,90,'60°','n b')+t(178,32,'z','b')},
+ {c:'Ot là tia phân giác của góc xOz, nên xOt = tOz = 60° : 2 = 30°.',s:ray(ox,oy,130,30,'g',1)+arc(ox,oy,100,0,30,'g')+arc(ox,oy,106,30,60,'g')+pa(ox,oy,122,15,'30°','g b')+pa(ox,oy,122,45,'30°','g b')+t(226,86,'t','b')},
+ {c:'Góc tOy gồm góc tOz và góc zOy: tOy = 30° + 60° = 90°. Đáp số: 90°.',s:arc(ox,oy,48,30,120,'r thick')+t(314,24,'tOy = 30° + 60°','b','end')+t(314,44,'= 90°','r b','end')}
+]);})();
+
+/* 6. Nối trung điểm hình chữ nhật 12×8 */
+(function(){var X=52,Y=18,W=216,H=144,mx=X+W/2,my=Y+H/2;
+V('Nối trung điểm bốn cạnh của hình chữ nhật 12','Hình thoi nối trung điểm các cạnh hình chữ nhật 12 × 8',[
+ {c:'Hình chữ nhật 12 cm × 8 cm có diện tích 12 · 8 = 96 cm².',s:r(X,Y,W,H,'b')+t(mx,12,'12 cm','b')+t(X-6,my+4,'8 cm','b','end')+t(X+8,Y+H-8,'S = 96 cm²','n b','start')},
+ {c:'Lấy trung điểm bốn cạnh rồi nối lần lượt, ta được một hình thoi nằm trong hình chữ nhật.',s:l(mx,Y,X+W,my,'r',1)+l(X+W,my,mx,Y+H,'r',1)+l(mx,Y+H,X,my,'r',1)+l(X,my,mx,Y,'r',1)},
+ {c:'Bốn góc hình chữ nhật bị cắt đi là bốn tam giác vuông bằng nhau, mỗi tam giác có hai cạnh góc vuông là 6 cm và 4 cm.',s:pg(X+','+Y+' '+mx+','+Y+' '+X+','+my,'rf')+pg(mx+','+Y+' '+(X+W)+','+Y+' '+(X+W)+','+my,'rf')+pg((X+W)+','+my+' '+(X+W)+','+(Y+H)+' '+mx+','+(Y+H),'rf')+pg(X+','+my+' '+X+','+(Y+H)+' '+mx+','+(Y+H),'rf')+t(X+54,Y+16,'6 cm','sm')+t(X+8,Y+40,'4 cm','sm','start')},
+ {c:'Diện tích mỗi tam giác vuông là ½ · 6 · 4 = 12 cm². Bốn tam giác có tổng diện tích 4 · 12 = 48 cm².',s:t(mx,Y+H+16,'4 tam giác: 4 · ½ · 6 · 4 = 48 cm²','r b')},
+ {c:'Diện tích hình thoi = diện tích hình chữ nhật − diện tích bốn tam giác = 96 − 48 = 48 cm². Đáp số: 48 cm².',s:pg(mx+','+Y+' '+(X+W)+','+my+' '+mx+','+(Y+H)+' '+X+','+my,'gf')+t(mx,my+5,'48 cm²','b')}
+]);})();
+
+/* 7. Rau phơi khô */
+V('Rau tươi có 80%','Rau phơi khô: chất khô không đổi',[
+ {c:'Rau tươi nặng 50 kg, có 80% khối lượng là nước. Phơi đến khi nước chỉ còn 20% khối lượng. Rau sau phơi nặng bao nhiêu?',s:t(60,32,'Rau tươi: 50 kg','b','start')+r(60,40,200,22,'b')},
+ {c:'Nước chiếm 80% nên nước nặng 50 · 80% = 40 kg. Chất khô nặng 50 − 40 = 10 kg.',s:r(220,40,40,22,'g')+t(140,55,'nước 40 kg')+t(240,78,'khô 10 kg','sm')},
+ {c:'Khi phơi, chỉ có nước bay hơi, còn chất khô vẫn là 10 kg. Ta giữ nguyên khối chất khô này.',s:t(60,100,'Sau khi phơi','b','start')+r(60,108,40,22,'g')+t(80,123,'khô 10','sm')+r(100,108,160,22,'ghost')+t(180,123,'phần nước đã bay hơi','sm')},
+ {c:'Sau khi phơi, nước còn 20% nên chất khô chiếm 100% − 20% = 80% khối lượng rau khô.',s:t(60,152,'10 kg ứng với 80% khối lượng sau phơi','n','start')},
+ {c:'Khối lượng rau sau phơi = 10 : 80% = 12,5 kg (gồm 10 kg khô và 2,5 kg nước). Đáp số: 12,5 kg.',s:r(100,108,10,22,'b')+t(60,172,'Rau sau phơi = 10 : 80% = 12,5 kg','r b','start')}
+]);
+
+/* 8. Đếm hình vuông lưới 4×4 */
+(function(){var x0=24,y0=30,c=28,g='',i,j;
+for(i=0;i<=4;i++)g+=l(x0+c*i,y0,x0+c*i,y0+4*c,'',1)+l(x0,y0+c*i,x0+4*c,y0+c*i,'',1);
+var cells='';for(i=0;i<4;i++)for(j=0;j<4;j++)cells+=r(x0+c*i+2,y0+c*j+2,c-4,c-4,'bf');
+V('Trong lưới 4 × 4','Đếm hình vuông trong lưới 4 × 4 ô',[
+ {c:'Lưới 4 × 4 ô vuông. Ta đếm hình vuông theo từng độ dài cạnh: 1 ô, 2 ô, 3 ô và 4 ô.',s:g},
+ {c:'Hình vuông cạnh 1 ô chính là từng ô nhỏ: 4 · 4 = 16 hình.',s:cells+t(156,52,'Cạnh 1 ô: 16 hình','b','start')},
+ {c:'Hình vuông cạnh 2 ô: góc trên-trái của nó chỉ có thể nằm ở 3 cột × 3 hàng, nên có 3 · 3 = 9 hình.',s:r(x0+c,y0+c,2*c,2*c,'rf')+t(156,78,'Cạnh 2 ô: 3 · 3 = 9 hình','r b','start')},
+ {c:'Hình vuông cạnh 3 ô: góc trên-trái nằm ở 2 cột × 2 hàng, nên có 2 · 2 = 4 hình.',s:r(x0,y0,3*c,3*c,'gf')+t(156,104,'Cạnh 3 ô: 2 · 2 = 4 hình','b','start')},
+ {c:'Hình vuông cạnh 4 ô: chỉ có đúng 1 hình, là cả lưới.',s:r(x0,y0,4*c,4*c,'o')+t(156,130,'Cạnh 4 ô: 1 hình','b','start')},
+ {c:'Tổng số hình vuông = 16 + 9 + 4 + 1 = 30 (đó là 4² + 3² + 2² + 1²). Đáp số: 30.',s:t(156,164,'16 + 9 + 4 + 1 = 30','r b','start')}
+]);})();
+
+/* 9. Hình thang cân 6, 14, cạnh bên 5 */
+V('Hình thang cân có đáy nhỏ 6','Hình thang cân: tìm chiều cao nhờ bộ ba 3-4-5',[
+ {c:'Hình thang cân có đáy nhỏ 6 cm, đáy lớn 14 cm, hai cạnh bên đều 5 cm. Cần tính diện tích.',s:pg('40,140 264,140 208,92 112,92','b')+t(160,84,'6 cm','b')+t(152,158,'14 cm','b')+t(64,112,'5 cm','sm','end')+t(256,112,'5 cm','sm','start')},
+ {c:'Từ hai đỉnh của đáy nhỏ hạ hai đường cao xuống đáy lớn. Mỗi bên phần đáy nhô ra là (14 − 6) : 2 = 4 cm.',s:l(112,92,112,140,'r dash')+l(208,92,208,140,'r dash')+ra(112,140,1,0,0,-1)+ra(208,140,-1,0,0,-1)+l(40,148,112,148,'r thick')+l(208,148,264,148,'r thick')+t(76,166,'4 cm','r b')+t(236,166,'4 cm','r b')},
+ {c:'Tam giác vuông ở mép trái có cạnh huyền 5 cm và một cạnh góc vuông 4 cm. Theo bộ ba 3-4-5, cạnh góc vuông còn lại là 3 cm. Vậy chiều cao h = 3 cm.',s:pg('40,140 112,140 112,92','gf')+t(118,122,'h = 3 cm','r b','start')},
+ {c:'Diện tích hình thang = ½ · (6 + 14) · 3 = 30 cm². Đáp số: 30 cm².',s:t(160,36,'S = ½ · (6 + 14) · 3 = 30 cm²','r b')}
+]);
+
+
+/* 10. Dirichlet: 37 học sinh */
+(function(){
+function boxes(hi,dots,extra){var o='',i,c,r,x,y,k;
+ for(i=0;i<12;i++){c=i%6;r=Math.floor(i/6);x=20+48*c;y=26+r*52;
+  o+=r_(x,y,40,34,(hi&&i==7)?'rf':'');o+=t(x+20,y+46,'T'+(i+1),'sm');
+  if(dots){var n=(hi&&i==7)?3:3;for(k=0;k<n;k++)o+='<circle cx="'+(x+10+k*10)+'" cy="'+(y+11)+'" r="4" class="vr bf"/>';
+   if(hi&&i==7)o+='<circle cx="'+(x+20)+'" cy="'+(y+25)+'" r="4" class="vr r"/>'}}
+ return o}
+function r_(x,y,w,h,k){return r(x,y,w,h,k)}
+V('Trong lớp có 37 học sinh','Nguyên lý Dirichlet: 37 học sinh, 12 tháng sinh',[
+ {c:'Lớp có 37 học sinh, một năm có 12 tháng. Coi mỗi tháng sinh là một chuồng và mỗi học sinh là một con thỏ.',s:t(160,14,'37 học sinh, 12 tháng sinh','b')+boxes(0,0)},
+ {c:'Giả sử mỗi tháng có nhiều nhất 3 bạn sinh. Khi đó cả lớp có nhiều nhất 3 · 12 = 36 bạn.',s:boxes(0,1).replace(/<rect[^>]*\/>|<text[^>]*>T\d+<\/text>/g,'')+t(160,148,'Mỗi tháng tối đa 3 bạn: 3 × 12 = 36 bạn','n b')},
+ {c:'Nhưng lớp có 37 bạn, tức còn dư 1 bạn chưa được xếp vào tháng nào.',s:'<circle cx="40" cy="166" r="5" class="vr r"/>'+t(180,170,'Bạn thứ 37 chưa có tháng nào!','r b')},
+ {cl:1,c:'Bạn thứ 37 phải vào một tháng nào đó, tháng đó có ít nhất 3 + 1 = 4 bạn. Vậy có ít nhất 4 bạn cùng tháng sinh: 37 = 3 · 12 + 1.',s:t(160,14,'37 học sinh, 12 tháng sinh','b')+boxes(1,1)+t(160,152,'37 = 3 · 12 + 1','n b')+t(160,170,'⇒ có tháng có ít nhất 4 bạn','r b')}
+]);})();
+
+/* 11. Dirichlet: 8 số, số dư khi chia cho 7 */
+(function(){
+function bx(extra){var o='',i,x;
+ for(i=0;i<7;i++){x=16+42*i;o+=r(x,46,36,44,(extra&&i==3)?'rf':'')+t(x+18,106,'dư '+i,'sm');
+  if(extra){if(i==3)o+='<circle cx="'+(x+11)+'" cy="68" r="5" class="vr r"/><circle cx="'+(x+25)+'" cy="68" r="5" class="vr r"/>';else o+='<circle cx="'+(x+18)+'" cy="68" r="5" class="vr bf"/>'}}
+ return o}
+V('Chứng minh trong 8 số tự nhiên bất kỳ','Dirichlet: 8 số và 7 loại số dư khi chia cho 7',[
+ {c:'Khi chia một số tự nhiên cho 7, số dư chỉ có thể là 0, 1, 2, 3, 4, 5, 6. Ta coi đó là 7 chuồng.',s:t(160,22,'Số dư khi chia cho 7: 7 chuồng','b')+bx(0)},
+ {c:'Ta có 8 số tự nhiên bất kỳ a₁, a₂, …, a₈. Coi đó là 8 con thỏ cần xếp vào các chuồng theo số dư.',s:(function(){var o='',i;for(i=0;i<8;i++)o+='<circle cx="'+(40+34*i)+'" cy="146" r="6" class="vr bf"/>'+t(40+34*i,168,'a'+(i+1),'sm');return o})()},
+ {cl:1,c:'Có 8 số mà chỉ có 7 chuồng, nên theo nguyên lý Dirichlet có hai số a và b rơi vào cùng một chuồng, tức là cùng số dư r khi chia cho 7.',s:t(160,22,'8 số vào 7 chuồng','b')+bx(1)+t(160,140,'Hai số a, b cùng số dư r','r b')},
+ {cl:1,c:'Viết a = 7p + r và b = 7q + r. Trừ hai đẳng thức: a − b = 7(p − q), chia hết cho 7. Vậy hai số đó có hiệu chia hết cho 7. Điều phải chứng minh.',s:t(160,36,'a = 7p + r','b')+t(160,66,'b = 7q + r','b')+t(160,100,'a − b = 7(p − q)','r b')+t(160,134,'⇒ a − b chia hết cho 7','n b')}
+]);})();
+
+/* 12. Dirichlet: bi ba màu */
+(function(){
+var cl=['r','bf','g'];
+function bx(n,x7){var o='',i,k,x;
+ for(i=0;i<3;i++){x=20+105*i;o+=r(x,40,70,60,'')+t(x+35,118,['Bi đỏ','Bi xanh','Bi vàng'][i],'sm');
+  for(k=0;k<n;k++)o+='<circle cx="'+(x+22+k*26)+'" cy="70" r="9" class="vr '+cl[i]+'"/>';
+  if(x7&&i==1)o+='<circle cx="'+(x+35)+'" cy="88" r="7" class="vr o"/>'}
+ return o}
+V('chắc chắn có 3 bi cùng màu','Dirichlet: lấy bao nhiêu bi để chắc chắn có 3 bi cùng màu',[
+ {c:'Trong túi có 10 bi đỏ, 10 bi xanh, 10 bi vàng. Ta cần số bi ít nhất để chắc chắn có 3 bi cùng màu, dù lấy trúng hay trượt.',s:t(160,22,'3 màu = 3 chuồng','b')+bx(0)},
+ {c:'Trường hợp xấu nhất: mỗi màu mới lấy được đúng 2 bi, tổng cộng 2 · 3 = 6 bi mà vẫn chưa có 3 bi cùng màu.',s:bx(2).replace(/^/,'')+t(160,150,'Xấu nhất: 2 + 2 + 2 = 6 bi','n b')},
+ {c:'Lấy thêm bi thứ 7: bi này thuộc một trong ba màu nên màu đó có đủ 3 bi. Vậy cần lấy ít nhất 7 bi.',s:'<circle cx="160" cy="88" r="7" class="vr o"/>'+t(160,170,'Bi thứ 7 ⇒ đủ 3 bi cùng màu. Đáp số: 7','r b')}
+]);})();
+
+/* ---------- Trình phát ---------- */
+function mount(box,v){
+  var n=v.steps.length,cur=-1,timer=null,playing=false,i;
+  var dots='';for(i=0;i<n;i++)dots+='<button class="vp-dot" data-k="go" data-i="'+i+'" aria-label="Bước '+(i+1)+'"></button>';
+  box.innerHTML='<div class="vp"><div class="vp-h">'+v.t+'</div><svg class="vp-svg" viewBox="0 0 320 180" role="img" aria-label="Video minh họa lời giải">'+v.steps.map(function(s,k){return '<g class="vs" data-i="'+k+'">'+s.s+'</g>'}).join('')+'</svg><div class="vp-cap" aria-live="polite"></div><div class="vp-ctl"><button class="vpb" data-k="prev" aria-label="Bước trước">⏮</button><button class="vpb pl" data-k="play" aria-label="Phát hoặc tạm dừng">⏸</button><button class="vpb" data-k="next" aria-label="Bước sau">⏭</button><span class="vp-dots">'+dots+'</span><span class="vp-n"></span></div></div>';
+  var gs=box.querySelectorAll('g.vs'),cap=box.querySelector('.vp-cap'),pl=box.querySelector('.pl'),nn=box.querySelector('.vp-n'),dd=box.querySelectorAll('.vp-dot');
+  function show(k){cur=k;var cl=0,j;for(j=0;j<=k;j++)if(v.steps[j].cl)cl=j;
+    for(j=0;j<gs.length;j++)gs[j].classList.toggle('on',j>=cl&&j<=k);
+    for(j=0;j<dd.length;j++){dd[j].classList.toggle('on',j<=k);dd[j].classList.toggle('cur',j===k)}
+    cap.textContent=v.steps[k].c;nn.textContent=(k+1)+'/'+n}
+  function setPlay(){pl.textContent=playing?'⏸':(cur>=n-1?'↻':'▶');pl.setAttribute('aria-label',playing?'Tạm dừng':(cur>=n-1?'Xem lại':'Phát'))}
+  function dur(k){return Math.max(4200,v.steps[k].c.length*70)}
+  function stop(){playing=false;clearTimeout(timer);setPlay()}
+  function sched(){clearTimeout(timer);if(!playing)return;timer=setTimeout(function(){if(!box.isConnected){return}
+    if(cur<n-1){show(cur+1);sched()}else{stop()}},dur(cur))}
+  box.onclick=function(ev){var b=ev.target.closest('[data-k]');if(!b)return;var k=b.getAttribute('data-k');
+    if(k==='play'){if(playing)stop();else{if(cur>=n-1)show(0);playing=true;setPlay();sched()}}
+    else if(k==='next'){stop();show(Math.min(n-1,cur+1));setPlay()}
+    else if(k==='prev'){stop();show(Math.max(0,cur-1));setPlay()}
+    else if(k==='go'){stop();show(parseInt(b.getAttribute('data-i'),10));setPlay()}};
+  box._vp={stop:stop};
+  show(0);
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  playing=!still;setPlay();sched();
+}
+window.VP={mount:mount,unmount:function(box){if(box._vp)box._vp.stop();box._vp=null;box.innerHTML=''}};
+})();
+</script>
+<script>/* Banner minh họa: một đội áo đỏ tay trắng nâng cúp. Hình vẽ gốc, không dùng logo hay ảnh thật. */
 window.bannerSvg=function(){
   function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
   var r=rng(2025), W=1200, H=300, s='';
@@ -656,23 +1581,21 @@ window.bannerSvg=function(){
     +'</g>';
   return '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:auto">'+s+'</svg>';
 };
-
 </script>
-<script>
-(function(){
+<script>(function(){
 'use strict';
 var TOPICS=(window.TOPICS||[]).slice().sort(function(a,b){return a.n-b.n});
 var app=document.getElementById('app'), sideList=document.getElementById('side-list'), statEl=document.getElementById('stat');
-var KEY='toan6-phaothu-v1', P={best:{},ex:{}};
+var KEY='toan6-phaothu-v2', P={best:{},ex:{}};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); P.best=o.best||{}; P.ex=o.ex||{};}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
 
 function M(s){
   if(s==null) return '';
   return String(s)
-    .replace(/\{\{([^{}|]*)\|([^{}]*)\}\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
     .replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>')
     .replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>')
+    .replace(/\{\{([^{}|]*)\|([^{}]*)\}\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
     .replace(/\n/g,'<br>');
 }
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -680,7 +1603,9 @@ function norm(s){return String(s).toLowerCase().replace(/\s+/g,'').replace(/,/g,
 var LV={1:'Cơ bản',2:'Vận dụng',3:'Nâng cao',4:'Chuyên'};
 var LET=['A','B','C','D','E'];
 
-var cur=null, tab='ly', Q=null, timer=null;
+var cur=null, tab='ly', Q=null, timer=null, lvf=0, vf=0;
+function vidOf(e){var r=-1;(window.VIDS||[]).forEach(function(v,j){if(e.q.indexOf(v.m)>=0)r=j});return r}
+function vcount(t){var n=0;t.examples.forEach(function(e){if(vidOf(e)>=0)n++});return n}
 function stopTimer(){if(timer){clearInterval(timer);timer=null}}
 
 function rank(p){
@@ -700,7 +1625,7 @@ function renderChrome(active){
   var h='';
   TOPICS.forEach(function(t){
     var b=P.best[t.id];
-    h+='<button class="nav'+(active===t.id?' on':'')+(isDone(t)?' done':'')+'" data-a="go" data-v="'+t.id+'"><span class="no">'+t.n+'</span><span>'+t.name+'</span><span class="pg">'+(b!=null?b+'/'+t.quiz.length:'')+'</span></button>';
+    h+='<button class="nav'+(active===t.id?' on':'')+(isDone(t)?' done':'')+'" data-a="go" data-v="'+t.id+'"><span class="no">'+t.n+'</span><span>'+t.name+(vcount(t)?' <span class="vm" title="Có video lời giải">🎬 '+vcount(t)+'</span>':'')+'</span><span class="pg">'+(b!=null?b+'/'+t.quiz.length:'')+'</span></button>';
   });
   h+='<div class="sep"></div>';
   h+='<button class="nav'+(active==='final'?' on':'')+'" data-a="go" data-v="final"><span class="no">★</span><span>Trận chung kết</span><span class="pg">'+(P.best.final!=null?P.best.final+'/20':'')+'</span></button>';
@@ -710,11 +1635,11 @@ function renderChrome(active){
 
 function viewHome(){
   var h='<div class="banner" role="img" aria-label="Minh họa đội áo đỏ cùng nâng cúp vàng">'+(window.bannerSvg?window.bannerSvg():'')+'</div>';
-  h+='<section class="hero"><h1>Ra sân ôn Toán 6<br>nâng cao</h1><p>Mười chuyên đề, mỗi chuyên đề có lý thuyết, công thức, ví dụ bốn mức từ cơ bản đến chuyên và một quick test. Đạt từ 80% là chuyên đề được tính vào đội hình chính.</p><div class="cta"><button class="btn w" data-a="go" data-v="t1">Bắt đầu chuyên đề 1</button><button class="btn" style="background:var(--navy)" data-a="go" data-v="final">Vào trận chung kết</button></div></section>';
+  h+='<section class="hero"><h1>Ra sân ôn Toán 6<br>nâng cao</h1><p>Mười chuyên đề, mỗi chuyên đề có lý thuyết, công thức và khoảng 30 bài (20 ví dụ có lời giải, 10 câu quick test), khoảng 70% là bài nâng cao và chuyên. Đạt từ 80% quick test là chuyên đề được tính vào đội hình chính.</p><div class="cta"><button class="btn w" data-a="go" data-v="t1">Bắt đầu chuyên đề 1</button><button class="btn" style="background:var(--navy)" data-a="go" data-v="final">Vào trận chung kết</button></div></section>';
   h+='<h2 class="h2">Chọn chuyên đề</h2><div class="grid">';
   TOPICS.forEach(function(t){
     var b=P.best[t.id], pct=b!=null?Math.round(100*b/t.quiz.length):0;
-    h+='<button class="tile" data-a="go" data-v="'+t.id+'"><small style="font:700 14px var(--fd);letter-spacing:.1em;color:var(--gold)">CHUYÊN ĐỀ '+t.n+'</small><h3>'+t.name+'</h3><p>'+t.blurb+'</p><div class="bar"><i style="width:'+pct+'%"></i></div><p>'+(b!=null?'Kết quả tốt nhất: '+b+'/'+t.quiz.length:'Chưa làm quick test')+'</p></button>';
+    h+='<button class="tile" data-a="go" data-v="'+t.id+'"><small style="font:700 14px var(--fd);letter-spacing:.1em;color:var(--gold)">CHUYÊN ĐỀ '+t.n+'</small><h3>'+t.name+'</h3><p>'+t.blurb+'</p>'+(vcount(t)?'<p class="vm">🎬 '+vcount(t)+' video lời giải</p>':'')+'<div class="bar"><i style="width:'+pct+'%"></i></div><p>'+(b!=null?'Kết quả tốt nhất: '+b+'/'+t.quiz.length:'Chưa làm quick test')+'</p></button>';
   });
   h+='</div>';
   app.innerHTML=h;
@@ -724,24 +1649,38 @@ function viewTopic(t){
   var h='<div class="th"><small>Chuyên đề '+t.n+'</small><h2>'+t.name+'</h2></div>';
   h+='<div class="tabs" role="tablist">';
   [['ly','Lý thuyết'],['ct','Công thức'],['vd','Ví dụ'],['test','Quick test']].forEach(function(x){
-    h+='<button class="tab'+(tab===x[0]?' on':'')+'" role="tab" data-a="tab" data-v="'+x[0]+'">'+x[1]+'</button>';
+    h+='<button class="tab'+(tab===x[0]?' on':'')+'" role="tab" data-a="tab" data-v="'+x[0]+'">'+x[1]+(x[0]==='vd'&&vcount(t)?' <span class="vm">🎬 '+vcount(t)+'</span>':'')+'</button>';
   });
   h+='</div><div class="panel">';
   if(tab==='ly'){
-    t.theory.forEach(function(s){h+='<div class="sec"><h3>'+s.h+'</h3>'+M(s.html)+'</div>'});
+    t.theory.forEach(function(s,ix){var tf=window.TF&&TF[t.id+'|'+ix];h+='<div class="sec"><h3>'+s.h+'</h3>'+M(s.html)+(tf?'<div class="figrow">'+tf+'</div>':'')+'</div>'});
   } else if(tab==='ct'){
     h+='<div class="fgrid">';
-    t.formulas.forEach(function(f){h+='<div class="fcard"><b>'+f.n+'</b><div class="f">'+M(f.f)+'</div>'+(f.note?'<div style="font-size:13.5px;color:var(--mute);margin-top:4px">'+M(f.note)+'</div>':'')+'</div>'});
+    t.formulas.forEach(function(f){h+='<div class="fcard'+(window.GEO&&GEO[f.n]?' hasfig':'')+'"><b>'+f.n+'</b><div class="f">'+M(f.f)+'</div>'+(window.GEO&&GEO[f.n]||'')+(f.note?'<div style="font-size:13.5px;color:var(--mute);margin-top:4px">'+M(f.note)+'</div>':'')+'</div>'});
     h+='</div>';
   } else if(tab==='vd'){
+    var items=t.examples.map(function(e,i){return {e:e,k:i}}).sort(function(a,b){return a.e.lv-b.e.lv||a.k-b.k});
+    t._items=items;
+    var cnt={1:0,2:0,3:0,4:0}; items.forEach(function(x){cnt[x.e.lv]++});
+    var adv=cnt[3]+cnt[4];
     h+='<p style="margin-top:0">Tự giải ra giấy trước. Với bài có ô nhập, gõ đáp số cuối rồi bấm Kiểm tra. Phân số nhập dạng 3/4, số thập phân nhập 2,5.</p>';
-    t.examples.forEach(function(e,i){
-      var k=t.id+'_'+i;
-      h+='<div class="ex"><div class="ex-h"><span class="lv lv'+e.lv+'">'+LV[e.lv]+'</span><b>Ví dụ '+(i+1)+'</b>'+(P.ex[k]?'<span style="margin-left:auto;color:var(--ok);font-weight:600">Đã đúng</span>':'')+'</div><div class="ex-b"><p class="q">'+M(e.q)+'</p>';
-      if(e.ans) h+='<div class="ans-row"><input id="in'+i+'" data-i="'+i+'" placeholder="Đáp số của em" aria-label="Đáp số ví dụ '+(i+1)+'" autocomplete="off"><button class="btn sm" data-a="chk" data-i="'+i+'">Kiểm tra</button><button class="btn sm o" data-a="sol" data-i="'+i+'">Xem lời giải</button></div><div id="fb'+i+'"></div>';
-      else h+='<div class="ans-row"><button class="btn sm o" data-a="sol" data-i="'+i+'">Xem lời giải</button></div>';
+    h+='<div class="note"><b>'+items.length+' bài ví dụ</b>, trong đó '+adv+' bài nâng cao và chuyên ('+Math.round(100*adv/items.length)+'%). Bài sắp theo thứ tự từ dễ đến khó.'+(vcount(t)?' Bài có nhãn <span class="vbadge">🎬 Có video</span> kèm video minh họa lời giải từng bước, có phụ đề.':'')+'</div>';
+    h+='<div class="chips">';
+    [[0,'Tất cả ('+items.length+')'],[1,LV[1]+' ('+cnt[1]+')'],[2,LV[2]+' ('+cnt[2]+')'],[3,LV[3]+' ('+cnt[3]+')'],[4,LV[4]+' ('+cnt[4]+')']].forEach(function(c){
+      h+='<button class="chip'+(lvf===c[0]?' on':'')+'" data-a="lvf" data-v="'+c[0]+'">'+c[1]+'</button>';
+    });
+    if(vcount(t)) h+='<button class="chip'+(vf?' on':'')+'" data-a="vf">🎬 Có video ('+vcount(t)+')</button>';
+    h+='</div>';
+    items.forEach(function(x,i){
+      var e=x.e, k=t.id+'_'+x.k;
+      if(lvf&&e.lv!==lvf) return;
+      var vi=vidOf(e); if(vf&&vi<0) return;
+      h+='<div class="ex"><div class="ex-h"><span class="lv lv'+e.lv+'">'+LV[e.lv]+'</span><b>Bài '+(i+1)+'</b>'+(vi>=0?'<span class="vbadge">🎬 Có video</span>':'')+(P.ex[k]?'<span style="margin-left:auto;color:var(--ok);font-weight:600">Đã đúng</span>':'')+'</div><div class="ex-b"><p class="q">'+M(e.q)+'</p>';
+      var vb=vi>=0?'<button class="btn sm v" data-a="vid" data-i="'+i+'" data-v="'+vi+'">▶ Xem video lời giải</button>':'';
+      if(e.ans) h+='<div class="ans-row"><input id="in'+i+'" data-i="'+i+'" placeholder="Đáp số của em" aria-label="Đáp số bài '+(i+1)+'" autocomplete="off"><button class="btn sm" data-a="chk" data-i="'+i+'">Kiểm tra</button><button class="btn sm o" data-a="sol" data-i="'+i+'">Xem lời giải</button>'+vb+'</div><div id="fb'+i+'"></div><div class="vpbox" id="vp'+i+'"></div>';
+      else h+='<div class="ans-row"><button class="btn sm o" data-a="sol" data-i="'+i+'">Xem lời giải</button>'+vb+'</div><div class="vpbox" id="vp'+i+'"></div>';
       h+='<div class="sol hide" id="sol'+i+'">';
-      e.sol.forEach(function(s){h+='<div class="st">'+M(s)+'</div>'});
+      e.sol.forEach(function(z){h+='<div class="st">'+M(z)+'</div>'});
       h+='</div></div></div>';
     });
   } else {
@@ -761,7 +1700,7 @@ function quizHtml(id){
   if(Q.done) return resultHtml();
   var q=Q.list[Q.i];
   var h='<div class="qt-meta"><span>Câu '+(Q.i+1)+'/'+Q.list.length+'</span><span>Bàn thắng '+Q.score+'</span><span>Thời gian <span id="tm">'+fmt(Date.now()-Q.t0)+'</span></span></div><div class="prog"><i style="width:'+(100*Q.i/Q.list.length)+'%"></i></div>';
-  h+='<p class="qq">'+M(q.q)+'</p><div class="opts">';
+  h+='<p class="qq">'+(q.lv?'<span class="lv lv'+q.lv+'" style="margin-right:8px">'+LV[q.lv]+'</span>':'')+M(q.q)+'</p><div class="opts">';
   q.opts.forEach(function(o,j){
     var cls='opt';
     if(Q.picked!=null){ if(o.ok) cls+=' right'; else if(j===Q.picked) cls+=' wrong'; }
@@ -796,11 +1735,11 @@ function startQuiz(id){
   var pool;
   if(id==='final'){
     pool=[];
-    TOPICS.forEach(function(t){t.quiz.forEach(function(q){pool.push({q:q.q,o:q.o,a:q.a,e:q.e,tn:t.id,tname:t.name})})});
+    TOPICS.forEach(function(t){t.quiz.forEach(function(q){pool.push({q:q.q,o:q.o,a:q.a,e:q.e,lv:q.lv,tn:t.id,tname:t.name})})});
     pool=shuffle(pool).slice(0,20);
   } else {
     var t=topicById(id);
-    pool=shuffle(t.quiz.map(function(q){return {q:q.q,o:q.o,a:q.a,e:q.e,tn:t.id,tname:t.name}}));
+    pool=shuffle(t.quiz.map(function(q){return {q:q.q,o:q.o,a:q.a,e:q.e,lv:q.lv,tn:t.id,tname:t.name}}));
   }
   pool.forEach(function(q){
     q.opts=shuffle(q.o.map(function(x,j){return {t:x,ok:j===q.a}}));
@@ -818,7 +1757,7 @@ function viewSotay(){
   var h='<div class="th"><small>Tra nhanh</small><h2>Sổ tay công thức</h2></div><div class="panel">';
   TOPICS.forEach(function(t){
     h+='<div class="sec"><h3>'+t.n+'. '+t.name+'</h3><div class="fgrid">';
-    t.formulas.forEach(function(f){h+='<div class="fcard"><b>'+f.n+'</b><div class="f">'+M(f.f)+'</div></div>'});
+    t.formulas.forEach(function(f){h+='<div class="fcard'+(window.GEO&&GEO[f.n]?' hasfig':'')+'"><b>'+f.n+'</b><div class="f">'+M(f.f)+'</div>'+(window.GEO&&GEO[f.n]||'')+'</div>'});
     h+='</div></div>';
   });
   h+='</div>';
@@ -827,7 +1766,7 @@ function viewSotay(){
 
 function route(){
   var id=(location.hash||'#home').slice(1)||'home';
-  stopTimer(); Q=null; cur=null; tab='ly';
+  stopTimer(); Q=null; cur=null; tab='ly'; lvf=0; vf=0;
   if(id==='home'||(!topicById(id)&&id!=='final'&&id!=='sotay')){renderChrome('home');viewHome();}
   else if(id==='final'){renderChrome('final');viewFinal();}
   else if(id==='sotay'){renderChrome('sotay');viewSotay();}
@@ -845,13 +1784,16 @@ document.addEventListener('click',function(ev){
   var el=ev.target.closest('[data-a]'); if(!el) return;
   var a=el.getAttribute('data-a'), v=el.getAttribute('data-v'), i=parseInt(el.getAttribute('data-i'),10);
   if(a==='go'){go(v);}
+  else if(a==='lvf'){lvf=parseInt(v,10);viewTopic(cur);}
+  else if(a==='vf'){vf=vf?0:1;viewTopic(cur);}
   else if(a==='tab'){tab=v; if(tab!=='test'){stopTimer();Q=null} viewTopic(cur);}
   else if(a==='sol'){document.getElementById('sol'+i).classList.toggle('hide');}
+  else if(a==='vid'){var vb=document.getElementById('vp'+i);if(vb.firstChild){VP.unmount(vb);el.textContent='▶ Xem video lời giải'}else{VP.mount(vb,VIDS[parseInt(v,10)]);el.textContent='■ Đóng video'}}
   else if(a==='chk'){
-    var e=cur.examples[i], inp=document.getElementById('in'+i), fb=document.getElementById('fb'+i);
+    var it=cur._items[i], e=it.e, inp=document.getElementById('in'+i), fb=document.getElementById('fb'+i);
     var val=norm(inp.value); if(!val){fb.innerHTML='<div class="fb no">Em hãy nhập đáp số trước.</div>';return}
     var ok=e.ans.map(norm).indexOf(val)>=0;
-    if(ok){P.ex[cur.id+'_'+i]=1;save();fb.innerHTML='<div class="fb ok">Đúng rồi. Xem lời giải để so cách làm.</div>';}
+    if(ok){P.ex[cur.id+'_'+it.k]=1;save();fb.innerHTML='<div class="fb ok">Đúng rồi. Xem lời giải để so cách làm.</div>';}
     else fb.innerHTML='<div class="fb no">Chưa khớp. Kiểm tra lại phép tính hoặc cách viết đáp số, rồi thử lần nữa.</div>';
   }
   else if(a==='start'){startQuiz(v); rerender();}
@@ -878,7 +1820,6 @@ document.addEventListener('keydown',function(ev){
 window.addEventListener('hashchange',route);
 route();
 })();
-
 </script>
 </body>
 </html>
